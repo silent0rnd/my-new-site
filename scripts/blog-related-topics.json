@@ -2,6 +2,16 @@
   "version": 1,
   "articles": [
     {
+      "slug": "prodvizhenie-parfyumerii",
+      "topic": "budget",
+      "topicLabel": "Бюджет и стоимость",
+      "tags": [
+        "economics",
+        "website"
+      ],
+      "intent": "strategy"
+    },
+    {
       "slug": "prodvizhenie-avtorskih-turov",
       "topic": "budget",
       "topicLabel": "Бюджет и стоимость",
@@ -237,11 +247,10 @@
       "topic": "marketing",
       "topicLabel": "Маркетинг",
       "tags": [
-        "b2b",
         "economics",
+        "ad-formats",
         "specialist",
         "avito",
-        "seo",
         "lead-generation"
       ],
       "intent": "service"
@@ -597,9 +606,7 @@
       "topic": "analytics",
       "topicLabel": "Аналитика",
       "tags": [
-        "analytics",
         "economics",
-        "search",
         "lead-generation"
       ],
       "intent": "instruction"
@@ -794,7 +801,8 @@
       "topicLabel": "Локальное продвижение",
       "tags": [
         "economics",
-        "local",
+        "search",
+        "website",
         "lead-generation"
       ],
       "intent": "strategy"
@@ -832,10 +840,8 @@
       "topicLabel": "Недвижимость",
       "tags": [
         "real-estate-agency",
-        "economics",
-        "specialist",
-        "seo",
-        "lead-generation"
+        "website",
+        "specialist"
       ],
       "intent": "strategy"
     },
@@ -982,12 +988,11 @@
     },
     {
       "slug": "prodvizhenie-badov",
-      "topic": "budget",
-      "topicLabel": "Бюджет и стоимость",
+      "topic": "ecommerce",
+      "topicLabel": "Интернет-магазины",
       "tags": [
-        "ecommerce",
-        "economics",
-        "search"
+        "analytics",
+        "economics"
       ],
       "intent": "strategy"
     },
@@ -1712,7 +1717,6 @@
       "topic": "sites",
       "topicLabel": "Сайты и конверсия",
       "tags": [
-        "analytics",
         "website"
       ],
       "intent": "strategy"
@@ -2586,7 +2590,7 @@
         "automation",
         "campaign-setup"
       ],
-      "intent": "explanation"
+      "intent": "strategy"
     },
     {
       "slug": "kak-ostanovit-kampaniyu-v-yandex-direct",
