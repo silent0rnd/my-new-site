@@ -177,14 +177,15 @@
     },
     {
       "slug": "prodvizhenie-fotografa-i-fotostudii",
-      "topic": "budget",
-      "topicLabel": "Бюджет и стоимость",
+      "topic": "marketing",
+      "topicLabel": "Маркетинг",
       "tags": [
         "economics",
-        "telegram",
-        "seo"
+        "specialist",
+        "avito",
+        "lead-generation"
       ],
-      "intent": "strategy"
+      "intent": "service"
     },
     {
       "slug": "lid-boty",
@@ -224,9 +225,9 @@
       "topic": "budget",
       "topicLabel": "Бюджет и стоимость",
       "tags": [
-        "b2b",
         "economics",
         "specialist",
+        "seo",
         "lead-generation"
       ],
       "intent": "service"
@@ -294,22 +295,21 @@
       "topicLabel": "Маркетинг",
       "tags": [
         "economics",
-        "local",
+        "ad-formats",
         "lead-generation"
       ],
       "intent": "strategy"
     },
     {
       "slug": "prodvizhenie-deteylinga",
-      "topic": "local-promotion",
-      "topicLabel": "Локальное продвижение",
+      "topic": "marketing",
+      "topicLabel": "Маркетинг",
       "tags": [
         "economics",
-        "avito",
-        "seo",
+        "ad-formats",
         "lead-generation"
       ],
-      "intent": "instruction"
+      "intent": "strategy"
     },
     {
       "slug": "reklama-avto-pod-zakaz",
@@ -340,18 +340,18 @@
       "topicLabel": "Бюджет и стоимость",
       "tags": [
         "economics",
-        "avito",
-        "seo",
+        "campaign-setup",
         "lead-generation"
       ],
-      "intent": "instruction"
+      "intent": "strategy"
     },
     {
       "slug": "prodvizhenie-kosmeticheskogo-brenda",
       "topic": "budget",
       "topicLabel": "Бюджет и стоимость",
       "tags": [
-        "economics"
+        "economics",
+        "ad-formats"
       ],
       "intent": "strategy"
     },
@@ -378,12 +378,11 @@
     },
     {
       "slug": "prodvizhenie-mototekhniki",
-      "topic": "budget",
-      "topicLabel": "Бюджет и стоимость",
+      "topic": "marketing",
+      "topicLabel": "Маркетинг",
       "tags": [
         "economics",
-        "avito",
-        "lead-generation"
+        "avito"
       ],
       "intent": "strategy"
     },
@@ -422,10 +421,11 @@
     },
     {
       "slug": "prodvizhenie-manikyurnogo-salona",
-      "topic": "budget",
-      "topicLabel": "Бюджет и стоимость",
+      "topic": "marketing",
+      "topicLabel": "Маркетинг",
       "tags": [
         "economics",
+        "ad-formats",
         "local",
         "lead-generation"
       ],
@@ -689,13 +689,13 @@
     },
     {
       "slug": "prodvizhenie-kadrovogo-agentstva",
-      "topic": "budget",
-      "topicLabel": "Бюджет и стоимость",
+      "topic": "marketing",
+      "topicLabel": "Маркетинг",
       "tags": [
         "economics",
-        "search",
         "campaign-setup",
-        "specialist"
+        "specialist",
+        "lead-generation"
       ],
       "intent": "strategy"
     },
@@ -815,14 +815,16 @@
     },
     {
       "slug": "prodvizhenie-fitnes-kluba",
-      "topic": "analytics",
-      "topicLabel": "Аналитика",
+      "topic": "marketing",
+      "topicLabel": "Маркетинг",
       "tags": [
-        "analytics",
         "economics",
+        "search",
+        "seo",
+        "local",
         "lead-generation"
       ],
-      "intent": "instruction"
+      "intent": "strategy"
     },
     {
       "slug": "prodvizhenie-agentstva-nedvizhimosti",
@@ -853,9 +855,7 @@
       "topicLabel": "Медицина и здоровье",
       "tags": [
         "healthcare",
-        "economics",
-        "seo",
-        "lead-generation"
+        "economics"
       ],
       "intent": "instruction"
     },
@@ -866,10 +866,9 @@
       "tags": [
         "residential-real-estate",
         "analytics",
-        "economics",
-        "website"
+        "economics"
       ],
-      "intent": "instruction"
+      "intent": "strategy"
     },
     {
       "slug": "prodvizhenie-stroitelnoy-kompanii-v-2026-godu",
@@ -899,8 +898,10 @@
       "topic": "production",
       "topicLabel": "Производство и B2B",
       "tags": [
+        "b2b",
         "economics",
-        "seo"
+        "search",
+        "lead-generation"
       ],
       "intent": "strategy"
     },
@@ -1066,11 +1067,10 @@
       "topic": "budget",
       "topicLabel": "Бюджет и стоимость",
       "tags": [
-        "b2b",
         "economics",
+        "ad-formats",
         "specialist",
         "avito",
-        "seo",
         "lead-generation"
       ],
       "intent": "service"
