@@ -6714,37 +6714,27 @@ html.is-hero-video-played .portrait-video {
   box-shadow: var(--shadow-x, 0px) var(--shadow-y, 10px) 26px -10px rgb(60 48 32 / 0.3);
 }
 
-/* Скриншот в покое приглушён светлой вуалью, при наведении она уходит и картинка
-   оживает. Вуаль - отдельный плоский слой поверх картинки. Саму картинку не
-   фильтруем и не масштабируем, поэтому её резкость измениться не может. */
-.blog-card__media {
-  position: relative;
-  display: block;
+.legal-document .blog-card__media {
+  display: flex;
+  align-items: center;
+  justify-content: center;
   aspect-ratio: 16 / 9;
+  border-bottom: 0;
   line-height: 0;
   overflow: hidden;
 }
 
 .blog-card__media picture {
-  display: block;
+  display: flex;
+  align-items: center;
+  justify-content: center;
   width: 100%;
   height: 100%;
 }
 
-.blog-card__media::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  border-radius: 12px;
-  background: #fbfbfa;
-  opacity: 0.24;
-  transition: opacity 260ms ease;
-  pointer-events: none;
-}
-
-.blog-card:hover .blog-card__media::after,
-.blog-card:focus-within .blog-card__media::after {
-  opacity: 0;
+.blog-card:hover .blog-card__media img,
+.blog-card:focus-within .blog-card__media img {
+  opacity: 1;
 }
 
 /* Обёртка появления держит filter даже после анимации (blur(0)). Из-за него
@@ -6757,17 +6747,16 @@ html.is-hero-video-played .portrait-video {
   }
 }
 
-/* Скриншоты в карточках разного формата (1672x941, 1448x1086, 849x596).
-   Единое окно 16:9 держит ряды одной высоты, а contain сохраняет весь кадр
-   на любой ширине без обрезки. */
+/* Обложки сохраняют свои пропорции внутри области 16:9. */
 .blog-card__media img {
   display: block;
-  width: 100%;
-  height: 100%;
-  object-fit: contain;
+  width: auto;
+  height: auto;
+  max-width: 100%;
+  max-height: 100%;
   border-radius: 12px;
-  border: 1px solid var(--line, #d9d9d4);
-  background: #fff;
+  opacity: 0.76;
+  transition: opacity 260ms ease;
 }
 
 /* Портрет квадратный, а карточка режет его под 16:9. По центру срезало бы
