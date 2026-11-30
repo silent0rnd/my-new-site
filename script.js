@@ -2897,3 +2897,46 @@ initFeedbackWidget();
 initScrollToTopButton();
 initArticleTableOfContents();
 initArticleAuthorCards();
+
+
+function initArticleRecommendationMotion() {
+  const canHover = window.matchMedia("(hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference)");
+  document.querySelectorAll(".related-articles__list > li").forEach((row) => {
+    const card = row.querySelector(".related-article-card");
+    if (!card) return;
+    let frame = 0;
+    let x = 0;
+    let y = 0;
+
+    function reset() {
+      cancelAnimationFrame(frame);
+      frame = 0;
+      ["--tilt-x", "--tilt-y", "--move-x", "--move-y", "--shadow-x", "--shadow-y"].forEach((property) => card.style.removeProperty(property));
+    }
+
+    row.addEventListener("pointermove", (event) => {
+      if (!canHover.matches || event.pointerType === "touch") return;
+      x = event.clientX;
+      y = event.clientY;
+      if (frame) return;
+      frame = requestAnimationFrame(() => {
+        frame = 0;
+        const bounds = row.getBoundingClientRect();
+        if (!bounds.width || !bounds.height) return;
+        const across = Math.max(-1, Math.min(1, 2 * (x - bounds.left) / bounds.width - 1));
+        const down = Math.max(-1, Math.min(1, 2 * (y - bounds.top) / bounds.height - 1));
+        card.style.setProperty("--tilt-x", (down * 3).toFixed(2) + "deg");
+        card.style.setProperty("--tilt-y", (-across * 2.4).toFixed(2) + "deg");
+        card.style.setProperty("--move-x", (across * 2).toFixed(2) + "px");
+        card.style.setProperty("--move-y", (down * 2 - 3).toFixed(2) + "px");
+        card.style.setProperty("--shadow-x", (-across * 4).toFixed(2) + "px");
+        card.style.setProperty("--shadow-y", (8 - down * 4).toFixed(2) + "px");
+      });
+    });
+    row.addEventListener("pointerleave", reset);
+    row.addEventListener("pointercancel", reset);
+    canHover.addEventListener("change", reset);
+  });
+}
+
+initArticleRecommendationMotion();

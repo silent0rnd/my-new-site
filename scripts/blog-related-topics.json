@@ -1186,16 +1186,15 @@
     },
     {
       "slug": "edinaya-perfomans-kampaniya-yandex-direct",
-      "topic": "ecommerce",
-      "topicLabel": "Интернет-магазины",
+      "topic": "direct-management",
+      "topicLabel": "Настройка Яндекс Директа",
       "tags": [
         "economics",
-        "search",
         "automation",
         "campaign-setup",
         "ad-formats"
       ],
-      "intent": "explanation"
+      "intent": "strategy"
     },
     {
       "slug": "atributsiya-v-yandex-metrike",
@@ -1332,6 +1331,7 @@
       "topic": "direct-tools",
       "topicLabel": "Инструменты Яндекс Директа",
       "tags": [
+        "analytics",
         "search",
         "ad-formats"
       ],
@@ -2641,13 +2641,14 @@
     },
     {
       "slug": "chto-takoe-rsya-v-yandex-direct",
-      "topic": "metrics",
-      "topicLabel": "Показатели рекламы",
+      "topic": "direct-management",
+      "topicLabel": "Настройка Яндекс Директа",
       "tags": [
         "search",
+        "campaign-setup",
         "ad-formats"
       ],
-      "intent": "explanation"
+      "intent": "strategy"
     },
     {
       "slug": "konversiya-v-yandex-direct",
@@ -2792,8 +2793,8 @@
       "topicLabel": "Аналитика",
       "tags": [
         "analytics",
-        "campaign-setup",
-        "account-management"
+        "account-management",
+        "specialist"
       ],
       "intent": "instruction"
     },
