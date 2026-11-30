@@ -476,7 +476,7 @@
       "topicLabel": "Бюджет и стоимость",
       "tags": [
         "economics",
-        "lead-generation"
+        "specialist"
       ],
       "intent": "strategy"
     },
@@ -1241,7 +1241,9 @@
       "slug": "kreativy-yandex-direct",
       "topic": "metrics",
       "topicLabel": "Показатели рекламы",
-      "tags": [],
+      "tags": [
+        "ad-formats"
+      ],
       "intent": "strategy"
     },
     {
@@ -1259,7 +1261,6 @@
       "topicLabel": "Маркетинг",
       "tags": [
         "economics",
-        "campaign-setup",
         "lead-generation"
       ],
       "intent": "strategy"
@@ -1299,7 +1300,10 @@
       "slug": "korrektirovki-po-regionam-yandex-direct",
       "topic": "direct-management",
       "topicLabel": "Настройка Яндекс Директа",
-      "tags": [],
+      "tags": [
+        "analytics",
+        "campaign-setup"
+      ],
       "intent": "strategy"
     },
     {
@@ -2033,10 +2037,9 @@
         "education",
         "analytics",
         "economics",
-        "search",
-        "campaign-setup"
+        "lead-generation"
       ],
-      "intent": "instruction"
+      "intent": "strategy"
     },
     {
       "slug": "kontekstnaya-reklama-novostroek",
@@ -2123,12 +2126,10 @@
       "tags": [
         "legal",
         "economics",
-        "search",
-        "campaign-setup",
         "ad-formats",
         "lead-generation"
       ],
-      "intent": "instruction"
+      "intent": "strategy"
     },
     {
       "slug": "yandex-direct-dlya-yuridicheskih-uslug",
@@ -2229,9 +2230,6 @@
       "topicLabel": "Производство и B2B",
       "tags": [
         "b2b",
-        "economics",
-        "search",
-        "website",
         "lead-generation"
       ],
       "intent": "strategy"
@@ -2504,7 +2502,8 @@
       "topic": "analytics",
       "topicLabel": "Аналитика",
       "tags": [
-        "analytics"
+        "analytics",
+        "campaign-setup"
       ],
       "intent": "instruction"
     },
@@ -2655,9 +2654,7 @@
       "topic": "analytics",
       "topicLabel": "Аналитика",
       "tags": [
-        "analytics",
-        "economics",
-        "campaign-setup"
+        "analytics"
       ],
       "intent": "strategy"
     },
@@ -2696,9 +2693,7 @@
       "slug": "operatory-yandex-direct",
       "topic": "direct-tools",
       "topicLabel": "Инструменты Яндекс Директа",
-      "tags": [
-        "automation"
-      ],
+      "tags": [],
       "intent": "strategy"
     },
     {

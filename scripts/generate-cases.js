@@ -78,6 +78,12 @@ function sectionIllustrations(section) {
 }
 
 function validateCaseIllustrationAssets(caseItem) {
+  for (const image of (caseItem.images || [])) {
+    if (!Array.isArray(image.responsiveWidths)) continue;
+    for (const src of [image.src, ...image.responsiveWidths.map((width) => responsiveWebpSrc(image.src, width))]) {
+      if (!fs.existsSync(path.join(root, src))) throw new Error(`${caseItem.slug}: missing gallery asset: ${src}`);
+    }
+  }
   for (const [sectionIndex, section] of (caseItem.sections || []).entries()) {
     for (const illustration of sectionIllustrations(section)) {
       const sourcePath = path.join(root, illustration.src);
@@ -269,7 +275,7 @@ function galleryHtml(images, headingTag = "h2") {
         `<button class="case-gallery__button" type="button" data-lightbox-index="${index}" data-caption="${attr(caption)}"`,
         ` aria-label="${attr(`Открыть скриншот ${index + 1} из ${images.length}`)}"`,
         ` aria-current="${style.current}" tabindex="${style.tabIndex}" style="${attr(style.button)}">`,
-        `<img src="${attr(assetPath(image.src))}" alt="${attr(alt)}" loading="lazy" decoding="async">`,
+        Array.isArray(image.responsiveWidths) ? `<picture><source type="image/webp" srcset="${attr(image.responsiveWidths.map((width) => `${assetPath(responsiveWebpSrc(image.src, width))} ${width}w`).join(", "))}" sizes="(max-width: 720px) calc(100vw - 36px), 860px"><img src="${attr(assetPath(image.src))}" alt="${attr(alt)}" loading="lazy" decoding="async"></picture>` : `<img src="${attr(assetPath(image.src))}" alt="${attr(alt)}" loading="lazy" decoding="async">`,
         `</button></figure>`,
       ].join("");
     })
