@@ -1,0 +1,32 @@
+Удалены файлы без найденных ссылок и связанных адаптивных версий.
+
+.tmp-playwright-check.png
+assets\maxim-portrait-bg-match.jpg
+assets\maxim-portrait-poster-small.jpg
+assets\maxim-portrait-video-frame-mobile.jpg
+blog\01-konversiya-lida-v-prodazhu.jpg
+blog\01-kvalifikaciya-lidov.jpg
+blog\01-medical-clinic-promotion.jpg
+blog\01-prodvizhenie-agentstva-nedvizhimosti.jpg
+blog\01-seo-ili-direkt-skorost.jpg
+blog\02-kvalifikaciya-lidov.jpg
+blog\02-medical-clinic-promotion.jpg
+blog\02-yandex-direct-zapros-obyavlenie-posadochnaya.png
+blog\03-kvalifikaciya-lidov.jpg
+blog\03-medical-clinic-promotion.jpg
+blog\03-optimizaciya-yandex-direct-posle-zapuska.png
+blog\2.1.webp
+blog\2.3.webp
+blog\kontekstnaya-reklama-kommercheskoy-nedvizhimosti-04-analitika-v2.png
+blog\kontekstnaya-reklama-kommercheskoy-nedvizhimosti-04-analitika.png
+blog\nastroyka-yandex-direct-pod-klyuch-etapy.webp
+blog\reklama-agentstva-nedvizhimosti-1.jpg
+blog\reklama-agentstva-nedvizhimosti-2.jpg
+blog\reklama-agentstva-nedvizhimosti-3.jpg
+blog\yandex-direct-dlya-agentstva-nedvizhimosti-1.jpg
+blog\yandex-direct-nedvizhimost-1-structure.jpg
+blog\yandex-direct-nedvizhimost.webp
+
+Всего файлов: 26
+Освобождено байт: 18929147
+Сохранён файл blog/7.2.webp: есть связанный используемый оригинал и адаптивные версии.

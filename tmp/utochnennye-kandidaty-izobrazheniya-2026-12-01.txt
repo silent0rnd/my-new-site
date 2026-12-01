@@ -1,0 +1,32 @@
+Предварительные кандидаты на проверку изображений
+Исключены связанные с исходниками размеры WebP и возможные обложки существующих статей.
+Связи по имени не найдены в проверенных текстовых файлах. Это не подтверждает, что файлы можно удалить.
+Папки drafts и документы рассмотрены отдельно.
+
+1. .tmp-playwright-check.png - 424964 байт
+2. assets\maxim-portrait-bg-match.jpg - 664927 байт
+3. assets\maxim-portrait-poster-small.jpg - 40302 байт
+4. assets\maxim-portrait-video-frame-mobile.jpg - 94597 байт
+5. blog\01-konversiya-lida-v-prodazhu.jpg - 222872 байт
+6. blog\01-kvalifikaciya-lidov.jpg - 641743 байт
+7. blog\01-medical-clinic-promotion.jpg - 932995 байт
+8. blog\01-prodvizhenie-agentstva-nedvizhimosti.jpg - 821922 байт
+9. blog\01-seo-ili-direkt-skorost.jpg - 521686 байт
+10. blog\02-kvalifikaciya-lidov.jpg - 850811 байт
+11. blog\02-medical-clinic-promotion.jpg - 1285192 байт
+12. blog\02-yandex-direct-zapros-obyavlenie-posadochnaya.png - 1363078 байт
+13. blog\03-kvalifikaciya-lidov.jpg - 662096 байт
+14. blog\03-medical-clinic-promotion.jpg - 740009 байт
+15. blog\03-optimizaciya-yandex-direct-posle-zapuska.png - 1383449 байт
+16. blog\2.1.webp - 38674 байт
+17. blog\2.3.webp - 49752 байт
+18. blog\7.2.webp - 80504 байт
+19. blog\kontekstnaya-reklama-kommercheskoy-nedvizhimosti-04-analitika-v2.png - 2932436 байт
+20. blog\kontekstnaya-reklama-kommercheskoy-nedvizhimosti-04-analitika.png - 3448283 байт
+21. blog\nastroyka-yandex-direct-pod-klyuch-etapy.webp - 81800 байт
+22. blog\reklama-agentstva-nedvizhimosti-1.jpg - 325462 байт
+23. blog\reklama-agentstva-nedvizhimosti-2.jpg - 366139 байт
+24. blog\reklama-agentstva-nedvizhimosti-3.jpg - 372621 байт
+25. blog\yandex-direct-dlya-agentstva-nedvizhimosti-1.jpg - 516689 байт
+26. blog\yandex-direct-nedvizhimost-1-structure.jpg - 107894 байт
+27. blog\yandex-direct-nedvizhimost.webp - 38754 байт
