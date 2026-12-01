@@ -2,6 +2,25 @@
   "version": 1,
   "articles": [
     {
+      "slug": "model-aida-v-marketinge",
+      "topic": "local-promotion",
+      "topicLabel": "Локальное продвижение",
+      "tags": [
+        "economics",
+        "lead-generation"
+      ],
+      "intent": "instruction"
+    },
+    {
+      "slug": "akcii-dlya-privlecheniya-klientov",
+      "topic": "local-promotion",
+      "topicLabel": "Локальное продвижение",
+      "tags": [
+        "lead-generation"
+      ],
+      "intent": "strategy"
+    },
+    {
       "slug": "prodvizhenie-parfyumerii",
       "topic": "budget",
       "topicLabel": "Бюджет и стоимость",
@@ -1210,6 +1229,8 @@
       "topic": "analytics",
       "topicLabel": "Аналитика",
       "tags": [
+        "analytics",
+        "campaign-setup",
         "website"
       ],
       "intent": "strategy"
@@ -1552,11 +1573,12 @@
     },
     {
       "slug": "analiz-reklamy-konkurentov",
-      "topic": "direct-tools",
-      "topicLabel": "Инструменты Яндекс Директа",
+      "topic": "marketing",
+      "topicLabel": "Маркетинг",
       "tags": [
-        "economics",
-        "ad-formats"
+        "search",
+        "ad-formats",
+        "website"
       ],
       "intent": "instruction"
     },
