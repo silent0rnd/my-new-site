@@ -975,16 +975,14 @@
     },
     {
       "slug": "bfl-bankrotstvo-fizicheskih-lits",
-      "topic": "local-promotion",
-      "topicLabel": "Локальное продвижение",
+      "topic": "marketing",
+      "topicLabel": "Маркетинг",
       "tags": [
         "economics",
-        "search",
-        "automation",
         "specialist",
         "lead-generation"
       ],
-      "intent": "instruction"
+      "intent": "strategy"
     },
     {
       "slug": "prodvizhenie-badov",
@@ -1145,12 +1143,10 @@
     },
     {
       "slug": "bannernaya-slepota",
-      "topic": "marketing",
-      "topicLabel": "Маркетинг",
-      "tags": [
-        "ad-formats"
-      ],
-      "intent": "strategy"
+      "topic": "metrics",
+      "topicLabel": "Показатели рекламы",
+      "tags": [],
+      "intent": "problem"
     },
     {
       "slug": "konversiya-lida-v-prodazhu",
@@ -1233,7 +1229,11 @@
       "slug": "bidder-yandex-direct",
       "topic": "direct-management",
       "topicLabel": "Настройка Яндекс Директа",
-      "tags": [],
+      "tags": [
+        "automation",
+        "campaign-setup",
+        "comparison"
+      ],
       "intent": "strategy"
     },
     {
