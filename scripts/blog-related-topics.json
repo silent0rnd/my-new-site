@@ -2,6 +2,217 @@
   "version": 1,
   "articles": [
     {
+      "slug": "struktura-lendinga",
+      "topic": "sites",
+      "topicLabel": "Сайты и конверсия",
+      "tags": [
+        "economics",
+        "search",
+        "website",
+        "specialist",
+        "lead-generation"
+      ],
+      "intent": "strategy"
+    },
+    {
+      "slug": "tehnicheskoe-zadanie-na-sayt",
+      "topic": "analytics",
+      "topicLabel": "Аналитика",
+      "tags": [
+        "analytics",
+        "website",
+        "specialist"
+      ],
+      "intent": "instruction"
+    },
+    {
+      "slug": "audit-sayta-samostoyatelno",
+      "topic": "analytics",
+      "topicLabel": "Аналитика",
+      "tags": [
+        "analytics",
+        "website",
+        "lead-generation"
+      ],
+      "intent": "instruction"
+    },
+    {
+      "slug": "konkurentnye-preimushchestva-kompanii",
+      "topic": "marketing",
+      "topicLabel": "Маркетинг",
+      "tags": [
+        "lead-generation"
+      ],
+      "intent": "instruction"
+    },
+    {
+      "slug": "swot-analiz-dlya-malogo-biznesa",
+      "topic": "analytics",
+      "topicLabel": "Аналитика",
+      "tags": [
+        "analytics",
+        "economics"
+      ],
+      "intent": "instruction"
+    },
+    {
+      "slug": "skolko-stoit-sayt-v-2026-godu",
+      "topic": "ecommerce",
+      "topicLabel": "Интернет-магазины",
+      "tags": [
+        "ecommerce",
+        "economics",
+        "website",
+        "comparison"
+      ],
+      "intent": "strategy"
+    },
+    {
+      "slug": "kak-sostavit-offer",
+      "topic": "metrics",
+      "topicLabel": "Показатели рекламы",
+      "tags": [
+        "economics",
+        "lead-generation"
+      ],
+      "intent": "instruction"
+    },
+    {
+      "slug": "kak-proverit-spros-na-tovar-ili-uslugu",
+      "topic": "budget",
+      "topicLabel": "Бюджет и стоимость",
+      "tags": [
+        "economics"
+      ],
+      "intent": "instruction"
+    },
+    {
+      "slug": "analiz-konkurentov-v-marketinge",
+      "topic": "budget",
+      "topicLabel": "Бюджет и стоимость",
+      "tags": [
+        "economics"
+      ],
+      "intent": "instruction"
+    },
+    {
+      "slug": "ceny-na-sayte-pokazyvat-ili-net",
+      "topic": "local-promotion",
+      "topicLabel": "Локальное продвижение",
+      "tags": [
+        "economics",
+        "website",
+        "lead-generation"
+      ],
+      "intent": "service"
+    },
+    {
+      "slug": "yuzabiliti-sayta",
+      "topic": "metrics",
+      "topicLabel": "Показатели рекламы",
+      "tags": [
+        "economics",
+        "website",
+        "lead-generation"
+      ],
+      "intent": "instruction"
+    },
+    {
+      "slug": "dizayn-doverie-klientov",
+      "topic": "marketing",
+      "topicLabel": "Маркетинг",
+      "tags": [
+        "economics",
+        "website",
+        "lead-generation"
+      ],
+      "intent": "instruction"
+    },
+    {
+      "slug": "kviz-sayt-chto-eto-i-kak-sozdat",
+      "topic": "metrics",
+      "topicLabel": "Показатели рекламы",
+      "tags": [
+        "economics",
+        "website",
+        "lead-generation"
+      ],
+      "intent": "explanation"
+    },
+    {
+      "slug": "mediynaya-reklama-dlya-biznesa",
+      "topic": "marketing",
+      "topicLabel": "Маркетинг",
+      "tags": [
+        "economics",
+        "lead-generation"
+      ],
+      "intent": "instruction"
+    },
+    {
+      "slug": "kross-marketing-dlya-malogo-biznesa",
+      "topic": "marketing",
+      "topicLabel": "Маркетинг",
+      "tags": [
+        "economics",
+        "lead-generation"
+      ],
+      "intent": "instruction"
+    },
+    {
+      "slug": "programma-loyalnosti",
+      "topic": "local-promotion",
+      "topicLabel": "Локальное продвижение",
+      "tags": [
+        "economics"
+      ],
+      "intent": "instruction"
+    },
+    {
+      "slug": "pochemu-dorozhaet-reklama-yandex-direct",
+      "topic": "budget",
+      "topicLabel": "Бюджет и стоимость",
+      "tags": [
+        "economics",
+        "lead-generation"
+      ],
+      "intent": "problem"
+    },
+    {
+      "slug": "sroki-seo-prodvizheniya",
+      "topic": "budget",
+      "topicLabel": "Бюджет и стоимость",
+      "tags": [
+        "economics",
+        "website",
+        "seo",
+        "lead-generation"
+      ],
+      "intent": "strategy"
+    },
+    {
+      "slug": "prodvizhenie-v-neyrosetyah",
+      "topic": "budget",
+      "topicLabel": "Бюджет и стоимость",
+      "tags": [
+        "economics",
+        "website",
+        "lead-generation"
+      ],
+      "intent": "instruction"
+    },
+    {
+      "slug": "propushchennye-zvonki-klientov",
+      "topic": "budget",
+      "topicLabel": "Бюджет и стоимость",
+      "tags": [
+        "economics",
+        "campaign-setup",
+        "lead-generation"
+      ],
+      "intent": "instruction"
+    },
+    {
       "slug": "model-aida-v-marketinge",
       "topic": "local-promotion",
       "topicLabel": "Локальное продвижение",

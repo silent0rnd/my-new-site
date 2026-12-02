@@ -1,0 +1,4 @@
+const fs=require('fs');const path=require('path');const articles=require('./three-articles-content.js');const root=path.resolve(__dirname,'..');
+const reference=fs.readFileSync(path.join(root,'blog/analiz-konkurentov-v-marketinge/index.html'),'utf8');
+const author=reference.match(/<aside class="article-author"[\s\S]*?<\/aside>/);if(!author)throw Error('Author missing');
+for(const a of articles){const file=path.join(root,'blog',a.slug,'index.html');let html=fs.readFileSync(file,'utf8');html=html.replaceAll('{{H1}}',a.h1).replace('<link rel="icon" href="/assets/avatar-donut.svg?v=2"', '<link rel="icon" href="/favicon.ico" sizes="any" />\n  <link rel="icon" href="/favicon-32x32.png" type="image/png" sizes="32x32" />\n  <link rel="icon" href="/assets/avatar-donut.svg?v=2"');html=html.replace(/<aside class="article-author"[\s\S]*?<\/aside>/,author[0]);fs.writeFileSync(file,html);}
