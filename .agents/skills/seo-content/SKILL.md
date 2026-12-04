@@ -17,15 +17,16 @@ metadata:
 
 ## Naklikay article workflow
 
-For requests to create or plan an article for naklikay.ru, keep the existing content-quality analysis and additionally route the work through the imported article package:
+For requests to create, plan, or substantively edit an article for naklikay.ru, apply the project rules below. The project-specific depth, length, evidence, and linking rules take precedence over the generic guidance in this skill.
 
 - `STANDARD` covers practical SEO articles, instructions, comparisons, diagnostics, and mixed informational-commercial topics.
 - `FORECAST` covers niche promotion with market research, advertising economics, budget and lead or sales calculations, and an explicit forecast.
-- Use [references/seo-agent-stati-prognozy-instruktsii/instructions/00-poryadok-raboty.md](references/seo-agent-stati-prognozy-instruktsii/instructions/00-poryadok-raboty.md) as the stage and stop-point contract.
-- Use [references/seo-agent-stati-prognozy-instruktsii/instructions/02-instruktsiya-dlya-seo-statey-final.md](references/seo-agent-stati-prognozy-instruktsii/instructions/02-instruktsiya-dlya-seo-statey-final.md) for the common article rules.
-- For `FORECAST`, also use [references/seo-agent-stati-prognozy-instruktsii/instructions/instruktsiya-statya-prognoz-v17.md](references/seo-agent-stati-prognozy-instruktsii/instructions/instruktsiya-statya-prognoz-v17.md) and its compatibility overrides.
+- Use the [current project workflow](../../../docs/research-article-workflow.md) for new research-based instructions and forecasts, and `blog` for implementation and editing scope.
+- Use the common article rules for the [direct answer after H1](references/seo-agent-stati-prognozy-instruktsii/instructions/02-instruktsiya-dlya-seo-statey-final.md#прямой-ответ-в-начале-статьи), [contextual and inbound internal links and related articles](references/seo-agent-stati-prognozy-instruktsii/instructions/02-instruktsiya-dlya-seo-statey-final.md#внутренняя-перелинковка), and the [opening and linking criteria](references/seo-agent-stati-prognozy-instruktsii/instructions/02-instruktsiya-dlya-seo-statey-final.md#финальная-проверка-начала-и-перелинковки).
+- Apply the [project Title and H1 rules](references/seo-agent-stati-prognozy-instruktsii/instructions/02-instruktsiya-dlya-seo-statey-final.md#подготовка-title-и-h1) for every article type. Natural query forms take precedence over generic exact-match checks. Recheck the selected pair against the finished text.
+- For `FORECAST`, also use [the forecast instruction](references/seo-agent-stati-prognozy-instruktsii/instructions/instruktsiya-statya-prognoz-v17.md) and [its current overrides and depth requirements](references/seo-agent-stati-prognozy-instruktsii/instructions/05-sovmestimost-prognoza.md).
 
-The first response for a new topic is only the analysis, outline, illustration count, and complete `IMAGE-SPEC` set. Do not output the full article or generate images until the user advances the workflow. Keep facts, calculations, and forecasts separate; do not invent cases, URLs, or market averages.
+Research the reader's major questions across relevant source types, then map each question to an evidenced answer. Before local publication, use the common instruction’s single editorial review, without the generic scoring or report format below, and fix shallow or missing answers within the assignment. Keep facts, calculations, and forecasts separate. Do not invent cases, URLs, or market averages.
 
 ## Google's "Who / How / Why" Test (canonical heuristic)
 
@@ -103,7 +104,7 @@ Compare against page type minimums:
 - No keyword stuffing
 
 ### Content Structure
-- Logical heading hierarchy (H1 -> H2 -> H3)
+- Logical heading hierarchy with H2 sections and H3 subsections under a single H1
 - Scannable sections with descriptive headings
 - Bullet/numbered lists where appropriate
 - Table of contents for long-form content
@@ -115,7 +116,7 @@ Compare against page type minimums:
 - Charts/graphs for statistics
 
 ### Internal Linking
-- 3-5 relevant internal links per 1000 words
+- For Naklikay, use the project linking rules above. For other sites, consider 3-5 relevant internal links per 1000 words.
 - Descriptive anchor text
 - Links to related content
 - No orphan pages
@@ -154,7 +155,7 @@ Optimize for AI search engines (ChatGPT, Perplexity, Google AI Overviews):
 
 - Clear, quotable statements with statistics/facts
 - Structured data (especially for data points)
-- Strong heading hierarchy (H1->H2->H3 flow)
+- Clear hierarchy with H2 sections and H3 subsections under a single H1
 - Answer-first formatting for key questions
 - Tables and lists for comparative data
 - Clear attribution and source citations

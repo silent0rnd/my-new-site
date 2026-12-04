@@ -14,9 +14,13 @@ description: >-
 
 ## Article workflow connection
 
-The imported article package is stored under `seo-content/references/seo-agent-stati-prognozy-instruktsii/`. Use its `00-poryadok-raboty.md` for stage boundaries, the common SEO article instruction for evidence and content quality, and the forecast instruction plus compatibility file for `FORECAST` materials.
+Use the [current article workflow](../../../docs/research-article-workflow.md) for new research-based instructions and forecasts. For substantive article audits and separate SEO assignments, use the [common article instruction](../seo-content/references/seo-agent-stati-prognozy-instruktsii/instructions/02-instruktsiya-dlya-seo-statey-final.md) for research, content depth and the pre-publication audit, and the [forecast instruction and current overrides](../seo-content/references/seo-agent-stati-prognozy-instruktsii/instructions/05-sovmestimost-prognoza.md) for `FORECAST`.
 
 For `FORECAST`, independently recalculate CPC, CPL, CPA or CAC, lead-to-sale conversion, budget, and stated assumptions. Keep published data, author calculations, and forecasts separate. Use this skill for intent, cannibalization, metadata, internal-link, source-quality, and validation checks; `blog` remains responsible for site HTML, builds, and publication.
+
+For Naklikay, audit the [opening answer and internal linking](../seo-content/references/seo-agent-stati-prognozy-instruktsii/instructions/02-instruktsiya-dlya-seo-statey-final.md#финальная-проверка-начала-и-перелинковки) against project criteria, including inbound links and related articles.
+
+For an article heading review, apply the [project Title and H1 rules](../seo-content/references/seo-agent-stati-prognozy-instruktsii/instructions/02-instruktsiya-dlya-seo-statey-final.md#подготовка-title-и-h1) and check available URL-level rankings, impressions, CTR, and traffic queries before proposing changes.
 
 ## Роль
 
@@ -42,11 +46,10 @@ SEO-навык, второй сборщик, вторую карту интен�
 ## Обязательные контрольные действия
 
 1. Прочитать применимые `AGENTS.md`, нужные исходники и инструкции текущего
-   `blog`, но не менять `blog` или его конвейер.
+   `blog`. Правила навыков и конвейер меняй только по прямому заданию на их обновление.
 2. Найти актуальную таблицу `SEO мониторинг naklikay.ru` (листы `Журнал
    усилений`, `Страницы`, `Запросы`, `История страниц`, `Проблемы`, при наличии
-   `Метрика`, `Фразы`, `Реестр URL`), карту интентов, источники Google/Яндекса,
-   текущий сайт и доступ к Bing. Названия не гарантируют наличия доступа.
+   `Метрика`, `Фразы`, `Реестр URL`), карту интентов, доступные источники Яндекса и текущий сайт. Для исследования статей используй Яндекс Вебмастер, Вордстат и органическую выдачу Яндекса; данные Google и Google Search Console получай только по прямому указанию пользователя. Доступ к Bing проверяй, когда он нужен по задаче. Названия не гарантируют наличия доступа.
 3. Проверить живость и схему источника, обновление, полный период, пропуски,
    гранулярность `URL + запрос`, поисковую систему, страну/регион и статус API.
    Не приравнивать пустоту к нулю и не складывать смешанные агрегаты.
@@ -92,7 +95,7 @@ SEO-навык, второй сборщик, вторую карту интен�
 
 - Запрещено без отдельного явного разрешения: production-публикация, массовая
   замена контента, удаление страниц, изменение 301/302, canonical, robots,
-  sitemap, noindex, slug и URL; вмешательство в Webvisor, расписания,
+  sitemap, кроме штатного локального обновления по `AGENTS.md`, noindex, slug и URL; вмешательство в Webvisor, расписания,
   внешние API, токены и действующие Google-таблицы.
 - В Bing AI Performance не выдавать citations за переходы, позиции, продажи,
   охват всех LLM или доказательство влияния конкретной SEO-правки.

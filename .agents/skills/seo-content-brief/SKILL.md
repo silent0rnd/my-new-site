@@ -21,11 +21,13 @@ metadata:
 
 ## Naklikay article handoff
 
-For naklikay.ru article requests, classify the material as `STANDARD` or `FORECAST` and make the brief the first workflow stage. Include intent, audience, existing-page strengths to preserve, cannibalization risk, verified facts and dates, H2/H3 structure, calculation assumptions, internal-link targets from real site URLs, and the exact number and placement of `IMAGE-SPEC` blocks. Stop after the brief and illustration specifications. Do not write the full `ARTICLE-BODY` or generate images at this stage.
+For naklikay.ru article requests, classify the material as `STANDARD` or `FORECAST`. Map each intent cluster to a reader question, a useful answer, a supporting source or explicit data gap, and a section. Include the audience, strengths of existing content, cannibalization risk, checked dates and facts, applicable sector conditions and cases, calculation assumptions, and verified internal links. Compare strong competing answers and state what the planned section adds. A request for a brief alone ends at the brief.
 
-Use the imported workflow at `../seo-content/references/seo-agent-stati-prognozy-instruktsii/`, especially `instructions/00-poryadok-raboty.md`. For `FORECAST`, separate published figures, author calculations, and forecast assumptions, and prefer recent Russian evidence. Do not turn one case into a market average.
+When the brief is part of an article assignment, follow the [project workflow](../../../docs/research-article-workflow.md) for draft and illustration timing and the [common article rules](../seo-content/references/seo-agent-stati-prognozy-instruktsii/instructions/02-instruktsiya-dlya-seo-statey-final.md) for research and depth. Map the [direct opening answer](../seo-content/references/seo-agent-stati-prognozy-instruktsii/instructions/02-instruktsiya-dlya-seo-statey-final.md#прямой-ответ-в-начале-статьи) and [internal links in both directions](../seo-content/references/seo-agent-stati-prognozy-instruktsii/instructions/02-instruktsiya-dlya-seo-statey-final.md#внутренняя-перелинковка) in the brief. Generic word counts and competitor lengths remain planning aids. For `FORECAST`, plan the [applicable forecast topics](../seo-content/references/seo-agent-stati-prognozy-instruktsii/instructions/05-sovmestimost-prognoza.md#глубина-разбора-forecast). Keep published figures, author calculations, and forecast assumptions separate.
 
 Generate research-backed content briefs that help writers produce pages capable of outranking current top results. Briefs include competitor analysis with gap scoring, per-section word count breakdowns, keyword placement rules, and page-type-specific templates.
+
+For Naklikay, apply the [project Title and H1 rules](../seo-content/references/seo-agent-stati-prognozy-instruktsii/instructions/02-instruktsiya-dlya-seo-statey-final.md#подготовка-title-и-h1) in place of the generic Title length, placement, and keyword rules below. Ground the brief in the primary query, natural variants, secondary queries, intent, available search volume, and relevant top-ten results from Yandex and Google. Compare candidates internally and include only the selected pair.
 
 ## Process
 
@@ -108,7 +110,7 @@ Read `references/keyword-density.md` for the full rules. Summary:
 - First 1-2 mentions help establish topic context. Diminishing returns after.
 - For a 1,000-word article, avoid forced repetition across headings, body, and alt text.
 
-**Primary keyword must appear in:**
+**Generic keyword placement checklist (use the project rules for Naklikay):**
 1. Title tag (near the front)
 2. H1 tag (near the front)
 3. URL slug
@@ -135,7 +137,7 @@ Read `references/keyword-density.md` for the full rules. Summary:
 
 ## Meta Tag Rules
 
-**Title tag:**
+**Title tag for projects without a site-specific rule:**
 - 50-60 characters (never under 50, never over 60)
 - Primary keyword first, brand name last
 - Separate brand with a pipe or dash (match the site's existing pattern)
@@ -205,7 +207,7 @@ Always output in this exact structure:
 ### Recommended Meta Tags
 
 **Title**
-[title, 60 chars max]
+[Selected Title according to the applicable project rules]
 
 **Meta Description**
 [description, 150 chars max]

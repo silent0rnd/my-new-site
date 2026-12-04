@@ -2,6 +2,144 @@
   "version": 1,
   "articles": [
     {
+      "slug": "prodvizhenie-stroitelstva-skladov-i-angarov-2027",
+      "topic": "budget",
+      "topicLabel": "Бюджет и стоимость",
+      "tags": [
+        "economics",
+        "avito",
+        "lead-generation"
+      ],
+      "intent": "strategy"
+    },
+    {
+      "slug": "reklama-stroitelstva-basseynov",
+      "topic": "construction",
+      "topicLabel": "Строительство",
+      "tags": [
+        "economics",
+        "lead-generation"
+      ],
+      "intent": "instruction"
+    },
+    {
+      "slug": "prodvizhenie-reklama-prokata-avto",
+      "topic": "budget",
+      "topicLabel": "Бюджет и стоимость",
+      "tags": [
+        "economics",
+        "campaign-setup",
+        "lead-generation"
+      ],
+      "intent": "instruction"
+    },
+    {
+      "slug": "prodvizhenie-ban-bochek",
+      "topic": "budget",
+      "topicLabel": "Бюджет и стоимость",
+      "tags": [
+        "economics",
+        "telegram",
+        "avito",
+        "lead-generation"
+      ],
+      "intent": "service"
+    },
+    {
+      "slug": "prodvizhenie-arendy-spectehniki",
+      "topic": "marketing",
+      "topicLabel": "Маркетинг",
+      "tags": [
+        "economics",
+        "campaign-setup",
+        "avito",
+        "lead-generation"
+      ],
+      "intent": "strategy"
+    },
+    {
+      "slug": "kak-povysit-doverie-k-saytu",
+      "topic": "direct-management",
+      "topicLabel": "Настройка Яндекс Директа",
+      "tags": [
+        "website",
+        "lead-generation"
+      ],
+      "intent": "instruction"
+    },
+    {
+      "slug": "pokazatel-otkazov-v-yandex-metrike",
+      "topic": "analytics",
+      "topicLabel": "Аналитика",
+      "tags": [
+        "analytics",
+        "website",
+        "lead-generation"
+      ],
+      "intent": "instruction"
+    },
+    {
+      "slug": "upali-ohvaty-rsya",
+      "topic": "analytics",
+      "topicLabel": "Аналитика",
+      "tags": [
+        "economics",
+        "automation",
+        "ad-formats"
+      ],
+      "intent": "problem"
+    },
+    {
+      "slug": "crm-dlya-malogo-biznesa",
+      "topic": "analytics",
+      "topicLabel": "Аналитика",
+      "tags": [
+        "analytics",
+        "lead-generation"
+      ],
+      "intent": "strategy"
+    },
+    {
+      "slug": "yunit-ekonomika",
+      "topic": "ecommerce",
+      "topicLabel": "Интернет-магазины",
+      "tags": [
+        "economics",
+        "lead-generation"
+      ],
+      "intent": "explanation"
+    },
+    {
+      "slug": "kak-napisat-prodayushchiy-tekst-dlya-sayta",
+      "topic": "direct-management",
+      "topicLabel": "Настройка Яндекс Директа",
+      "tags": [
+        "website",
+        "lead-generation"
+      ],
+      "intent": "instruction"
+    },
+    {
+      "slug": "skorost-zagruzki-sayta",
+      "topic": "analytics",
+      "topicLabel": "Аналитика",
+      "tags": [
+        "analytics",
+        "website"
+      ],
+      "intent": "instruction"
+    },
+    {
+      "slug": "152-fz-dlya-sayta-2027",
+      "topic": "analytics",
+      "topicLabel": "Аналитика",
+      "tags": [
+        "analytics",
+        "website"
+      ],
+      "intent": "strategy"
+    },
+    {
       "slug": "struktura-lendinga",
       "topic": "sites",
       "topicLabel": "Сайты и конверсия",
@@ -79,8 +217,8 @@
     },
     {
       "slug": "kak-proverit-spros-na-tovar-ili-uslugu",
-      "topic": "budget",
-      "topicLabel": "Бюджет и стоимость",
+      "topic": "metrics",
+      "topicLabel": "Показатели рекламы",
       "tags": [
         "economics"
       ],
@@ -108,8 +246,8 @@
     },
     {
       "slug": "yuzabiliti-sayta",
-      "topic": "metrics",
-      "topicLabel": "Показатели рекламы",
+      "topic": "analytics",
+      "topicLabel": "Аналитика",
       "tags": [
         "economics",
         "website",
@@ -130,8 +268,8 @@
     },
     {
       "slug": "kviz-sayt-chto-eto-i-kak-sozdat",
-      "topic": "metrics",
-      "topicLabel": "Показатели рекламы",
+      "topic": "analytics",
+      "topicLabel": "Аналитика",
       "tags": [
         "economics",
         "website",
@@ -180,8 +318,8 @@
     },
     {
       "slug": "sroki-seo-prodvizheniya",
-      "topic": "budget",
-      "topicLabel": "Бюджет и стоимость",
+      "topic": "channel-choice",
+      "topicLabel": "Выбор рекламного канала",
       "tags": [
         "economics",
         "website",
@@ -203,8 +341,8 @@
     },
     {
       "slug": "propushchennye-zvonki-klientov",
-      "topic": "budget",
-      "topicLabel": "Бюджет и стоимость",
+      "topic": "analytics",
+      "topicLabel": "Аналитика",
       "tags": [
         "economics",
         "campaign-setup",
@@ -293,7 +431,7 @@
         "seo",
         "lead-generation"
       ],
-      "intent": "strategy"
+      "intent": "instruction"
     },
     {
       "slug": "prodvizhenie-promyshlennogo-alpinizma-2027",

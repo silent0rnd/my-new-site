@@ -72,7 +72,103 @@ test(requestedSlug ? "target article has three valid related links after the aut
       assert.ok(fs.existsSync(path.join(blogDir, relatedSlug, "index.html")), `${slug} links to missing article ${relatedSlug}`);
     }
 
-    if (archiveSlugs.has(slug)) {
+    if (slug === "vebvizor-karta-klikov-i-skrollinga-yandex-metrika") {
+      assert.deepEqual(relatedSlugs, ["taym-aut-vizita-v-yandex-metrike", "pokazatel-otkazov-v-yandex-metrike", "yuzabiliti-sayta"]);
+    } else if (slug === "ceny-na-sayte-pokazyvat-ili-net") {
+      assert.deepEqual(relatedSlugs, ["kviz-sayt-chto-eto-i-kak-sozdat", "akcii-dlya-privlecheniya-klientov", "yunit-ekonomika"]);
+    } else if (slug === "prodvizhenie-magazina-postelnogo-belya") {
+      assert.deepEqual(relatedSlugs, ["yunit-ekonomika", "ecommerce-yandex-metrika", "yandex-direct-dlya-internet-magazina"]);
+    } else if (slug === "programma-loyalnosti") {
+      assert.deepEqual(relatedSlugs, ["yunit-ekonomika", "akcii-dlya-privlecheniya-klientov", "crm-dlya-malogo-biznesa"]);
+    } else if (slug === "kak-sostavit-offer") {
+      assert.deepEqual(relatedSlugs, ["konkurentnye-preimushchestva-kompanii", "model-aida-v-marketinge", "struktura-lendinga"]);
+    } else if (slug === "reklama-stroitelstva-basseynov") {
+      assert.deepEqual(relatedSlugs, ["kvalifikaciya-lidov-v-prodazhah", "propushchennye-zvonki-klientov", "reklama-stroitelnogo-magazina"]);
+    } else if (slug === "dizayn-doverie-klientov") {
+      assert.deepEqual(relatedSlugs, ["kak-povysit-doverie-k-saytu", "yuzabiliti-sayta", "struktura-lendinga"]);
+    } else if (slug === "propushchennye-zvonki-klientov") {
+      assert.deepEqual(relatedSlugs, ["crm-dlya-malogo-biznesa", "kolltreking-dlya-yandeks-direkt", "yunit-ekonomika"]);
+    } else if (slug === "akcii-dlya-privlecheniya-klientov") {
+      assert.deepEqual(relatedSlugs, ["yunit-ekonomika", "programma-loyalnosti", "ceny-na-sayte-pokazyvat-ili-net"]);
+    } else if (slug === "lichnyy-kabinet-yandex-direct") {
+      assert.deepEqual(relatedSlugs, [
+        "master-otchetov-yandex-direct",
+        "predstavitel-v-yandex-direct",
+        "upravlyayushchiy-akkaunt-yandex-direct",
+      ]);
+    } else if (slug === "kak-povysit-doverie-k-saytu") {
+      assert.deepEqual(relatedSlugs, [
+        "dizayn-doverie-klientov",
+        "ceny-na-sayte-pokazyvat-ili-net",
+        "struktura-lendinga",
+      ]);
+    } else if (slug === "yunit-ekonomika") {
+      assert.deepEqual(relatedSlugs, [
+        "stoimost-privlecheniya-klienta-cac",
+        "akcii-dlya-privlecheniya-klientov",
+        "programma-loyalnosti",
+      ]);
+    } else if (slug === "model-aida-v-marketinge") {
+      assert.deepEqual(relatedSlugs, [
+        "kak-sostavit-offer",
+        "struktura-lendinga",
+        "jtbd-v-marketinge",
+      ]);
+    } else if (slug === "konkurentnye-preimushchestva-kompanii") {
+      assert.deepEqual(relatedSlugs, [
+        "analiz-konkurentov-v-marketinge",
+        "kak-sostavit-offer",
+        "utp-v-marketinge",
+      ]);
+    } else if (slug === "swot-analiz-dlya-malogo-biznesa") {
+      assert.deepEqual(relatedSlugs, [
+        "analiz-konkurentov-v-marketinge",
+        "kak-proverit-spros-na-tovar-ili-uslugu",
+        "konkurentnye-preimushchestva-kompanii",
+      ]);
+    } else if (slug === "skolko-stoit-sayt-v-2026-godu") {
+      assert.deepEqual(relatedSlugs, [
+        "tehnicheskoe-zadanie-na-sayt",
+        "struktura-lendinga",
+        "yunit-ekonomika",
+      ]);
+    } else if (slug === "kak-nastroit-avito-reklamu") {
+      assert.deepEqual(relatedSlugs, [
+        "avito-ili-yandex-direct",
+        "reklama-stroitelnogo-magazina",
+        "prodvizhenie-natyazhnyh-potolkov",
+      ]);
+    } else if (slug === "kviz-sayt-chto-eto-i-kak-sozdat") {
+      assert.deepEqual(relatedSlugs, [
+        "celi-dlya-marquiza-v-yandex-metrike",
+        "ceny-na-sayte-pokazyvat-ili-net",
+        "crm-dlya-malogo-biznesa",
+      ]);
+    } else if (slug === "kross-marketing-dlya-malogo-biznesa") {
+      assert.deepEqual(relatedSlugs, [
+        "akcii-dlya-privlecheniya-klientov",
+        "programma-loyalnosti",
+        "yunit-ekonomika",
+      ]);
+    } else if (slug === "kak-proverit-spros-na-tovar-ili-uslugu") {
+      assert.deepEqual(relatedSlugs, [
+        "analiz-konkurentov-v-marketinge",
+        "kak-sostavit-offer",
+        "prognoz-byudzheta-yandex-direct",
+      ]);
+    } else if (slug === "pochemu-ne-rabotaet-reklama-vkontakte") {
+      assert.deepEqual(relatedSlugs, [
+        "reklama-vk-ili-yandex-direct",
+        "audit-sayta-samostoyatelno",
+        "crm-dlya-malogo-biznesa",
+      ]);
+    } else if (slug === "upali-ohvaty-rsya") {
+      assert.deepEqual(relatedSlugs, [
+        "pokazatel-otkazov-v-yandex-metrike",
+        "minus-ploshchadki-dlya-rsya",
+        "mediynaya-reklama-dlya-biznesa",
+      ]);
+    } else if (archiveSlugs.has(slug)) {
       const topicRecord = topicsBySlug.get(slug);
       assert.ok(topicRecord, `${slug} is missing from the service topic index`);
       const topic = topicRecord.topic;

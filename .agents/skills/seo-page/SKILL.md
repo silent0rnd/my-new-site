@@ -20,12 +20,16 @@ metadata:
 
 When the analyzed URL is a naklikay.ru article, preserve its slug, canonical, useful existing sections, confirmed facts, and working internal links. Feed the page analysis into the `STANDARD` or `FORECAST` brief before any article text is written. Check cannibalization against real site URLs and do not propose a new competing URL without a confirmed intent gap.
 
+Assess headings by the [project Title and H1 rules](../seo-content/references/seo-agent-stati-prognozy-instruktsii/instructions/02-instruktsiya-dlya-seo-statey-final.md#подготовка-title-и-h1). For Naklikay the Title length guideline is 50-70 characters with spaces and natural query forms are valid. Check available rankings, impressions, CTR, and traffic queries before advising a change.
+
+Identify substantive reader questions with missing or shallow answers by inspecting the actual text and strong competing pages. Report the specific gap and the practical explanation, example, or evidence that would close it. Apply the [project content audit](../seo-content/references/seo-agent-stati-prognozy-instruktsii/instructions/02-instruktsiya-dlya-seo-statey-final.md#аудит-содержательности-перед-публикацией) for substantive revisions. Check the [direct answer, internal links and related articles](../seo-content/references/seo-agent-stati-prognozy-instruktsii/instructions/02-instruktsiya-dlya-seo-statey-final.md#финальная-проверка-начала-и-перелинковки) against the project criteria. Respect the project's external-attribution rules.
+
 ## What to Analyze
 
 ### On-Page SEO
-- Title tag: 50-60 characters, includes primary keyword, unique
+- Title tag: unique, uses the primary query naturally, with 50-60 characters as a generic guideline for projects without a site-specific rule
 - Meta description: 150-160 characters, compelling, includes keyword
-- H1: exactly one, matches page intent, includes keyword
+- H1: exactly one, matches page intent and uses a natural formulation
 - H2-H6: logical hierarchy (no skipped levels), descriptive
 - URL: short, descriptive, hyphenated, no parameters
 - Internal links: sufficient, relevant anchor text, no orphan pages
@@ -77,7 +81,7 @@ Images:          XX/100  ████████░░
 ```
 
 ### Issues Found
-Organized by priority: Critical -> High -> Medium -> Low
+Organized from critical to low priority, with high and medium priorities in between
 
 ### Recommendations
 Specific, actionable improvements with expected impact

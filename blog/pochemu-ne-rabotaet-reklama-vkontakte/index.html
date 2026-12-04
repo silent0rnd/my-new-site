@@ -21,7 +21,7 @@
   <meta property="og:image:width" content="2896" />
   <meta property="og:image:height" content="2172" />
   <meta property="article:published_time" content="2026-11-19" />
-  <meta property="article:modified_time" content="2026-11-19" />
+  <meta property="article:modified_time" content="2026-12-04" />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="Почему не работает реклама ВКонтакте: диагностика VK Ads" />
   <meta name="twitter:description" content="Проверяем, где теряются показы, клики, заявки и продажи в рекламной связке VK Ads." />
@@ -35,7 +35,7 @@
     "url": "https://naklikay.ru/blog/pochemu-ne-rabotaet-reklama-vkontakte/",
     "inLanguage": "ru-RU",
     "datePublished": "2026-11-19",
-    "dateModified": "2026-11-19",
+    "dateModified": "2026-12-04",
     "mainEntityOfPage": {
       "@type": "WebPage",
       "@id": "https://naklikay.ru/blog/pochemu-ne-rabotaet-reklama-vkontakte/"
@@ -75,8 +75,8 @@
       <nav class="article-breadcrumbs" aria-label="Хлебные крошки"><a href="../../">Главная</a><span>/</span><a href="../">Блог</a><span>/</span><span>Почему не работает реклама ВКонтакте</span></nav>
       <p class="article-meta">Опубликовано: <time datetime="2026-11-19">19 ноября 2026</time></p><h1>Почему не работает реклама ВКонтакте</h1>
       
-      <p class="article-lead">Если реклама ВКонтакте не даёт заявок, сначала нужно определить, где обрывается путь от показа до продажи. Причина может быть в событии, аудитории, объявлении, посадочной странице или обработке обращения. Поэтому менять таргетинг и увеличивать бюджет до проверки всей связки рискованно.</p>
-      <aside class="content-key-point"><p>Коротко</p><ul><li>Нет показов - проверьте статус кампании, объявления, аудиторию и доступность размещения.</li><li>Есть клики, но нет заявок - сверьте событие, форму, страницу и фактический путь клиента.</li><li>Есть заявки, но нет продаж - проверьте качество обращений и работу менеджера.</li><li>Меняйте по одному параметру и фиксируйте, что именно изменилось.</li></ul></aside>
+      <p class="article-lead">Если реклама ВКонтакте не работает, найдите первый этап без результата: нет показов, целевых кликов, заявок или продаж. До первого показа проверьте статус, оплату, даты, аудиторию и стратегию; после клика отдельно проверьте путь заявки и её обработку.</p>
+      <aside class="content-key-point"><p>Коротко</p><ul><li>Если показов нет, проверьте статусы, модерацию, оплату, даты, ограничения аудитории и стратегии в VK Рекламе.</li><li>Если показы есть, но целевых кликов нет, сопоставьте объявление и аудиторию, затем проверьте переход на нужную страницу или форму.</li><li>Если клики есть, а заявок нет, выполните контрольную отправку и проверьте событие, доставку и отсутствие дублей в CRM.</li><li>Если заявки есть, а продаж нет, изучите качество обращений, обработку менеджером и сроки сделки до решения о смене канала.</li></ul></aside>
 
       <figure class="article-figure"><picture data-blog-responsive="true"><source type="image/webp" srcset="01-diagnostika-vk-ads-640.webp 640w, 01-diagnostika-vk-ads-1080.webp 1080w, 01-diagnostika-vk-ads-1720.webp 1720w" sizes="(max-width: 720px) calc(100vw - 36px), 860px" /><img src="01-diagnostika-vk-ads.jpg" alt="Схема диагностики рекламы ВКонтакте по событиям, аудитории, креативу, посадочной странице и качеству лида" width="2896" height="2172" loading="lazy" decoding="async" /></picture><figcaption>Диагностика VK Ads должна охватывать всю рекламную связку, а не один показатель.</figcaption></figure>
 
@@ -87,6 +87,28 @@
   <ol class="article-toc__list">
     <li class="article-toc__item">
       <a class="article-toc__link article-toc__link--section" href="#section-kak-ponyat-gde-imenno-obryvaetsya-reklamnaya-voronka" data-article-anchor>Как понять, где именно обрывается рекламная воронка</a>
+    </li>
+    <li class="article-toc__item">
+      <a class="article-toc__link article-toc__link--section" href="#diagnostika-do-pervogo-pokaza" data-article-anchor>Нет показов: что проверить до запуска</a>
+    </li>
+    <li class="article-toc__item">
+      <a class="article-toc__link article-toc__link--section" href="#net-tselevykh-klikov" data-article-anchor>Показы есть, но нет целевых кликов</a>
+    </li>
+    <li class="article-toc__item article-toc__item--has-children">
+      <div class="article-toc__section-row">
+      <a class="article-toc__link article-toc__link--section" href="#proverka-sayta-i-lid-formy" data-article-anchor>Клики есть, но заявок нет: сайт и лид-форма</a>
+        <button class="article-toc__toggle" type="button" aria-expanded="false" aria-controls="article-toc-subsections-4" aria-label="Показать подразделы: Клики есть, но заявок нет: сайт и лид-форма">
+          <span aria-hidden="true">2</span>
+          <svg viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="m5 7.5 5 5 5-5" /></svg>
+        </button>
+      </div>
+      <ol class="article-toc__sublist" id="article-toc-subsections-4" hidden>
+        <li><a class="article-toc__link article-toc__link--subsection" href="#zayavka-s-sayta" data-article-anchor>Если реклама ведёт на сайт</a></li>
+        <li><a class="article-toc__link article-toc__link--subsection" href="#vstroennaya-lid-forma" data-article-anchor>Если используется встроенная лид-форма VK</a></li>
+      </ol>
+    </li>
+    <li class="article-toc__item">
+      <a class="article-toc__link article-toc__link--section" href="#zayavki-est-prodazh-net" data-article-anchor>Заявки есть, продаж нет: проверка CRM и обработки</a>
     </li>
     <li class="article-toc__item">
       <a class="article-toc__link article-toc__link--section" href="#section-kampaniya-optimiziruetsya-ne-pod-tot-rezultat" data-article-anchor>Кампания оптимизируется не под тот результат</a>
@@ -109,12 +131,12 @@
     <li class="article-toc__item article-toc__item--has-children">
       <div class="article-toc__section-row">
       <a class="article-toc__link article-toc__link--section" href="#section-kak-provesti-diagnostiku-za-odin-rabochiy-tsikl" data-article-anchor>Как провести диагностику за один рабочий цикл</a>
-        <button class="article-toc__toggle" type="button" aria-expanded="false" aria-controls="article-toc-subsections-8" aria-label="Показать подразделы: Как провести диагностику за один рабочий цикл">
+        <button class="article-toc__toggle" type="button" aria-expanded="false" aria-controls="article-toc-subsections-12" aria-label="Показать подразделы: Как провести диагностику за один рабочий цикл">
           <span aria-hidden="true">3</span>
           <svg viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="m5 7.5 5 5 5-5" /></svg>
         </button>
       </div>
-      <ol class="article-toc__sublist" id="article-toc-subsections-8" hidden>
+      <ol class="article-toc__sublist" id="article-toc-subsections-12" hidden>
         <li><a class="article-toc__link article-toc__link--subsection" href="#section-net-pokazov" data-article-anchor>Нет показов</a></li>
         <li><a class="article-toc__link article-toc__link--subsection" href="#section-est-kliki-net-zayavok" data-article-anchor>Есть клики, нет заявок</a></li>
         <li><a class="article-toc__link article-toc__link--subsection" href="#section-est-zayavki-net-prodazh" data-article-anchor>Есть заявки, нет продаж</a></li>
@@ -143,6 +165,32 @@
           <tr><td data-label="Симптом">Есть заявки, продаж нет</td><td data-label="Где проверить">Регион, задачу, бюджет и скорость обработки обращения</td><td data-label="Что менять">Квалификацию лида, сценарий обработки или условия предложения</td><td data-label="Чего не делать">Не объявлять кампанию неэффективной по одному показателю</td></tr>
         </tbody></table></div>
 
+        <h2 id="diagnostika-do-pervogo-pokaza">Нет показов: что проверить до запуска</h2>
+        <p>Откройте список кампаний VK Рекламы, выберите нужный период и последовательно проверьте кампанию, группу и объявление. Названия отдельных настроек зависят от цели и интерфейса кабинета. Нулевые показы в отчёте за ещё не начавшийся период сами по себе не означают ошибку.</p>
+        <ul>
+          <li><strong>Статус и модерация.</strong> На экранах кампании, группы и объявления найдите остановку, ожидание проверки или отклонение. Прочитайте причину, исправьте указанное нарушение и повторно отправьте объявление на проверку. Убедитесь, что все уровни включены, объявление допущено, а после начала периода появились показы. При спорном отказе передайте в поддержку идентификатор и текст причины.</li>
+          <li><strong>Оплата и ограничения бюджета.</strong> В разделе оплаты и настройках бюджета проверьте доступность денег, успешность платежа и достижение общего или дневного лимита. Пополните баланс либо скорректируйте лимит в пределах согласованных расходов. Проверьте зачисление, отсутствие предупреждения и появление показов.</li>
+          <li><strong>Даты и расписание.</strong> В настройках группы проверьте начало, окончание и часы показов с учётом часового пояса кабинета. Исправьте ошибочную дату или дождитесь разрешённого времени. Проверьте статистику за интервал, когда показы действительно разрешены.</li>
+          <li><strong>Аудитория и места.</strong> На экране настроек аудитории проверьте географию, возраст, пересечения условий, исключения и доступные размещения. Если оценка охвата слишком мала или сегмент пуст, снимите одно необязательное ограничение, сохранив реальную территорию работы. После сохранения проверьте оценку доступной аудитории и показы.</li>
+          <li><strong>Стратегия и ставка.</strong> В настройках оптимизации сверьте цель, выбранное событие, ограничение цены и бюджет. Если после устранения блокировок и доступного времени показов по-прежнему нет, проверьте доступность события и допустимость ограничений ставки, измените одно условие в рамках бюджета. Сравните показы и расход до и после в сопоставимые интервалы. Само увеличение ставки не гарантирует показов.</li>
+        </ul>
+        <p>Если статус активен, а показы не появляются, сохраните ID кампании и объявления, период, настройки и точное сообщение кабинета для обращения в поддержку. Не считайте проблему снятой только потому, что предупреждение исчезло: проверьте фактические показы.</p>
+        <h2 id="net-tselevykh-klikov">Показы есть, но нет целевых кликов</h2>
+        <p>В статистике группы и объявления сопоставьте показы, клики и расход за один период. Откройте предпросмотр объявления и его ссылку на телефоне. Если кликов нет, проверьте, понятно ли предложение нужной аудитории. Если переходы есть, но посетители не подходят по региону или услуге, уточните текст и условия; затем сравните отдельную версию объявления на сопоставимом сегменте.</p>
+        <p>Целевой клик - рабочее определение для проверки, а не стандартный показатель кабинета: например, переход человека из нужного региона на страницу конкретной услуги. Сопоставьте разметку ссылки, визиты и дальнейшие действия, учитывая, что визиты и клики могут расходиться. В <a href="https://naklikay.ru/blog/pokazatel-otkazov-v-yandex-metrike/" target="_blank" rel="noopener noreferrer">разборе отказов в Яндекс Метрике</a> показано, как читать показатель в контексте поведения на странице. Проверка снята, когда переход ведёт по верному адресу и по данным достаточного периода появляются подходящие визиты. Высокий CTR сам по себе не подтверждает качество трафика.</p>
+        <h2 id="proverka-sayta-i-lid-formy">Клики есть, но заявок нет: сайт и лид-форма</h2>
+        <h3 id="zayavka-s-sayta">Если реклама ведёт на сайт</h3>
+        <p>Откройте ссылку объявления с метками в мобильном браузере и пройдите путь до подтверждения отправки. В форме используйте собственные тестовые контакты и пометьте обращение как тестовое, предупредив менеджера. Экран сайта показывает ошибку или бесконечную отправку - проверьте обязательные поля, сервер и уведомления. Исправление подтверждается успешной повторной отправкой и появлением одной заявки у ответственного.</p>
+        <p>В настройках пикселя и события VK проверьте, что выбрано нужное действие и сигнал отправляется после успешной заявки, а не при одном нажатии кнопки. Сопоставьте время теста с диагностикой события и статистикой, учитывая задержку обновления. Один тест должен давать одно событие: повторное срабатывание проверьте в коде и менеджере тегов, затем повторите контроль.</p>
+        <p>В CRM найдите тест по времени и контактам, проверьте источник, назначенного сотрудника и поля. Нет карточки - проверьте журнал интеграции, права, ошибки и очередь доставки. Две карточки - проверьте параллельные интеграции и правила объединения дублей. Убедитесь, что повторный тест создаёт одну корректную запись и уведомление. Для передачи продаж в Метрику проверьте связь CRM с визитом: для сайта Яндекс рекомендует передавать ClientID. Отсутствие привязки не доказывает отсутствия самой заявки.</p>
+        <p>Если форма работает, но посетители не доходят до неё, проверьте обещание объявления, цену, мобильную скорость и доверие к странице. Порядок проверки описан в <a href="https://naklikay.ru/blog/audit-sayta-samostoyatelno/" target="_blank" rel="noopener noreferrer">инструкции по самостоятельному аудиту сайта</a>.</p>
+        <h3 id="vstroennaya-lid-forma">Если используется встроенная лид-форма VK</h3>
+        <p>В кабинете откройте нужную лид-форму и список её заявок. Сверьте форму, подключённую к объявлению, с формой, выбранной в интеграции. Выполните доступную в кабинете тестовую отправку или оставьте контрольную заявку через форму со своими контактами. Проверьте, появилась ли она в самой форме; тест отдельно отметьте и не включайте в оценку продаж.</p>
+        <p>Если запись есть в VK, но отсутствует в CRM, откройте настройки связки и журнал передачи: проверьте доступ к кабинету, выбранную форму, сопоставление полей, ошибки и очередь. Исправьте причину и повторите тест. Если карточек две, проверьте повторные отправки, две активные связки и правила дедупликации. Результат проверки - одна заявка в форме и одна корректная карточка у ответственного. Некоторые интеграции обрабатывают тестовые заявки иначе: это следует проверить в документации конкретного сервиса.</p>
+        <p>Для встроенной формы посещение сайта и его пиксель могут вообще не участвовать в отправке. Поэтому отсутствие события пикселя сайта не доказывает потери заявки из формы VK. О настройке ответственных, статусов и контроля дублей читайте в статье <a href="https://naklikay.ru/blog/crm-dlya-malogo-biznesa/" target="_blank" rel="noopener noreferrer">CRM для малого бизнеса</a>.</p>
+        <h2 id="zayavki-est-prodazh-net">Заявки есть, продаж нет: проверка CRM и обработки</h2>
+        <p>В CRM выберите заявки нужной кампании за завершённый период и проследите каждую до текущего статуса. Сравните контакты с критерием подходящей заявки: услуга, регион, задача и возможность покупки. Отдельно проверьте время первого ответа, попытки связи и причины отказов. Если заявки подходят, но с ними не связались, исправьте распределение и контроль обработки. Если большинство обращений не подходит, уточните условия в объявлении и форме и проверьте аудиторию.</p>
+        <p>Условный пример: из 20 заявок 12 соответствуют условиям, но с 7 из них менеджер не связался. Сначала проверьте очередь и ответственного, затем сравните долю обработанных обращений и продажи после исправления. Для длинного цикла оставьте время на решение клиента. Единичное обращение или ещё не завершённая сделка не доказывают, что канал убыточен.</p>
         <h2 id="section-kampaniya-optimiziruetsya-ne-pod-tot-rezultat">Кампания оптимизируется не под тот результат</h2>
         <p>В VK Ads нужно заранее определить, какое действие является целевым. Для одного бизнеса это отправка формы, для другого звонок, переход в мессенджер, регистрация или покупка. Клик сам по себе ещё не означает, что система получает сигнал о нужном результате.</p>
         <p>Если кампания настроена на переходы, алгоритм ищет пользователей, которые с большей вероятностью перейдут по объявлению. Это не то же самое, что поиск людей, готовых заполнить форму или купить. Поэтому сначала проверьте, совпадает ли цель кампании с задачей бизнеса.</p>
@@ -250,39 +298,39 @@
       <ul class="related-articles__list">
         <li>
           <span class="related-articles__hardware" aria-hidden="true"><span class="related-articles__ring"></span></span>
-          <a class="related-article-card" href="../lid-boty/" target="_blank" rel="noopener noreferrer">
+          <a class="related-article-card" href="../reklama-vk-ili-yandex-direct/" target="_blank" rel="noopener noreferrer">
             <div>
               <p class="related-article-card__topic">Маркетинг</p>
-              <h3 class="related-article-card__title">Лид-боты: как выявить фейковые заявки и защитить рекламу</h3>
+              <h3 class="related-article-card__title">VK Реклама или Яндекс Директ: что лучше выбрать для бизнеса в 2026 году</h3>
             </div>
             <div class="related-article-card__copy">
-              <p class="related-article-card__description">Как работают лид-боты, чем опасны фейковые заявки, как проверить их в Яндекс Директе, Метрике и CRM и защитить формы сайта от спама.</p>
+              <p class="related-article-card__description">Сравниваем VK Рекламу, Поиск и РСЯ в Яндекс Директе: спрос, аудиторию, бюджет, стоимость заявки и продажи. Разбираем, какой канал выбрать для малого бизнеса и когда использовать оба.</p>
               <span class="related-article-card__action" aria-hidden="true">Читать статью</span>
             </div>
           </a>
         </li>
         <li>
           <span class="related-articles__hardware" aria-hidden="true"><span class="related-articles__ring"></span></span>
-          <a class="related-article-card" href="../prodvizhenie-assenizatorskih-uslug/" target="_blank" rel="noopener noreferrer">
+          <a class="related-article-card" href="../audit-sayta-samostoyatelno/" target="_blank" rel="noopener noreferrer">
             <div>
-              <p class="related-article-card__topic">Маркетинг</p>
-              <h3 class="related-article-card__title">Реклама ассенизаторских услуг: как получать заявки и заказы</h3>
+              <p class="related-article-card__topic">Аналитика</p>
+              <h3 class="related-article-card__title">Как провести аудит сайта своими силами и найти, где теряются заявки</h3>
             </div>
             <div class="related-article-card__copy">
-              <p class="related-article-card__description">Реклама ассенизаторских услуг: Яндекс Директ, Авито и другие каналы. Примеры объявлений, приём заказов и расчёт рекламного бюджета.</p>
+              <p class="related-article-card__description">Пошаговая проверка сайта своими силами: заявки и Метрика, индексация в Яндексе, мобильная скорость и приоритеты исправлений.</p>
               <span class="related-article-card__action" aria-hidden="true">Читать статью</span>
             </div>
           </a>
         </li>
         <li>
           <span class="related-articles__hardware" aria-hidden="true"><span class="related-articles__ring"></span></span>
-          <a class="related-article-card" href="../prodvizhenie-deteylinga/" target="_blank" rel="noopener noreferrer">
+          <a class="related-article-card" href="../crm-dlya-malogo-biznesa/" target="_blank" rel="noopener noreferrer">
             <div>
-              <p class="related-article-card__topic">Маркетинг</p>
-              <h3 class="related-article-card__title">Реклама детейлинга: как привлечь клиентов в детейлинг-студию</h3>
+              <p class="related-article-card__topic">Аналитика</p>
+              <h3 class="related-article-card__title">CRM для малого бизнеса: как выбрать и внедрить</h3>
             </div>
             <div class="related-article-card__copy">
-              <p class="related-article-card__description">Как рекламировать детейлинг-студию в Яндекс Директе и Картах: примеры объявлений, бюджет, стоимость заявок и расчёт окупаемости.</p>
+              <p class="related-article-card__description">Как выбрать CRM для малого и среднего бизнеса, сравнить тарифы, внедрить систему и передавать качественные лиды и оплаты в Яндекс Метрику для Директа.</p>
               <span class="related-article-card__action" aria-hidden="true">Читать статью</span>
             </div>
           </a>

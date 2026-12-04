@@ -181,7 +181,8 @@ function classifyArticle(article, articleHtml) {
   const searchText = normalizeText(`${article.title} ${article.title} ${article.description} ${articleHeadings(articleHtml)}`);
   const tagText = normalizeText(`${article.title} ${article.description}`);
   const isMedicalClinicArticle = article.slug === "prodvizhenie-medicinskoy-kliniki-2026";
-  const topic = (isMedicalClinicArticle && { id: "healthcare", label: "Медицина и здоровье" })
+  const topic = (article.slug === "kak-povysit-doverie-k-saytu" && { id: "direct-management", label: "Настройка Яндекс Директа" })
+    || (isMedicalClinicArticle && { id: "healthcare", label: "Медицина и здоровье" })
     || topicDefinitions.find((item) => item.patterns.some((pattern) => pattern.test(titleText)))
     || topicDefinitions.find((item) => item.patterns.some((pattern) => pattern.test(searchText)))
     || { id: "direct-management", label: "Настройка Яндекс Директа" };
@@ -275,6 +276,155 @@ function relatedScore(article, candidate) {
 }
 
 function relatedArticlesFor(article, articles) {
+  if (article.slug === "taym-aut-vizita-v-yandex-metrike") {
+    return [
+      "vebvizor-karta-klikov-i-skrollinga-yandex-metrika",
+      "pokazatel-otkazov-v-yandex-metrike",
+      "segmenty-v-yandex-metrike",
+    ].map((slug) => {
+      const relatedArticle = articles.find((candidate) => candidate.slug === slug);
+      if (!relatedArticle) throw new Error(`Related article card is missing: ${slug}`);
+      return relatedArticle;
+    });
+  }
+
+  const selectedSlugs = {
+    "prodvizhenie-v-neyrosetyah": ["sroki-seo-prodvizheniya", "audit-sayta-samostoyatelno", "analiz-konkurentov-v-marketinge"],
+    "152-fz-dlya-sayta-2027": ["vebvizor-karta-klikov-i-skrollinga-yandex-metrika", "crm-dlya-malogo-biznesa", "tehnicheskoe-zadanie-na-sayt"],
+    "struktura-lendinga": ["kak-sostavit-offer", "tehnicheskoe-zadanie-na-sayt", "yuzabiliti-sayta"],
+    "analiz-konkurentov-v-marketinge": ["konkurentnye-preimushchestva-kompanii", "swot-analiz-dlya-malogo-biznesa", "analiz-reklamy-konkurentov"],
+    "prodvizhenie-avtomatizatsii-biznesa-v-2027-godu": ["crm-dlya-malogo-biznesa", "golosovye-roboty-ii-sotrudniki-dlya-biznesa-v-2026-godu", "kvalifikaciya-lidov-v-prodazhah"],
+    "yuzabiliti-sayta": ["vebvizor-karta-klikov-i-skrollinga-yandex-metrika", "audit-sayta-samostoyatelno", "struktura-lendinga"],
+    "sroki-seo-prodvizheniya": ["audit-sayta-samostoyatelno", "seo-ili-kontekstnaya-reklama", "yunit-ekonomika"],
+    "vebvizor-karta-klikov-i-skrollinga-yandex-metrika": [
+      "taym-aut-vizita-v-yandex-metrike",
+      "pokazatel-otkazov-v-yandex-metrike",
+      "yuzabiliti-sayta",
+    ],
+    "ceny-na-sayte-pokazyvat-ili-net": [
+      "kviz-sayt-chto-eto-i-kak-sozdat",
+      "akcii-dlya-privlecheniya-klientov",
+      "yunit-ekonomika",
+    ],
+    "prodvizhenie-magazina-postelnogo-belya": [
+      "yunit-ekonomika",
+      "ecommerce-yandex-metrika",
+      "yandex-direct-dlya-internet-magazina",
+    ],
+    "programma-loyalnosti": [
+      "yunit-ekonomika",
+      "akcii-dlya-privlecheniya-klientov",
+      "crm-dlya-malogo-biznesa",
+    ],
+    "kak-sostavit-offer": [
+      "konkurentnye-preimushchestva-kompanii",
+      "model-aida-v-marketinge",
+      "struktura-lendinga",
+    ],
+    "reklama-stroitelstva-basseynov": [
+      "kvalifikaciya-lidov-v-prodazhah",
+      "propushchennye-zvonki-klientov",
+      "reklama-stroitelnogo-magazina",
+    ],
+    "dizayn-doverie-klientov": [
+      "kak-povysit-doverie-k-saytu",
+      "yuzabiliti-sayta",
+      "struktura-lendinga",
+    ],
+    "crm-dlya-malogo-biznesa": [
+      "skvoznaya-analitika-yandex-direkt",
+      "kvalifikaciya-lidov-v-prodazhah",
+      "propushchennye-zvonki-klientov",
+    ],
+    "propushchennye-zvonki-klientov": [
+      "crm-dlya-malogo-biznesa",
+      "kolltreking-dlya-yandeks-direkt",
+      "yunit-ekonomika",
+    ],
+    "akcii-dlya-privlecheniya-klientov": [
+      "yunit-ekonomika",
+      "programma-loyalnosti",
+      "ceny-na-sayte-pokazyvat-ili-net",
+    ],
+    "kak-nastroit-avito-reklamu": [
+      "avito-ili-yandex-direct",
+      "reklama-stroitelnogo-magazina",
+      "prodvizhenie-natyazhnyh-potolkov",
+    ],
+    "kviz-sayt-chto-eto-i-kak-sozdat": [
+      "celi-dlya-marquiza-v-yandex-metrike",
+      "ceny-na-sayte-pokazyvat-ili-net",
+      "crm-dlya-malogo-biznesa",
+    ],
+    "kross-marketing-dlya-malogo-biznesa": [
+      "akcii-dlya-privlecheniya-klientov",
+      "programma-loyalnosti",
+      "yunit-ekonomika",
+    ],
+    "kak-proverit-spros-na-tovar-ili-uslugu": [
+      "analiz-konkurentov-v-marketinge",
+      "kak-sostavit-offer",
+      "prognoz-byudzheta-yandex-direct",
+    ],
+    "pochemu-ne-rabotaet-reklama-vkontakte": [
+      "reklama-vk-ili-yandex-direct",
+      "audit-sayta-samostoyatelno",
+      "crm-dlya-malogo-biznesa",
+    ],
+    "swot-analiz-dlya-malogo-biznesa": [
+      "analiz-konkurentov-v-marketinge",
+      "kak-proverit-spros-na-tovar-ili-uslugu",
+      "konkurentnye-preimushchestva-kompanii",
+    ],
+    "skolko-stoit-sayt-v-2026-godu": [
+      "tehnicheskoe-zadanie-na-sayt",
+      "struktura-lendinga",
+      "yunit-ekonomika",
+    ],
+    "konkurentnye-preimushchestva-kompanii": [
+      "analiz-konkurentov-v-marketinge",
+      "kak-sostavit-offer",
+      "utp-v-marketinge",
+    ],
+    "upali-ohvaty-rsya": [
+      "pokazatel-otkazov-v-yandex-metrike",
+      "minus-ploshchadki-dlya-rsya",
+      "mediynaya-reklama-dlya-biznesa",
+    ],
+    "pokazatel-otkazov-v-yandex-metrike": [
+      "vebvizor-karta-klikov-i-skrollinga-yandex-metrika",
+      "audit-sayta-samostoyatelno",
+      "skorost-zagruzki-sayta",
+    ],
+    "model-aida-v-marketinge": [
+      "kak-sostavit-offer",
+      "struktura-lendinga",
+      "jtbd-v-marketinge",
+    ],
+    "yunit-ekonomika": [
+      "stoimost-privlecheniya-klienta-cac",
+      "akcii-dlya-privlecheniya-klientov",
+      "programma-loyalnosti",
+    ],
+    "lichnyy-kabinet-yandex-direct": [
+      "master-otchetov-yandex-direct",
+      "predstavitel-v-yandex-direct",
+      "upravlyayushchiy-akkaunt-yandex-direct",
+    ],
+    "kak-povysit-doverie-k-saytu": [
+      "dizayn-doverie-klientov",
+      "ceny-na-sayte-pokazyvat-ili-net",
+      "struktura-lendinga",
+    ],
+  }[article.slug];
+  if (selectedSlugs) {
+    return selectedSlugs.map((slug) => {
+      const relatedArticle = articles.find((candidate) => candidate.slug === slug);
+      if (!relatedArticle) throw new Error(`Related article card is missing: ${slug}`);
+      return relatedArticle;
+    });
+  }
+
   const rankedCandidates = articles
     .filter((candidate) => candidate.slug !== article.slug)
     .map((candidate) => ({ candidate, score: relatedScore(article, candidate) }))
