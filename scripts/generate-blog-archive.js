@@ -289,6 +289,16 @@ function relatedArticlesFor(article, articles) {
   }
 
   const selectedSlugs = {
+    "prodvizhenie-promyshlennogo-alpinizma-2027": ["prodvizhenie-arendy-spectehniki", "propushchennye-zvonki-klientov", "skvoznaya-analitika-yandex-direkt"],
+    "prodvizhenie-parfyumerii": ["prodvizhenie-magazina-postelnogo-belya", "yunit-ekonomika", "ecommerce-yandex-metrika"],
+    "prodvizhenie-ban-bochek": ["kak-nastroit-avito-reklamu", "ceny-na-sayte-pokazyvat-ili-net", "reklama-stroitelnogo-magazina"],
+    "golosovye-roboty-ii-sotrudniki-dlya-biznesa-v-2026-godu": ["prodvizhenie-avtomatizatsii-biznesa-v-2027-godu", "crm-dlya-malogo-biznesa", "propushchennye-zvonki-klientov"],
+    "prodvizhenie-arendy-spectehniki": ["prodvizhenie-promyshlennogo-alpinizma-2027", "propushchennye-zvonki-klientov", "prodvizhenie-reklama-prokata-avto"],
+    "prodvizhenie-reklama-prokata-avto": ["propushchennye-zvonki-klientov", "kviz-sayt-chto-eto-i-kak-sozdat", "prodvizhenie-arendy-spectehniki"],
+    "reklama-stroitelnogo-magazina": ["reklama-v-yandex-kartah", "kak-nastroit-avito-reklamu", "reklama-stroitelnoy-kompanii"],
+    "tehnicheskoe-zadanie-na-sayt": ["struktura-lendinga", "skolko-stoit-sayt-v-2026-godu", "audit-sayta-samostoyatelno"],
+    "audit-sayta-samostoyatelno": ["skorost-zagruzki-sayta", "yuzabiliti-sayta", "vebvizor-karta-klikov-i-skrollinga-yandex-metrika"],
+    "mediynaya-reklama-dlya-biznesa": ["upali-ohvaty-rsya", "atributsiya-v-yandex-metrike", "sroki-seo-prodvizheniya"],
     "prodvizhenie-v-neyrosetyah": ["sroki-seo-prodvizheniya", "audit-sayta-samostoyatelno", "analiz-konkurentov-v-marketinge"],
     "152-fz-dlya-sayta-2027": ["vebvizor-karta-klikov-i-skrollinga-yandex-metrika", "crm-dlya-malogo-biznesa", "tehnicheskoe-zadanie-na-sayt"],
     "struktura-lendinga": ["kak-sostavit-offer", "tehnicheskoe-zadanie-na-sayt", "yuzabiliti-sayta"],

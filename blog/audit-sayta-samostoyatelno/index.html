@@ -85,13 +85,15 @@
       <div class="article-toc__section-row">
       <a class="article-toc__link article-toc__link--section" href="#skvoznoy-primer" data-article-anchor>Сквозной пример: платные визиты остались, заявки упали</a>
         <button class="article-toc__toggle" type="button" aria-expanded="false" aria-controls="article-toc-subsections-6" aria-label="Показать подразделы: Сквозной пример: платные визиты остались, заявки упали">
-          <span aria-hidden="true">2</span>
+          <span aria-hidden="true">4</span>
           <svg viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="m5 7.5 5 5 5-5" /></svg>
         </button>
       </div>
       <ol class="article-toc__sublist" id="article-toc-subsections-6" hidden>
         <li><a class="article-toc__link article-toc__link--subsection" href="#chrome-proverka-formy" data-article-anchor>Как подтвердить проблему в Chrome</a></li>
         <li><a class="article-toc__link article-toc__link--subsection" href="#rezultat-pravok" data-article-anchor>Как оформить задачи и принять результат</a></li>
+        <li><a class="article-toc__link article-toc__link--subsection" href="#matrica-diagnostiki" data-article-anchor>Таблица диагностики: что проверить первым</a></li>
+        <li><a class="article-toc__link article-toc__link--subsection" href="#dva-prohoda" data-article-anchor>Быстрый и углублённый проход</a></li>
       </ol>
     </li>
     <li class="article-toc__item">
@@ -121,7 +123,7 @@
       <p>В учебном примере ниже поисковая страница остаётся в индексе, а основной провал виден в платном мобильном сегменте. Поисковый и рекламный отчёты здесь нужны для ответов на разные вопросы: видят ли страницу в поиске и что становится с человеком после перехода.</p>
       <h2 id="skorost">Как проверить скорость и мобильную версию</h2>
       <figure class="article-figure"><picture data-blog-responsive="true"><source type="image/webp" srcset="audit-sayta-skorost-640.webp 640w, audit-sayta-skorost-1080.webp 1080w, audit-sayta-skorost-1720.webp 1720w" sizes="(max-width: 720px) calc(100vw - 36px), 860px" /><img src="audit-sayta-skorost.png" alt="Сравните замеры до и после исправления в одинаковых условиях." width="1448" height="1086" loading="lazy" decoding="async" /></picture><figcaption>Проверка мобильной загрузки: найдите тяжёлый файл, сожмите его и повторите замер.</figcaption></figure>
-      <p>Откройте PageSpeed Insights для основных типов страниц. Если есть данные реальных посещений, проверьте, относятся ли они к URL или ко всему домену. Ориентиры Core Web Vitals на 75-м процентиле: LCP до 2,5&nbsp;с, INP до 200&nbsp;мс, CLS до 0,1. При недостатке данных используйте лабораторные замеры для поиска причин и повторяйте их на том же адресе и профиле устройства.</p>
+      <p>Откройте PageSpeed Insights для основных типов страниц. Если есть данные реальных посещений, проверьте, относятся ли они к URL или ко всему домену. Ориентиры Core Web Vitals на 75-м процентиле: LCP до 2,5&nbsp;с, INP до 200&nbsp;мс, CLS до 0,1. При недостатке данных используйте лабораторные замеры для поиска причин и повторяйте их на том же адресе и профиле устройства. Подробный порядок измерения и устранения причин разобран в инструкции по <a href="../skorost-zagruzki-sayta/" target="_blank" rel="noopener noreferrer">скорости загрузки сайта</a>.</p>
       <p>В Chrome откройте Network и Performance. Посмотрите, какой элемент стал LCP и что задержало его появление. Обычно полезно проверить размер главного изображения, время ответа сервера, загружаемые шрифты и блокирующие скрипты. Если первый экран подгружает слишком большое фото, сделайте вариант для смартфона, задайте размеры и повторите замер. На иллюстрации условные значения: файл уменьшился с 8,6&nbsp;МБ до 620&nbsp;КБ, учебный замер изменился с 3,2 до 1,1&nbsp;с. Фактический результат зависит от устройства, сети и остальных ресурсов страницы. Отдельно убедитесь, что кнопка, телефон и форма доступны с реального устройства.</p>
       <h2 id="prioritety">Что исправлять первым и как проверить результат</h2>
       <figure class="article-figure"><picture data-blog-responsive="true"><source type="image/webp" srcset="audit-sayta-prioritety-640.webp 640w, audit-sayta-prioritety-1080.webp 1080w, audit-sayta-prioritety-1720.webp 1720w" sizes="(max-width: 720px) calc(100vw - 36px), 860px" /><img src="audit-sayta-prioritety.png" alt="Порядок правок определяется потерей визитов и заявок." width="1448" height="1086" loading="lazy" decoding="async" /></picture><figcaption>Очередь исправлений: форма, поисковая страница и повторная проверка.</figcaption></figure>
@@ -138,7 +140,7 @@
       <h3 id="rezultat-pravok">Как оформить задачи и принять результат</h3>
       <ul><li><strong>Срочно, разработчику.</strong> Воспроизвести ошибку мобильной отправки и исправить обработку. Приёмка: корректная заявка создаёт одну карточку, отказ показывает ошибку и сохраняет поля, повторная отправка доступна.</li><li><strong>В ту же правку, аналитику.</strong> Привязать цель к подтверждённой обработке. Приёмка: после успешного теста видна одна карточка и одно достижение цели. При отказе нет ни карточки, ни достижения.</li><li><strong>После исправления, маркетологу.</strong> Повторить контрольный сценарий сразу и сравнить следующие сопоставимые семь дней по той же кампании и устройству. Записать визиты, заявки и квалифицированные обращения. Изменения ставок, региона или предложения отметить отдельно.</li></ul>
       <p>В примере разница в CRM составила 16 заявок за неделю. Это наблюдение по двум периодам. Восстановление всех 16 нельзя гарантировать по одному тесту. Сначала подтвердите, что дефект исчез, затем сравните конверсию и качество обращений при сопоставимом трафике.</p>
-      <h2 id="checklist">Чек-лист самостоятельного аудита</h2>
+      <h3 id="matrica-diagnostiki">Таблица диагностики: что проверить первым</h3><p>Приоритет зависит от масштаба: если заказ или звонок невозможен, сначала восстанавливайте приём обращений. Если ошибка затрагивает одну редко посещаемую страницу, оцените её влияние отдельно.</p><div class="article-table-wrap"><table class="article-table"><thead><tr><th scope="col">Симптом</th><th scope="col">Проверка</th><th scope="col">Инструмент</th><th scope="col">Доказательство</th><th scope="col">Приоритет</th></tr></thead><tbody><tr><td data-label="Симптом">Форма не доставляет заявку</td><td data-label="Проверка">Отправить тест с телефона и компьютера</td><td data-label="Инструмент">Сайт и CRM</td><td data-label="Доказательство">Время отправки, сообщение и отсутствие записи</td><td data-label="Приоритет">Первый</td></tr><tr><td data-label="Симптом">Меньше звонков</td><td data-label="Проверка">Сверить номер, кнопку и историю вызовов</td><td data-label="Инструмент">Телефон и журнал звонков</td><td data-label="Доказательство">Контрольный вызов не дошёл либо не записан</td><td data-label="Приоритет">Первый</td></tr><tr><td data-label="Симптом">Страница недоступна</td><td data-label="Проверка">Открыть несколько адресов и проверить ответ</td><td data-label="Инструмент">Браузер и Network</td><td data-label="Доказательство">URL, время и код ответа</td><td data-label="Приоритет">Первый</td></tr><tr><td data-label="Симптом">Медленный сценарий</td><td data-label="Проверка">Сопоставить полевые данные и повторить лабораторный тест</td><td data-label="Инструмент">PageSpeed Insights</td><td data-label="Доказательство">Устройство, период, URL и метрика</td><td data-label="Приоритет">Второй</td></tr><tr><td data-label="Симптом">Нет страницы в поиске</td><td data-label="Проверка">Проверить URL и историю обхода</td><td data-label="Инструмент">Яндекс Вебмастер</td><td data-label="Доказательство">Статус страницы и дата последнего обхода</td><td data-label="Приоритет">Первый при массовом сбое</td></tr><tr><td data-label="Симптом">Мобильная форма не работает</td><td data-label="Проверка">Пройти путь на телефоне при обычной и слабой сети</td><td data-label="Инструмент">Телефон и Network</td><td data-label="Доказательство">Шаги, устройство и повторяемая ошибка</td><td data-label="Приоритет">Первый</td></tr></tbody></table></div><h3 id="dva-prohoda">Быстрый и углублённый проход</h3><p><strong>Быстрый проход владельца.</strong> Зафиксируйте период падения, откройте главную рекламную посадочную на телефоне, отправьте тестовую заявку и позвоните. Сверьте результат с CRM и журналом звонков. Проверьте несколько важных страниц и убедитесь, что менеджер получил тест. На этом этапе не делайте вывод о причине только по одному отсутствующему событию.</p><p><strong>Углублённый проход.</strong> Сравните одинаковые недели по каналам и устройствам, исключите тесты и дубли. Проверьте цели и передачу источника, посмотрите записи Вебвизора при включённой записи, изучите ответы сервера и состояние важных URL в Вебмастере. Если визиты прежние, но конверсия только на мобильных снизилась, сравните форму на обоих устройствах и запишите точный шаг отказа.</p><p>Для разработчика подготовьте URL с параметрами, дату и время, устройство и браузер, шаги воспроизведения, ожидаемый и фактический результат, снимок ошибки или код ответа без персональных данных, число затронутых страниц и ответственного. После исправления повторите тот же сценарий и сверку с CRM.</p><p>Полевые показатели описывают опыт реальных посетителей за период и могут относиться к конкретному URL или всему домену. Лабораторный запуск воспроизводит условия одного теста и помогает найти техническую причину; его оценка не заменяет полевой INP. Сравнивайте периоды, тип устройства и область данных отдельно, а после исправления учитывайте задержку накопления полевых данных.</p><h2 id="checklist">Чек-лист самостоятельного аудита</h2>
       <ol><li>Определите симптом, период, сегмент и список важных адресов.</li><li>Сверьте форму, звонки и чаты с CRM и Метрикой.</li><li>Проверьте ответ сервера, запреты, canonical, sitemap и статус важных URL.</li><li>Замерьте мобильную скорость и пройдите сценарий с телефона.</li><li>Назначьте исправления по влиянию, повторите тесты и сравните показатели после публикации правок.</li></ol>
       <aside class="article-author" data-author-card="interactive" aria-label="Об авторе">
   <span class="article-author__stud" aria-hidden="true"></span><span class="article-author__stud" aria-hidden="true"></span>
@@ -186,32 +188,6 @@
       <ul class="related-articles__list">
         <li>
           <span class="related-articles__hardware" aria-hidden="true"><span class="related-articles__ring"></span></span>
-          <a class="related-article-card" href="../pokazatel-otkazov-v-yandex-metrike/" target="_blank" rel="noopener noreferrer">
-            <div>
-              <p class="related-article-card__topic">Аналитика</p>
-              <h3 class="related-article-card__title">Как снизить процент отказов в Яндекс Метрике</h3>
-            </div>
-            <div class="related-article-card__copy">
-              <p class="related-article-card__description">Как Яндекс Метрика считает отказы, почему визит за 15 секунд может принести заявку и как проверить запросы, площадки РСЯ и первый экран сайта.</p>
-              <span class="related-article-card__action" aria-hidden="true">Читать статью</span>
-            </div>
-          </a>
-        </li>
-        <li>
-          <span class="related-articles__hardware" aria-hidden="true"><span class="related-articles__ring"></span></span>
-          <a class="related-article-card" href="../tseli-yandex-metriki-tilda/" target="_blank" rel="noopener noreferrer">
-            <div>
-              <p class="related-article-card__topic">Аналитика</p>
-              <h3 class="related-article-card__title">Как настроить цели Яндекс Метрики на Tilda</h3>
-            </div>
-            <div class="related-article-card__copy">
-              <p class="related-article-card__description">Одна цель на отправку всех форм по регулярному выражению, отслеживание шагов квиза QZ101 и проверка настройки тестовой заявкой.</p>
-              <span class="related-article-card__action" aria-hidden="true">Читать статью</span>
-            </div>
-          </a>
-        </li>
-        <li>
-          <span class="related-articles__hardware" aria-hidden="true"><span class="related-articles__ring"></span></span>
           <a class="related-article-card" href="../skorost-zagruzki-sayta/" target="_blank" rel="noopener noreferrer">
             <div>
               <p class="related-article-card__topic">Аналитика</p>
@@ -219,6 +195,32 @@
             </div>
             <div class="related-article-card__copy">
               <p class="related-article-card__description">Как бесплатно измерить скорость сайта в PageSpeed Insights и Яндекс Метрике, найти причину высокого LCP, INP или CLS и проверить результат после исправления.</p>
+              <span class="related-article-card__action" aria-hidden="true">Читать статью</span>
+            </div>
+          </a>
+        </li>
+        <li>
+          <span class="related-articles__hardware" aria-hidden="true"><span class="related-articles__ring"></span></span>
+          <a class="related-article-card" href="../yuzabiliti-sayta/" target="_blank" rel="noopener noreferrer">
+            <div>
+              <p class="related-article-card__topic">Аналитика</p>
+              <h3 class="related-article-card__title">Как проверить и улучшить юзабилити сайта: инструкция для бизнеса</h3>
+            </div>
+            <div class="related-article-card__copy">
+              <p class="related-article-card__description">Разбираем принципы юзабилити сайта, проводим аудит по шагам и оцениваем влияние изменений на заявки и их стоимость. Чек-лист и примеры.</p>
+              <span class="related-article-card__action" aria-hidden="true">Читать статью</span>
+            </div>
+          </a>
+        </li>
+        <li>
+          <span class="related-articles__hardware" aria-hidden="true"><span class="related-articles__ring"></span></span>
+          <a class="related-article-card" href="../vebvizor-karta-klikov-i-skrollinga-yandex-metrika/" target="_blank" rel="noopener noreferrer">
+            <div>
+              <p class="related-article-card__topic">Аналитика</p>
+              <h3 class="related-article-card__title">Вебвизор, карта кликов и скроллинга в Яндекс Метрике: как находить проблемы сайта</h3>
+            </div>
+            <div class="related-article-card__copy">
+              <p class="related-article-card__description">Как использовать Вебвизор, карты кликов, скроллинга и ссылок, чтобы находить проблемы посадочной страницы и улучшать рекламу.</p>
               <span class="related-article-card__action" aria-hidden="true">Читать статью</span>
             </div>
           </a>
