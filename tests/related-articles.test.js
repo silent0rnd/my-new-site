@@ -108,6 +108,12 @@ test(requestedSlug ? "target article has three valid related links after the aut
         "akcii-dlya-privlecheniya-klientov",
         "programma-loyalnosti",
       ]);
+    } else if (slug === "prodvizhenie-pekarni-i-konditerskoy") {
+      assert.deepEqual(relatedSlugs, [
+        "prodvizhenie-restorana-i-dostavki-edy-v-2026-godu",
+        "skolko-deneg-na-test-yandex-direct",
+        "yunit-ekonomika",
+      ]);
     } else if (slug === "model-aida-v-marketinge") {
       assert.deepEqual(relatedSlugs, [
         "kak-sostavit-offer",
@@ -172,6 +178,8 @@ test(requestedSlug ? "target article has three valid related links after the aut
       assert.deepEqual(relatedSlugs, ["prodvizhenie-arendy-spectehniki", "propushchennye-zvonki-klientov", "skvoznaya-analitika-yandex-direkt"]);
     } else if (slug === "prodvizhenie-parfyumerii") {
       assert.deepEqual(relatedSlugs, ["prodvizhenie-magazina-postelnogo-belya", "yunit-ekonomika", "ecommerce-yandex-metrika"]);
+    } else if (slug === "prodvizhenie-studii-tancev") {
+      assert.deepEqual(relatedSlugs, ["prodvizhenie-detskih-centrov-kruzhkov-sekcij", "reklama-v-yandex-kartah", "kvalifikaciya-lidov-v-prodazhah"]);
     } else if (archiveSlugs.has(slug)) {
       const topicRecord = topicsBySlug.get(slug);
       assert.ok(topicRecord, `${slug} is missing from the service topic index`);

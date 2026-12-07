@@ -2,6 +2,156 @@
   "version": 1,
   "articles": [
     {
+      "slug": "kak-privlech-klientov-kalyannoy",
+      "topic": "local-promotion",
+      "topicLabel": "Локальное продвижение",
+      "tags": [
+        "local",
+        "lead-generation"
+      ],
+      "intent": "instruction"
+    },
+    {
+      "slug": "prodvizhenie-kiberbezopasnosti",
+      "topic": "production",
+      "topicLabel": "Производство и B2B",
+      "tags": [
+        "economics",
+        "specialist",
+        "lead-generation"
+      ],
+      "intent": "service"
+    },
+    {
+      "slug": "prodvizhenie-remonta-bytovoy-tehniki",
+      "topic": "local-promotion",
+      "topicLabel": "Локальное продвижение",
+      "tags": [
+        "economics",
+        "search",
+        "specialist",
+        "avito",
+        "local",
+        "lead-generation"
+      ],
+      "intent": "service"
+    },
+    {
+      "slug": "celevaya-auditoriya-avtoshkoly",
+      "topic": "budget",
+      "topicLabel": "Бюджет и стоимость",
+      "tags": [
+        "economics",
+        "lead-generation"
+      ],
+      "intent": "strategy"
+    },
+    {
+      "slug": "reklama-kursov-podgotovki-k-ege-i-oge",
+      "topic": "education",
+      "topicLabel": "Онлайн-образование",
+      "tags": [
+        "education",
+        "economics",
+        "telegram",
+        "lead-generation"
+      ],
+      "intent": "instruction"
+    },
+    {
+      "slug": "celevaya-auditoriya-fotografa",
+      "topic": "budget",
+      "topicLabel": "Бюджет и стоимость",
+      "tags": [
+        "economics",
+        "lead-generation"
+      ],
+      "intent": "instruction"
+    },
+    {
+      "slug": "prodvizhenie-kofeyni",
+      "topic": "budget",
+      "topicLabel": "Бюджет и стоимость",
+      "tags": [
+        "economics",
+        "campaign-setup"
+      ],
+      "intent": "service"
+    },
+    {
+      "slug": "prodvizhenie-pekarni-i-konditerskoy",
+      "topic": "production",
+      "topicLabel": "Производство и B2B",
+      "tags": [
+        "economics",
+        "lead-generation"
+      ],
+      "intent": "instruction"
+    },
+    {
+      "slug": "prodvizhenie-himchistki",
+      "topic": "budget",
+      "topicLabel": "Бюджет и стоимость",
+      "tags": [
+        "economics",
+        "search",
+        "avito",
+        "lead-generation"
+      ],
+      "intent": "service"
+    },
+    {
+      "slug": "prodvizhenie-dostavki-sypuchih-materialov",
+      "topic": "metrics",
+      "topicLabel": "Показатели рекламы",
+      "tags": [
+        "economics",
+        "avito",
+        "lead-generation"
+      ],
+      "intent": "instruction"
+    },
+    {
+      "slug": "reklama-betonnogo-zavoda",
+      "topic": "production",
+      "topicLabel": "Производство и B2B",
+      "tags": [
+        "economics",
+        "lead-generation"
+      ],
+      "intent": "instruction"
+    },
+    {
+      "slug": "reklama-remonta-ofisov",
+      "topic": "construction",
+      "topicLabel": "Строительство",
+      "tags": [
+        "economics",
+        "lead-generation"
+      ],
+      "intent": "service"
+    },
+    {
+      "slug": "prodvizhenie-studii-tancev",
+      "topic": "budget",
+      "topicLabel": "Бюджет и стоимость",
+      "tags": [
+        "economics",
+        "lead-generation"
+      ],
+      "intent": "instruction"
+    },
+    {
+      "slug": "prodvizhenie-studii-rastyazhki",
+      "topic": "marketing",
+      "topicLabel": "Маркетинг",
+      "tags": [
+        "economics",
+        "lead-generation"
+      ],
+      "intent": "service"
+    },
+    {
       "slug": "prodvizhenie-stroitelstva-skladov-i-angarov-2027",
       "topic": "budget",
       "topicLabel": "Бюджет и стоимость",
