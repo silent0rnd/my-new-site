@@ -2,6 +2,78 @@
   "version": 1,
   "articles": [
     {
+      "slug": "prodvizhenie-krovelnyh-rabot-2027",
+      "topic": "construction",
+      "topicLabel": "Строительство",
+      "tags": [
+        "economics",
+        "traffic-quality",
+        "lead-generation"
+      ],
+      "intent": "problem"
+    },
+    {
+      "slug": "prodvizhenie-vizovogo-centra",
+      "topic": "marketing",
+      "topicLabel": "Маркетинг",
+      "tags": [
+        "economics",
+        "campaign-setup",
+        "lead-generation"
+      ],
+      "intent": "strategy"
+    },
+    {
+      "slug": "prodvizhenie-brenda-odezhdy",
+      "topic": "budget",
+      "topicLabel": "Бюджет и стоимость",
+      "tags": [
+        "economics",
+        "lead-generation"
+      ],
+      "intent": "service"
+    },
+    {
+      "slug": "prodvizhenie-bara",
+      "topic": "budget",
+      "topicLabel": "Бюджет и стоимость",
+      "tags": [
+        "economics"
+      ],
+      "intent": "instruction"
+    },
+    {
+      "slug": "prodvizhenie-atele",
+      "topic": "budget",
+      "topicLabel": "Бюджет и стоимость",
+      "tags": [
+        "economics",
+        "lead-generation"
+      ],
+      "intent": "service"
+    },
+    {
+      "slug": "prodvizhenie-arendy-bani-sauny",
+      "topic": "local-promotion",
+      "topicLabel": "Локальное продвижение",
+      "tags": [
+        "economics"
+      ],
+      "intent": "strategy"
+    },
+    {
+      "slug": "celevaya-auditoriya-avtoservisa",
+      "topic": "budget",
+      "topicLabel": "Бюджет и стоимость",
+      "tags": [
+        "economics",
+        "campaign-setup",
+        "specialist",
+        "lead-generation"
+      ],
+      "intent": "strategy"
+    },
+    {
       "slug": "kak-privlech-klientov-kalyannoy",
       "topic": "local-promotion",
       "topicLabel": "Локальное продвижение",

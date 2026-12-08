@@ -292,8 +292,13 @@ function relatedArticlesFor(article, articles) {
   }
 
   const selectedSlugs = {
+    "prodvizhenie-krovelnyh-rabot-2027": ["reklama-stroitelnoy-kompanii", "kvalifikaciya-lidov-v-prodazhah", "kolltreking-dlya-yandeks-direkt"],
+    "prodvizhenie-brenda-odezhdy": ["reklama-wildberries-ozon-yandex-direct", "yunit-ekonomika", "ecommerce-yandex-metrika"],
+    "prodvizhenie-bara": ["prodvizhenie-restorana-i-dostavki-edy-v-2026-godu", "reklama-v-yandex-kartah", "kvalifikaciya-lidov-v-prodazhah"],
+    "prodvizhenie-arendy-bani-sauny": ["reklama-v-yandex-kartah", "kolltreking-dlya-yandeks-direkt", "yunit-ekonomika"],
     "prodvizhenie-kiberbezopasnosti": ["prodvizhenie-it-kompanii-saas", "yandex-direct-dlya-b2b", "kvalifikaciya-lidov-v-prodazhah"],
     "celevaya-auditoriya-avtoshkoly": ["prodvizhenie-avtoshkoly", "kvalifikaciya-lidov-v-prodazhah", "reklama-kursov-podgotovki-k-ege-i-oge"],
+    "celevaya-auditoriya-avtoservisa": ["prodvizhenie-avtoservisa-sto", "kvalifikaciya-lidov-v-prodazhah", "propushchennye-zvonki-klientov"],
     "celevaya-auditoriya-fotografa": ["prodvizhenie-fotografa-i-fotostudii", "kvalifikaciya-lidov-v-prodazhah", "avito-ili-yandex-direct"],
     "prodvizhenie-kofeyni": ["prodvizhenie-restorana-i-dostavki-edy-v-2026-godu", "prodvizhenie-pekarni-i-konditerskoy", "reklama-v-yandex-kartah"],
     "kak-privlech-klientov-kalyannoy": ["reklama-v-yandex-kartah", "kvalifikaciya-lidov-v-prodazhah", "prodvizhenie-restorana-i-dostavki-edy-v-2026-godu"],
