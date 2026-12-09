@@ -1,0 +1,407 @@
+[
+  {
+    "slug": "a-b-testirovanie-sayta",
+    "status": 1,
+    "message": "AssertionError [ERR_ASSERTION]: article figure is not responsive"
+  },
+  {
+    "slug": "ai-direktolog",
+    "status": 0,
+    "message": ""
+  },
+  {
+    "slug": "atributsiya-v-yandex-metrike",
+    "status": 0,
+    "message": ""
+  },
+  {
+    "slug": "audit-yandex-direct",
+    "status": 0,
+    "message": ""
+  },
+  {
+    "slug": "avito-ili-yandex-direct",
+    "status": 0,
+    "message": ""
+  },
+  {
+    "slug": "bfl-bankrotstvo-fizicheskih-lits",
+    "status": 1,
+    "message": "AssertionError [ERR_ASSERTION]: every table must use article-table"
+  },
+  {
+    "slug": "bidder-yandex-direct",
+    "status": 1,
+    "message": "AssertionError [ERR_ASSERTION]: article figure is not responsive"
+  },
+  {
+    "slug": "chto-takoe-rsya-v-yandex-direct",
+    "status": 0,
+    "message": ""
+  },
+  {
+    "slug": "direktolog-ili-agentstvo",
+    "status": 1,
+    "message": "AssertionError [ERR_ASSERTION]: every table must use article-table"
+  },
+  {
+    "slug": "edinaya-perfomans-kampaniya-yandex-direct",
+    "status": 0,
+    "message": ""
+  },
+  {
+    "slug": "kak-nastroit-avito-reklamu",
+    "status": 0,
+    "message": ""
+  },
+  {
+    "slug": "kak-nastroit-yandex-direct",
+    "status": 0,
+    "message": ""
+  },
+  {
+    "slug": "kak-otklyuchit-avtotargeting-yandex-direct",
+    "status": null,
+    "message": ""
+  },
+  {
+    "slug": "kak-proverit-tsel-v-yandex-metrike",
+    "status": 0,
+    "message": ""
+  },
+  {
+    "slug": "kakaya-reklama-samaya-effektivnaya",
+    "status": null,
+    "message": ""
+  },
+  {
+    "slug": "kolltreking-dlya-yandeks-direkt",
+    "status": 0,
+    "message": ""
+  },
+  {
+    "slug": "kombinatornye-obyavleniya-yandex-direct",
+    "status": 1,
+    "message": "AssertionError [ERR_ASSERTION]: every table must use article-table"
+  },
+  {
+    "slug": "kontekstnaya-ili-targetirovannaya-reklama",
+    "status": 0,
+    "message": ""
+  },
+  {
+    "slug": "kontekstnaya-reklama-dlya-proizvodstva",
+    "status": 0,
+    "message": ""
+  },
+  {
+    "slug": "korrektirovki-stavok-v-yandex-direct",
+    "status": 0,
+    "message": ""
+  },
+  {
+    "slug": "kuhni-na-zakaz-2026",
+    "status": 1,
+    "message": "AssertionError [ERR_ASSERTION]: article figure is not responsive"
+  },
+  {
+    "slug": "lending-v-yandex-direct",
+    "status": 1,
+    "message": "Error: lending-v-yandex-direct: у каждой иллюстрации нужна одна непустая подпись <figcaption>. 1 (../01-platformy-saita-yandex-direct.jpg): подписей 0; 2 (../02-vybor-saita-yandex-direct.jpg): подписей 0; 3 (../03-sait-dlya-reklamy-yandex-direct.jpg): подписей 0."
+  },
+  {
+    "slug": "master-kampanii-yandex-direct",
+    "status": 0,
+    "message": ""
+  },
+  {
+    "slug": "master-otchetov-yandex-direct",
+    "status": 0,
+    "message": ""
+  },
+  {
+    "slug": "nastroyka-yandex-direct",
+    "status": 0,
+    "message": ""
+  },
+  {
+    "slug": "nastroyka-yandex-direct-cena",
+    "status": 0,
+    "message": ""
+  },
+  {
+    "slug": "nastroyka-yandex-direct-dlya-proizvodstva",
+    "status": 0,
+    "message": ""
+  },
+  {
+    "slug": "neiroset-dlya-reklamy",
+    "status": 1,
+    "message": "AssertionError [ERR_ASSERTION]: article figure is not responsive"
+  },
+  {
+    "slug": "prodazha-biletov-na-meropriyatie",
+    "status": 1,
+    "message": "AssertionError [ERR_ASSERTION]: every table needs article-table-wrap"
+  },
+  {
+    "slug": "prodvizhenie-agentstva-nedvizhimosti",
+    "status": 0,
+    "message": ""
+  },
+  {
+    "slug": "prodvizhenie-assenizatorskih-uslug",
+    "status": 0,
+    "message": ""
+  },
+  {
+    "slug": "prodvizhenie-avtosalona-2026",
+    "status": 1,
+    "message": "AssertionError [ERR_ASSERTION]: every table must use article-table"
+  },
+  {
+    "slug": "prodvizhenie-b2b-kompanii",
+    "status": 1,
+    "message": "AssertionError [ERR_ASSERTION]: every table must use article-table"
+  },
+  {
+    "slug": "prodvizhenie-badov",
+    "status": 0,
+    "message": ""
+  },
+  {
+    "slug": "prodvizhenie-brenda-obuvi",
+    "status": null,
+    "message": ""
+  },
+  {
+    "slug": "prodvizhenie-deteylinga",
+    "status": 0,
+    "message": ""
+  },
+  {
+    "slug": "prodvizhenie-detskih-centrov-kruzhkov-sekcij",
+    "status": 1,
+    "message": "AssertionError [ERR_ASSERTION]: JSON-LD author is invalid"
+  },
+  {
+    "slug": "prodvizhenie-gruzoperevozok-2026",
+    "status": 1,
+    "message": "AssertionError [ERR_ASSERTION]: every table must use article-table"
+  },
+  {
+    "slug": "prodvizhenie-kliningovyh-uslug",
+    "status": 0,
+    "message": ""
+  },
+  {
+    "slug": "prodvizhenie-kosmeticheskogo-brenda",
+    "status": 0,
+    "message": ""
+  },
+  {
+    "slug": "prodvizhenie-lazernoy-epilyacii",
+    "status": 0,
+    "message": ""
+  },
+  {
+    "slug": "prodvizhenie-manikyurnogo-salona",
+    "status": 1,
+    "message": "AssertionError [ERR_ASSERTION]: article figure is not responsive"
+  },
+  {
+    "slug": "prodvizhenie-medicinskoy-kliniki-2026",
+    "status": 0,
+    "message": ""
+  },
+  {
+    "slug": "prodvizhenie-mototekhniki",
+    "status": 0,
+    "message": ""
+  },
+  {
+    "slug": "prodvizhenie-natyazhnyh-potolkov",
+    "status": 1,
+    "message": "AssertionError [ERR_ASSERTION]: article figure is not responsive"
+  },
+  {
+    "slug": "prodvizhenie-novostroek-v-2026-godu",
+    "status": 1,
+    "message": "AssertionError [ERR_ASSERTION]: every table must use article-table"
+  },
+  {
+    "slug": "prodvizhenie-onlayn-kursov-kitayskogo-yazyka-2026",
+    "status": 1,
+    "message": "AssertionError [ERR_ASSERTION]: article figure is not responsive"
+  },
+  {
+    "slug": "prodvizhenie-onlayn-shkoly-pohudeniya",
+    "status": 0,
+    "message": ""
+  },
+  {
+    "slug": "prodvizhenie-remonta-kvartir-v-2026-godu",
+    "status": 0,
+    "message": ""
+  },
+  {
+    "slug": "prodvizhenie-restorana-i-dostavki-edy-v-2026-godu",
+    "status": 0,
+    "message": ""
+  },
+  {
+    "slug": "prodvizhenie-stroitelnoy-kompanii-v-2026-godu",
+    "status": 1,
+    "message": "Error: prodvizhenie-stroitelnoy-kompanii-v-2026-godu: у каждой иллюстрации нужна одна непустая подпись <figcaption>. 1 (../01-stroitelstvo-prognoz.jpg): подписей 0; 2 (../02-stroitelstvo-prognoz.jpg): подписей 0; 3 (../03-stroitelstvo-prognoz.jpg): подписей 0."
+  },
+  {
+    "slug": "prodvizhenie-tarologa-v-2026-godu",
+    "status": 0,
+    "message": ""
+  },
+  {
+    "slug": "prodvizhenie-uslug-1c-v-2026-godu",
+    "status": 1,
+    "message": "AssertionError [ERR_ASSERTION]: article figure is not responsive"
+  },
+  {
+    "slug": "prodvizhenie-ustanovki-kondicionerov",
+    "status": 1,
+    "message": "AssertionError [ERR_ASSERTION]: every table must use article-table"
+  },
+  {
+    "slug": "prodvizhenie-ustanovki-lestnic-2026",
+    "status": 1,
+    "message": "AssertionError [ERR_ASSERTION]: every table cell needs data-label"
+  },
+  {
+    "slug": "prodvizhenie-ustanovki-zaborov-2026",
+    "status": 0,
+    "message": ""
+  },
+  {
+    "slug": "prodvizhenie-videoprodakshna",
+    "status": 1,
+    "message": "AssertionError [ERR_ASSERTION]: every table must use article-table"
+  },
+  {
+    "slug": "prodvizhenie-yuridicheskih-uslug",
+    "status": 0,
+    "message": ""
+  },
+  {
+    "slug": "prognoz-byudzheta-yandex-direct",
+    "status": 0,
+    "message": ""
+  },
+  {
+    "slug": "reklama-avto-pod-zakaz",
+    "status": 0,
+    "message": ""
+  },
+  {
+    "slug": "reklama-internet-magazina-v-yandekse",
+    "status": 0,
+    "message": ""
+  },
+  {
+    "slug": "reklama-kvartir-v-novostroyke",
+    "status": 0,
+    "message": ""
+  },
+  {
+    "slug": "reklama-na-avito-rostov",
+    "status": 0,
+    "message": ""
+  },
+  {
+    "slug": "reklama-optovoy-kompanii",
+    "status": 0,
+    "message": ""
+  },
+  {
+    "slug": "reklama-promyshlennogo-oborudovaniya",
+    "status": 0,
+    "message": ""
+  },
+  {
+    "slug": "reklama-psihologicheskogo-centra",
+    "status": 1,
+    "message": "AssertionError [ERR_ASSERTION]: every table needs article-table-wrap"
+  },
+  {
+    "slug": "reklama-salona-krasoty-kosmetologii-yandex-direct",
+    "status": 0,
+    "message": ""
+  },
+  {
+    "slug": "reklama-septikov",
+    "status": 1,
+    "message": "AssertionError [ERR_ASSERTION]: every table cell needs data-label"
+  },
+  {
+    "slug": "reklama-stomatologii",
+    "status": 0,
+    "message": ""
+  },
+  {
+    "slug": "reklama-turov-yandex-direct",
+    "status": 0,
+    "message": ""
+  },
+  {
+    "slug": "reklama-uslug-v-internete",
+    "status": 0,
+    "message": ""
+  },
+  {
+    "slug": "reklama-vk-ili-yandex-direct",
+    "status": 0,
+    "message": ""
+  },
+  {
+    "slug": "reklama-zhk-yandex-direct",
+    "status": 0,
+    "message": ""
+  },
+  {
+    "slug": "retargeting-v-yandex-direct",
+    "status": 0,
+    "message": ""
+  },
+  {
+    "slug": "sozdanie-mobilnyh-prilozheniy",
+    "status": 0,
+    "message": ""
+  },
+  {
+    "slug": "strategiya-v-yandex-direct",
+    "status": 0,
+    "message": ""
+  },
+  {
+    "slug": "tovarnaya-kampaniya-yandex-direct",
+    "status": 0,
+    "message": ""
+  },
+  {
+    "slug": "yandex-direct-bez-saita",
+    "status": 0,
+    "message": ""
+  },
+  {
+    "slug": "yandex-direct-dlya-b2b",
+    "status": 1,
+    "message": "AssertionError [ERR_ASSERTION]: every table must use article-table"
+  },
+  {
+    "slug": "yandex-direct-dlya-yuridicheskih-uslug",
+    "status": 0,
+    "message": ""
+  },
+  {
+    "slug": "yandex-direct-stroitelstvo-domov",
+    "status": 1,
+    "message": "AssertionError [ERR_ASSERTION]: every table must use article-table"
+  }
+]

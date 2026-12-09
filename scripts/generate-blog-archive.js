@@ -292,6 +292,7 @@ function relatedArticlesFor(article, articles) {
   }
 
   const selectedSlugs = {
+    "prodvizhenie-edtech": ["kontekstnaya-reklama-dlya-onlayn-shkoly", "yandex-direct-dlya-online-shkoly", "prodvizhenie-it-kompanii-saas"],
     "prodvizhenie-krovelnyh-rabot-2027": ["reklama-stroitelnoy-kompanii", "kvalifikaciya-lidov-v-prodazhah", "kolltreking-dlya-yandeks-direkt"],
     "prodvizhenie-brenda-odezhdy": ["reklama-wildberries-ozon-yandex-direct", "yunit-ekonomika", "ecommerce-yandex-metrika"],
     "prodvizhenie-bara": ["prodvizhenie-restorana-i-dostavki-edy-v-2026-godu", "reklama-v-yandex-kartah", "kvalifikaciya-lidov-v-prodazhah"],

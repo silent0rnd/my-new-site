@@ -9,6 +9,8 @@ const {
   resolveArticlePath,
 } = require("./blog-refresh-lib");
 
+const SHARED_COVER = "/assets/og-cover.jpg";
+
 function archiveFiles() {
   const files = [path.join(BLOG_ROOT, "index.html")];
   const pageRoot = path.join(BLOG_ROOT, "page");
@@ -25,8 +27,11 @@ function cardSlug(card) {
 }
 
 function localAssetFromUrl(url) {
+  if (url === `https://naklikay.ru${SHARED_COVER}`) {
+    return path.join(BLOG_ROOT, "..", SHARED_COVER.slice(1));
+  }
   const match = String(url).match(/^https:\/\/naklikay\.ru\/blog\/(.+)$/);
-  if (!match) throw new Error(`Карточка поддерживает только локальный blog asset: ${url}`);
+  if (!match) throw new Error(`Карточка поддерживает изображения блога и общую обложку сайта: ${url}`);
   return path.join(BLOG_ROOT, match[1]);
 }
 
@@ -56,7 +61,9 @@ function main(argv = process.argv.slice(2)) {
   }
   if (matches.length !== 1) throw new Error(`Карточка ${slug}: ожидалось одно совпадение, найдено ${matches.length}.`);
   const { filePath, html, match } = matches[0];
-  const imageSrc = relativeAsset(filePath, imagePath);
+  const imageSrc = imageUrl === `https://naklikay.ru${SHARED_COVER}`
+    ? SHARED_COVER
+    : relativeAsset(filePath, imagePath);
   let card = match[0]
     .replace(/(<a class="blog-card__media"[^>]*>)[\s\S]*?(<\/a>)/, `$1<img src="${escapeAttribute(imageSrc)}" alt="${escapeAttribute(imageAlt)}" width="${imageWidth}" height="${imageHeight}" loading="lazy" decoding="async" />$2`)
     .replace(/(<h2 class="blog-card__title">\s*<a [^>]*>)[\s\S]*?(<\/a>)/, `$1${h1}$2`)

@@ -17,7 +17,7 @@ metadata:
 
 ## Naklikay article workflow
 
-For requests to create, plan, or substantively edit an article for naklikay.ru, apply the project rules below. The project-specific depth, length, evidence, and linking rules take precedence over the generic guidance in this skill.
+Apply the rules below when the user explicitly assigns editorial research, planning, writing, or revision for naklikay.ru. For a ready editorial package, use [blog's implementation workflow](../blog/SKILL.md#внедрение-готового-пакета). The project-specific depth, length, evidence, and linking rules take precedence over the generic guidance in this skill.
 
 - `STANDARD` covers practical SEO articles, instructions, comparisons, diagnostics, and mixed informational-commercial topics.
 - `FORECAST` covers niche promotion with market research, advertising economics, budget and lead or sales calculations, and an explicit forecast.

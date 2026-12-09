@@ -2,6 +2,28 @@
   "version": 1,
   "articles": [
     {
+      "slug": "prodvizhenie-detskoy-onlayn-shkoly",
+      "topic": "education",
+      "topicLabel": "Онлайн-образование",
+      "tags": [
+        "education",
+        "economics",
+        "lead-generation"
+      ],
+      "intent": "instruction"
+    },
+    {
+      "slug": "prodvizhenie-edtech",
+      "topic": "budget",
+      "topicLabel": "Бюджет и стоимость",
+      "tags": [
+        "analytics",
+        "economics",
+        "lead-generation"
+      ],
+      "intent": "instruction"
+    },
+    {
       "slug": "prodvizhenie-krovelnyh-rabot-2027",
       "topic": "construction",
       "topicLabel": "Строительство",
@@ -1140,9 +1162,10 @@
       "topic": "budget",
       "topicLabel": "Бюджет и стоимость",
       "tags": [
-        "analytics",
         "economics",
-        "search"
+        "search",
+        "campaign-setup",
+        "specialist"
       ],
       "intent": "strategy"
     },
