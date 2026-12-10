@@ -1,0 +1,13 @@
+ID,Цель,Тип,Избранная,Статус
+581021196,Автоцель: переход в мессенджер,messenger,Да,Active
+608966682,2 страницы,number,Нет,Active
+608966683,3 страницы,number,Нет,Active
+608966685,4 страницы,number,Нет,Active
+608966755,5 страниц,number,Нет,Active
+608966759,1 минута,visit_duration,Нет,Active
+608966762,2 минуты,visit_duration,Нет,Active
+608966780,3 минуты,visit_duration,Нет,Active
+608966785,4 минуты,visit_duration,Нет,Active
+608966789,5 минут,visit_duration,Нет,Active
+662542181,Автоцель: отправка формы,form,Нет,Active
+703975694,Автоцель: переход в соц.сеть,social,Нет,Active

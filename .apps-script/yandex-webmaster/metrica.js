@@ -1,17 +1,18 @@
 /**
- * SEO Metrika module v4 for naklikay.ru
+ * SEO Metrika module v5 for naklikay.ru
  * Add this file to the SAME Apps Script project as the main SEO monitoring script.
  * Do not replace the main Webmaster script.
  *
  * What it does:
  * 1) reads SEO registry from the "Фразы" sheet;
- * 2) fetches organic search visits from Yandex Metrica, excluding robots;
+ * 2) fetches Yandex search visits from Yandex Metrica, excluding robots;
  * 3) compares last 28 full days with previous 28 full days;
  * 4) adds a 90-day context;
  * 5) writes results to "Метрика" and goal inventory to "Цели Метрики";
  * 6) stores OAuth token only in Script Properties;
  * 7) installs a weekly trigger on the same weekday as the main SEO report, about one hour later;
- * 8) validates the selected counter by real recent traffic and automatically switches away from an empty duplicate counter.
+ * 8) keeps the selected counter fixed and refuses to overwrite the report with suspicious zeros;
+ * 9) separately counts messenger and form conversions.
  */
 
 const SEO_METRIKA_CFG = Object.freeze({
@@ -33,7 +34,9 @@ const SEO_METRIKA_CFG = Object.freeze({
   DEFAULT_WEEKLY_DAY: 'MONDAY',
   DEFAULT_WEEKLY_HOUR: 9,
   WEEKLY_DELAY_HOURS: 1,
-  MESSENGER_GOAL_ID: '581021196'
+  MESSENGER_GOAL_ID: '581021196',
+  FORM_GOAL_ID: '662542181',
+  ORGANIC_FILTER: "ym:s:trafficSource=='organic' AND ym:s:sourceEngine=='organic.yandex' AND ym:s:isRobot=='No'"
 });
 
 const SEO_METRIKA_HEADERS = Object.freeze([
@@ -64,13 +67,20 @@ const SEO_METRIKA_HEADERS = Object.freeze([
   'Переходы в мессенджер 28 дн',
   'Переходы в мессенджер пред. 28 дн',
   'Δ переходов в мессенджер, %',
-  'Переходы в мессенджер 90 дн'
+  'Переходы в мессенджер 90 дн',
+  'Отправки формы 28 дн',
+  'Отправки формы пред. 28 дн',
+  'Отправки формы 90 дн',
+  'Целевые действия 28 дн',
+  'Целевые действия пред. 28 дн',
+  'Целевые действия 90 дн'
 ]);
 
 const SEO_METRIKA_HISTORY_HEADERS = Object.freeze([
   'Дата снимка', 'Период', 'Группа', 'Тип', 'Страница', 'URL',
   'Визиты', 'Просмотры', 'Глубина', 'Время, сек', 'Отказы, %',
-  'Переходы в мессенджер', 'Конверсия в мессенджер, %', 'Статус', 'Источник'
+  'Переходы в мессенджер', 'Конверсия в мессенджер, %', 'Статус', 'Источник',
+  'Отправки формы', 'Целевые действия'
 ]);
 
 /**
@@ -170,9 +180,8 @@ function runMetrikaRefresh() {
       0
     );
 
-    // V4: do not blindly trust a previously saved counter.
-    // Among all counters attached to naklikay.ru select the one that actually
-    // has the largest amount of recent organic traffic.
+    // V5: a saved counter is fixed. Automatic selection is used only during
+    // initial setup or explicit repair, never during an ordinary refresh.
     const access = metrikaResolveCounter_(
       token,
       preferredCounterId,
@@ -180,6 +189,10 @@ function runMetrikaRefresh() {
       periods.current.to
     );
     const counterId = access.counterId;
+
+    if (access.totalVisits > 0 && access.organicVisits <= 0) {
+      throw new Error('В закреплённом счётчике есть общий трафик, но не найдены переходы из поиска Яндекса. Отчёт не перезаписан нулями. Проверьте фильтр и счётчик через repairMetrikaMonitoring().');
+    }
 
     props.setProperty(SEO_METRIKA_CFG.COUNTER_PROPERTY, String(counterId));
     metrikaSetSettings_([
@@ -250,7 +263,13 @@ function runMetrikaRefresh() {
         metrikaRound_(cur.messengerGoalReaches, 0),
         metrikaRound_(prev.messengerGoalReaches, 0),
         metrikaPctChange_(cur.messengerGoalReaches, prev.messengerGoalReaches),
-        metrikaRound_(lng.messengerGoalReaches, 0)
+        metrikaRound_(lng.messengerGoalReaches, 0),
+        metrikaRound_(cur.formGoalReaches, 0),
+        metrikaRound_(prev.formGoalReaches, 0),
+        metrikaRound_(lng.formGoalReaches, 0),
+        metrikaRound_(cur.messengerGoalReaches + cur.formGoalReaches, 0),
+        metrikaRound_(prev.messengerGoalReaches + prev.formGoalReaches, 0),
+        metrikaRound_(lng.messengerGoalReaches + lng.formGoalReaches, 0)
       ];
     });
 
@@ -269,10 +288,17 @@ function runMetrikaRefresh() {
       ['METRIKA_COUNTER_ID', String(counterId)],
       ['METRIKA_COUNTER_CHECK', access.diagnostic || ''],
       ['LAST_METRIKA_RUN', Utilities.formatDate(new Date(), SEO_METRIKA_CFG.TIMEZONE, 'dd.MM.yyyy HH:mm:ss')],
-      ['LAST_METRIKA_ERROR', '']
+      ['LAST_METRIKA_ERROR', ''],
+      ['METRIKA_DATA_STATUS', 'COMPLETE'],
+      ['METRIKA_FILTER_STATUS', SEO_METRIKA_CFG.ORGANIC_FILTER],
+      ['METRIKA_SEGMENT', 'Переходы из поиска Яндекса, без роботов'],
+      ['METRIKA_MATCHED_VISITS', matchedVisits]
     ]);
   } catch (e) {
-    metrikaSetSettings_([['LAST_METRIKA_ERROR', String(e && e.message ? e.message : e)]]);
+    metrikaSetSettings_([
+      ['LAST_METRIKA_ERROR', String(e && e.message ? e.message : e)],
+      ['METRIKA_DATA_STATUS', 'FAILED']
+    ]);
     throw e;
   } finally {
     lock.releaseLock();
@@ -280,7 +306,7 @@ function runMetrikaRefresh() {
 }
 
 /**
- * Run once after replacing v3 with v4.
+ * Run only when the fixed counter must be checked or replaced.
  * Rechecks all counters for naklikay.ru by real recent traffic,
  * saves the correct counter ID and immediately rebuilds the Metrika sheet.
  */
@@ -310,7 +336,7 @@ function repairMetrikaMonitoring() {
 
     const access = metrikaResolveCounter_(
       token,
-      oldCounterId,
+      0,
       periods.current.from,
       periods.current.to
     );
@@ -328,7 +354,7 @@ function repairMetrikaMonitoring() {
     ui.alert(
       'Метрика исправлена. Был счётчик: ' + (oldCounterId || 'не задан') +
       '. Выбран счётчик: ' + access.counterId +
-      '. SEO-визитов за текущие 28 полных дней: ' + access.organicVisits +
+      '. Визитов из поиска Яндекса за текущие 28 полных дней: ' + access.organicVisits +
       '. Лист "Метрика" пересчитан.'
     );
   } catch (e) {
@@ -398,9 +424,10 @@ function metrikaFetchLandingReport_(token, counterId, dateFrom, dateTo) {
       'ym:s:avgVisitDurationSeconds',
       'ym:s:favoriteGoalsReaches',
       'ym:s:favoriteGoalsUserConversionRate',
-      'ym:s:goal' + SEO_METRIKA_CFG.MESSENGER_GOAL_ID + 'reaches'
+      'ym:s:goal' + SEO_METRIKA_CFG.MESSENGER_GOAL_ID + 'reaches',
+      'ym:s:goal' + SEO_METRIKA_CFG.FORM_GOAL_ID + 'reaches'
     ].join(','),
-    filters: "ym:s:trafficSource=='organic' AND ym:s:isRobot=='No'",
+    filters: SEO_METRIKA_CFG.ORGANIC_FILTER,
     date1: dateFrom,
     date2: dateTo,
     accuracy: 'full',
@@ -467,7 +494,8 @@ function metrikaFetchLandingReport_(token, counterId, dateFrom, dateTo) {
       avgDuration: Number(m[5]) || 0,
       favoriteGoalsReaches: Number(m[6]) || 0,
       favoriteGoalsUserConversionRate: Number(m[7]) || 0,
-      messengerGoalReaches: Number(m[8]) || 0
+      messengerGoalReaches: Number(m[8]) || 0,
+      formGoalReaches: Number(m[9]) || 0
     };
   });
 
@@ -488,7 +516,7 @@ function inspectMetrikaLandingDiagnostics() {
     try {
       const json = metrikaApiGet_(token, SEO_METRIKA_CFG.REPORT_PATH, {
         ids: String(counterId), dimensions: dimension, metrics: 'ym:s:visits',
-        filters: "ym:s:trafficSource=='organic' AND ym:s:isRobot=='No'",
+        filters: SEO_METRIKA_CFG.ORGANIC_FILTER,
         date1: period.from, date2: period.to, accuracy: 'full', limit: '1000', lang: 'ru', include_undefined: 'true'
       });
       console.log(JSON.stringify({dimension: dimension, total: json.total_rows, sampled: json.sampled, sensitive: json.contains_sensitive_data,
@@ -500,6 +528,47 @@ function inspectMetrikaLandingDiagnostics() {
   });
 }
 
+function inspectMetrikaSourceDiagnostics() {
+  const props = PropertiesService.getScriptProperties();
+  const token = props.getProperty(SEO_METRIKA_CFG.TOKEN_PROPERTY) || props.getProperty(SEO_METRIKA_CFG.FALLBACK_TOKEN_PROPERTY);
+  const counterId = props.getProperty(SEO_METRIKA_CFG.COUNTER_PROPERTY) || metrikaGetSetting_('METRIKA_COUNTER_ID');
+  const period = metrikaBuildPeriods_().current;
+  if (!token || !counterId) throw new Error('Не заданы токен или счётчик Метрики.');
+
+  const common = {
+    ids: String(counterId),
+    metrics: 'ym:s:visits',
+    date1: period.from,
+    date2: period.to,
+    accuracy: 'full',
+    lang: 'ru'
+  };
+  const sources = metrikaApiGet_(token, SEO_METRIKA_CFG.REPORT_PATH, Object.assign({}, common, {
+    dimensions: 'ym:s:trafficSource,ym:s:sourceEngine',
+    limit: '1000',
+    include_undefined: 'true'
+  }));
+  const yandex = metrikaApiGet_(token, SEO_METRIKA_CFG.REPORT_PATH, Object.assign({}, common, {
+    filters: SEO_METRIKA_CFG.ORGANIC_FILTER
+  }));
+  const result = {
+    counterId: String(counterId),
+    period: period.from + ' - ' + period.to,
+    filter: SEO_METRIKA_CFG.ORGANIC_FILTER,
+    yandexTotals: yandex.totals || [],
+    sources: (sources.data || []).slice(0, 30).map(row => ({
+      dimensions: row.dimensions,
+      visits: row.metrics && row.metrics[0]
+    })),
+    sampled: !!(sources.sampled || yandex.sampled),
+    sensitive: !!(sources.contains_sensitive_data || yandex.contains_sensitive_data)
+  };
+  const text = JSON.stringify(result);
+  console.log(text);
+  metrikaSetSettings_([['METRIKA_SOURCE_DIAGNOSTIC', text]]);
+  return result;
+}
+
 function metrikaRefreshGoals_(token, counterId) {
   const json = metrikaApiGet_(token, '/management/v1/counter/' + encodeURIComponent(counterId) + '/goals', {});
   const goals = Array.isArray(json.goals) ? json.goals : [];
@@ -509,13 +578,14 @@ function metrikaRefreshGoals_(token, counterId) {
       String(g.name || ''),
       String(g.type || ''),
       metrikaIsFavoriteGoal_(g) ? 'Да' : 'Нет',
-      String(g.status || '')
+      String(g.status || ''),
+      [SEO_METRIKA_CFG.MESSENGER_GOAL_ID, SEO_METRIKA_CFG.FORM_GOAL_ID].includes(String(g.id)) ? 'Да' : 'Нет'
     ];
   });
 
   const ss = SpreadsheetApp.getActiveSpreadsheet();
   const sh = ss.getSheetByName(SEO_METRIKA_CFG.SHEET_GOALS) || ss.insertSheet(SEO_METRIKA_CFG.SHEET_GOALS);
-  const headers = ['ID', 'Цель', 'Тип', 'Избранная', 'Статус'];
+  const headers = ['ID', 'Цель', 'Тип', 'Избранная', 'Статус', 'SEO-цель'];
   sh.clearContents();
   sh.getRange(1, 1, 1, headers.length).setValues([headers]);
   if (rows.length) sh.getRange(2, 1, rows.length, headers.length).setValues(rows);
@@ -577,7 +647,7 @@ function metrikaReadRegistry_(ss) {
 }
 
 function metrikaStatus_(group, cur, prev, minVisits, favoriteGoalCount) {
-  if (cur.visits <= 0 && prev.visits <= 0) return 'Нет SEO-визитов';
+  if (cur.visits <= 0 && prev.visits <= 0) return 'Нет визитов из Яндекса';
   if (cur.visits < minVisits || prev.visits < minVisits) return 'Мало данных';
 
   const visitsDelta = metrikaRawPctChange_(cur.visits, prev.visits);
@@ -595,12 +665,13 @@ function metrikaStatus_(group, cur, prev, minVisits, favoriteGoalCount) {
   if (timeDelta != null && timeDelta >= 35) upSignals++;
   if (bounceDelta <= -10) upSignals++;
 
-  if (visitsDelta != null && visitsDelta <= -40) return 'Снижение SEO-визитов';
+  if (visitsDelta != null && visitsDelta <= -40) return 'Снижение визитов из Яндекса';
   if (downSignals >= 2) return 'Поведение ухудшилось';
   if (upSignals >= 2) return 'Поведение улучшилось';
-  if (visitsDelta != null && visitsDelta >= 40) return 'Рост SEO-визитов';
+  if (visitsDelta != null && visitsDelta >= 40) return 'Рост визитов из Яндекса';
 
-  if (Number(group) === 1 && favoriteGoalCount > 0 && cur.favoriteGoalsReaches === 0 && cur.visits >= Math.max(30, minVisits)) {
+  const conversionActions = cur.messengerGoalReaches + cur.formGoalReaches;
+  if (Number(group) === 1 && conversionActions === 0 && cur.visits >= Math.max(30, minVisits)) {
     return 'Проверить конверсию';
   }
 
@@ -649,7 +720,9 @@ function metrikaUpsertHistory_(ss, rows, period, snapshotDate) {
       row[24],
       row[24] && row[4] ? metrikaRound_(row[24] / row[4] * 100, 2) : 0,
       row[22],
-      'Яндекс Метрика: органический поиск без роботов'
+      'Яндекс Метрика: переходы из поиска Яндекса без роботов',
+      row[28],
+      row[31]
     ];
     const key = snapshotDate + '|' + metrikaNormalizePath_(row[3]);
     const targetRow = existing[key] || sh.getLastRow() + 1;
@@ -663,6 +736,7 @@ function metrikaUpsertHistory_(ss, rows, period, snapshotDate) {
     sh.getRange(2, 7, count, 2).setNumberFormat('0');
     sh.getRange(2, 9, count, 2).setNumberFormat('0.00');
     sh.getRange(2, 11, count, 3).setNumberFormat('0.00');
+    sh.getRange(2, 16, count, 2).setNumberFormat('0');
   }
 }
 
@@ -680,7 +754,11 @@ function metrikaEnsureStructure_() {
     ['METRIKA_PERIOD_DAYS', 'Основное окно Метрики', '28', 'Сравнение последних 28 дней с предыдущими 28'],
     ['LAST_METRIKA_RUN', 'Последнее обновление Метрики', '', 'Последнее успешное получение данных'],
     ['LAST_METRIKA_ERROR', 'Ошибка Метрики', '', 'Последняя ошибка модуля Метрики'],
-    ['METRIKA_SEGMENT', 'Сегмент Метрики', 'Весь органический поиск, без роботов', 'Поведенческие данные всех поисковых систем, рекламный и роботный трафик исключён'],
+    ['METRIKA_SEGMENT', 'Сегмент Метрики', 'Переходы из поиска Яндекса, без роботов', 'Другие поисковые системы, рекламный и роботный трафик исключены'],
+    ['METRIKA_DATA_STATUS', 'Полнота данных Метрики', 'NOT_RUN', 'COMPLETE после успешного запуска, FAILED после ошибки'],
+    ['METRIKA_FILTER_STATUS', 'Применённый фильтр Метрики', '', 'Фильтр последнего успешного запуска'],
+    ['METRIKA_MATCHED_VISITS', 'Сопоставлено визитов с реестром', '', 'Сумма визитов по URL реестра за 28 дней'],
+    ['METRIKA_SOURCE_DIAGNOSTIC', 'Диагностика источников Метрики', '', 'Результат inspectMetrikaSourceDiagnostics'],
     ['METRIKA_AUDIT_RULE', 'Правило выводов Метрики', 'Минимум 10 визитов за 28 дней; учитывать группу интента; сигнал = гипотеза', 'Не менять страницу только из-за одной поведенческой метрики'],
     ['METRIKA_SCHEDULE', 'Расписание Метрики', 'Еженедельно вместе с недельным SEO-циклом', 'Запуск в тот же день примерно через час после недельного SEO-отчёта']
   ];
@@ -795,31 +873,38 @@ function metrikaResolveCounter_(token, preferredCounterId, dateFrom, dateTo) {
     }
   });
 
-  candidates.sort(function(a, b) {
-    const ao = Number(a.__probe && a.__probe.organicVisits);
-    const bo = Number(b.__probe && b.__probe.organicVisits);
-    if (ao !== bo) return bo - ao;
+  let selected = null;
+  if (preferredId) {
+    selected = candidates.find(function(c) { return Number(c.id) === preferredId; }) || null;
+    if (!selected) {
+      throw new Error('Закреплённый счётчик #' + preferredId + ' не найден среди доступных счётчиков naklikay.ru. Автоматическое переключение запрещено.');
+    }
+    if (selected.__probe && selected.__probe.error) {
+      throw new Error('Не удалось проверить закреплённый счётчик #' + preferredId + ': ' + selected.__probe.error);
+    }
+  } else {
+    candidates.sort(function(a, b) {
+      const ao = Number(a.__probe && a.__probe.organicVisits);
+      const bo = Number(b.__probe && b.__probe.organicVisits);
+      if (ao !== bo) return bo - ao;
 
-    const at = Number(a.__probe && a.__probe.totalVisits);
-    const bt = Number(b.__probe && b.__probe.totalVisits);
-    if (at !== bt) return bt - at;
+      const at = Number(a.__probe && a.__probe.totalVisits);
+      const bt = Number(b.__probe && b.__probe.totalVisits);
+      if (at !== bt) return bt - at;
 
-    const ap = Number(a.id) === preferredId ? 1 : 0;
-    const bp = Number(b.id) === preferredId ? 1 : 0;
-    if (ap !== bp) return bp - ap;
+      const aCode = String(a.code_status || '').toUpperCase() === 'CS_OK' ? 1 : 0;
+      const bCode = String(b.code_status || '').toUpperCase() === 'CS_OK' ? 1 : 0;
+      if (aCode !== bCode) return bCode - aCode;
 
-    const aCode = String(a.code_status || '').toUpperCase() === 'CS_OK' ? 1 : 0;
-    const bCode = String(b.code_status || '').toUpperCase() === 'CS_OK' ? 1 : 0;
-    if (aCode !== bCode) return bCode - aCode;
+      const aActive = String(a.status || '').toLowerCase() === 'active' ? 1 : 0;
+      const bActive = String(b.status || '').toLowerCase() === 'active' ? 1 : 0;
+      if (aActive !== bActive) return bActive - aActive;
 
-    const aActive = String(a.status || '').toLowerCase() === 'active' ? 1 : 0;
-    const bActive = String(b.status || '').toLowerCase() === 'active' ? 1 : 0;
-    if (aActive !== bActive) return bActive - aActive;
+      return Number(b.id || 0) - Number(a.id || 0);
+    });
+    selected = candidates[0];
+  }
 
-    return Number(b.id || 0) - Number(a.id || 0);
-  });
-
-  const selected = candidates[0];
   const probe = selected.__probe || {organicVisits: 0, totalVisits: 0, error: ''};
 
   const candidateSummary = candidates.map(function(c) {
@@ -827,14 +912,14 @@ function metrikaResolveCounter_(token, preferredCounterId, dateFrom, dateTo) {
     const organic = Number(p.organicVisits);
     const total = Number(p.totalVisits);
     return '#' + c.id +
-      ': SEO=' + (organic >= 0 ? organic : '?') +
+      ': Яндекс=' + (organic >= 0 ? organic : '?') +
       ', всего=' + (total >= 0 ? total : '?') +
       (p.error ? ', ошибка проверки' : '');
   }).join('; ');
 
   const diagnostic =
-    'Выбран #' + selected.id +
-    ': SEO-визиты=' + (probe.error ? 'нет данных' : probe.organicVisits) +
+    'Выбран #' + selected.id + (preferredId ? ' (закреплён)' : ' (первичный выбор)') +
+    ': визиты из Яндекса=' + (probe.error ? 'нет данных' : probe.organicVisits) +
     ', все визиты=' + (probe.error ? 'нет данных' : probe.totalVisits) +
     ' за ' + probeFrom + ' - ' + probeTo +
     '. Кандидаты: ' + candidateSummary;
@@ -859,7 +944,7 @@ function metrikaProbeCounterTraffic_(token, counterId, dateFrom, dateTo) {
   };
 
   const organicParams = Object.assign({}, common, {
-    filters: "ym:s:trafficSource=='organic' AND ym:s:isRobot=='No'"
+    filters: SEO_METRIKA_CFG.ORGANIC_FILTER
   });
 
   const organicJson = metrikaApiGet_(
@@ -987,6 +1072,7 @@ function metrikaFormatReportSheet_(sh, lastRow) {
     sh.getRange(2, 25, lastRow - 1, 2).setNumberFormat('0');
     sh.getRange(2, 26, lastRow - 1, 1).setNumberFormat('0.00');
     sh.getRange(2, 28, lastRow - 1, 1).setNumberFormat('0');
+    sh.getRange(2, 29, lastRow - 1, 6).setNumberFormat('0');
     sh.getRange(2, 3, lastRow - 1, 2).setWrap(true).setVerticalAlignment('middle');
   }
 
@@ -998,6 +1084,7 @@ function metrikaFormatReportSheet_(sh, lastRow) {
   sh.setColumnWidth(23, 180);
   sh.setColumnWidth(24, 185);
   for (let c = 25; c <= 28; c++) sh.setColumnWidth(c, 150);
+  for (let c = 29; c <= 34; c++) sh.setColumnWidth(c, 150);
 
   const filter = sh.getFilter();
   if (filter) filter.remove();
@@ -1005,7 +1092,7 @@ function metrikaFormatReportSheet_(sh, lastRow) {
 }
 
 function metrikaFormatGoalsSheet_(sh, lastRow) {
-  sh.getRange(1, 1, 1, 5)
+  sh.getRange(1, 1, 1, 6)
     .setBackground('#FF9800')
     .setFontWeight('bold')
     .setHorizontalAlignment('center')
@@ -1016,9 +1103,10 @@ function metrikaFormatGoalsSheet_(sh, lastRow) {
   sh.setColumnWidth(3, 150);
   sh.setColumnWidth(4, 120);
   sh.setColumnWidth(5, 140);
+  sh.setColumnWidth(6, 100);
   const filter = sh.getFilter();
   if (filter) filter.remove();
-  sh.getRange(1, 1, Math.max(lastRow, 2), 5).createFilter();
+  sh.getRange(1, 1, Math.max(lastRow, 2), 6).createFilter();
 }
 
 function metrikaNormalizePath_(value) {
@@ -1053,7 +1141,8 @@ function metrikaEmptyMetrics_() {
     avgDuration: 0,
     favoriteGoalsReaches: 0,
     favoriteGoalsUserConversionRate: 0,
-    messengerGoalReaches: 0
+    messengerGoalReaches: 0,
+    formGoalReaches: 0
   };
 }
 
