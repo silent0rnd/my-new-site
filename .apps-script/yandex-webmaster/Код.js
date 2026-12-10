@@ -635,7 +635,7 @@ function showSeoStatus() {
   );
 }
 
-function runDailyCollector() {
+function runDailyCollector(skipRegistrySync) {
   const lock = LockService.getScriptLock();
   if (!lock.tryLock(3000)) return 'BUSY';
 
@@ -645,7 +645,7 @@ function runDailyCollector() {
     const ss = SpreadsheetApp.getActiveSpreadsheet();
     ensurePageHistorySheet_(ss);
     assertSheets_(ss);
-    syncRegistryWithSitemap_(ss);
+    if (!skipRegistrySync) syncRegistryWithSitemap_(ss);
 
     if (!settingIsTrue_('PRO_ENABLED', true)) {
       setSetting_('PRO_STATUS', 'DISABLED');
@@ -671,17 +671,16 @@ function runDailyCollector() {
       return 'IN_PROGRESS';
     }
 
-    // В сутки создаём только один новый бесплатный PRO-пакет.
-    // Это не мешает проверять уже созданную задачу сколько угодно раз.
     const today = moscowDate_();
-    if (normalizeDateText_(getSetting_('PRO_DAILY_BATCH_DATE')) === today) {
-      setSetting_('LAST_PRO_RUN', nowText_());
-      setSetting_('LAST_PRO_ERROR', '');
-      if (!getSetting_('PRO_STATUS_MESSAGE')) {
-        setSetting_('PRO_STATUS_MESSAGE', 'Сегодняшний PRO-пакет уже был запущен. Следующий новый пакет будет завтра.');
-      }
-      markRunStage_('Выполняется', 'Сегодняшний PRO-пакет уже обработан или запущен', 15);
-      return 'DAILY_DONE';
+    const storedQuota = getSetting_('PRO_FREE_QUOTA_REMAINING');
+    const remaining = normalizeDateText_(getSetting_('PRO_FREE_QUOTA_DATE')) === today && storedQuota !== ''
+      ? Math.max(0, Math.min(SEO_CFG.PRO_FREE_DAILY_QUOTA, Number(storedQuota)))
+      : SEO_CFG.PRO_FREE_DAILY_QUOTA;
+    if (!Number.isFinite(remaining)) throw new Error('Не удалось определить остаток бесплатной PRO-квоты.');
+    if (!remaining) {
+      setSetting_('PRO_STATUS', 'QUOTA');
+      setSetting_('PRO_STATUS_MESSAGE', 'Бесплатная квота исчерпана. Продолжение при следующем ежедневном запуске.');
+      return 'QUOTA';
     }
 
     ensureProHistorySheets_();
@@ -693,7 +692,7 @@ function runDailyCollector() {
       throw new Error('Яндекс Вебмастер не вернул доступные даты PRO-выгрузки.');
     }
 
-    const plan = planProHistoryBatch_(ss, registry, availableDates);
+    const plan = planProHistoryBatch_(ss, registry, availableDates, remaining);
     if (!plan || !plan.paths.length || !plan.dates.length) {
       setSetting_('PRO_STATUS', 'UP_TO_DATE');
       setSetting_('PRO_STATUS_MESSAGE',
@@ -754,6 +753,9 @@ function runDailyCollector() {
     setSetting_('PRO_QUOTA_BLOCKED_DATE', '');
     if (initData.free_quota_remaining !== undefined) {
       setSetting_('PRO_FREE_QUOTA_REMAINING', String(initData.free_quota_remaining));
+      setSetting_('PRO_FREE_QUOTA_DATE', moscowDate_());
+    } else {
+      setSetting_('PRO_FREE_QUOTA_REMAINING', '0');
       setSetting_('PRO_FREE_QUOTA_DATE', moscowDate_());
     }
 
@@ -943,6 +945,35 @@ function upsertPageHistory_(ss, models, periods) {
     sheet.getRange(first, 12, count, 4).setNumberFormat('0.00');
     sheet.getRange(first, 22, count, 1).setNumberFormat('0');
   }
+  refreshPageHistoryStatus_(ss);
+}
+
+function refreshPageHistoryStatus_(ss) {
+  const sheet = ss.getSheetByName(SEO_CFG.SHEETS.PAGE_HISTORY);
+  const dates = new Set();
+  if (sheet && sheet.getLastRow() > 1) {
+    sheet.getRange(2, 1, sheet.getLastRow() - 1, 1).getValues().forEach(row => {
+      const date = normalizeDateText_(row[0]);
+      if (/^\d{4}-\d{2}-\d{2}$/.test(date)) dates.add(date);
+    });
+  }
+  const ordered = Array.from(dates).sort();
+  const from = ordered[0] || '';
+  const to = ordered[ordered.length - 1] || '';
+  setSettingsBatch_({
+    PAGE_HISTORY_FROM: from,
+    PAGE_HISTORY_TO: to,
+    PAGE_HISTORY_STATUS: ordered.length ? ordered.length + ' дат снимков: ' + from + ' - ' + to : 'Нет снимков'
+  }, false);
+  const summary = ss.getSheetByName(SEO_CFG.SHEETS.SUMMARY);
+  if (summary) {
+    summary.getRange(21, 1, 4, 2).setValues([
+      ['Количество дат снимков истории страниц', ordered.length],
+      ['Страниц с 10 кликами за 28 дней', 'Нет достоверного расчёта'],
+      ['Страниц с 10 кликами за 90 дней', 'Нет достоверного расчёта'],
+      ['Период снимков истории страниц', from ? from + ' - ' + to : 'Нет данных']
+    ]);
+  }
 }
 
 function readEnhancementIndex_(ss) {
@@ -981,90 +1012,55 @@ function proCoverageKey_(date, path) {
 
 function readProCoverage_(ss) {
   const known = new Set();
+  const verifiedFrom = Date.parse(getSetting_('PRO_COVERAGE_VERIFIED_FROM') || '');
+  if (!Number.isFinite(verifiedFrom)) return known;
   const coverage = ss.getSheetByName(SEO_CFG.SHEETS.PRO_COVERAGE);
   if (coverage && coverage.getLastRow() > 1) {
-    const values = coverage.getRange(2, 1, coverage.getLastRow() - 1, 2).getValues();
+    const values = coverage.getRange(2, 1, coverage.getLastRow() - 1, 3).getValues();
     values.forEach(row => {
       const date = normalizeDateText_(row[0]);
       const path = canonicalPath_(row[1]);
-      if (date && path) known.add(proCoverageKey_(date, path));
-    });
-  }
-  // Старые выгрузки не теряем: их URL-дни уже содержатся на листе PRO.
-  const raw = ss.getSheetByName(SEO_CFG.SHEETS.PRO_RAW);
-  if (raw && raw.getLastRow() > 1) {
-    const values = raw.getRange(2, 1, raw.getLastRow() - 1, 3).getValues();
-    values.forEach(row => {
-      const date = normalizeDateText_(row[0]);
-      const path = canonicalPath_(row[2]);
-      if (date && path) known.add(proCoverageKey_(date, path));
+      const loadedAt = row[2] instanceof Date ? row[2].getTime() : Date.parse(String(row[2] || ''));
+      if (date && path && Number.isFinite(loadedAt) && loadedAt >= verifiedFrom) {
+        known.add(proCoverageKey_(date, path));
+      }
     });
   }
   return known;
 }
 
-function planProHistoryBatch_(ss, registry, availableDates) {
+function planProHistoryBatch_(ss, registry, availableDates, remaining) {
   const days = Math.max(1, Math.min(90, Number(SEO_CFG.PRO_HISTORY_DAYS) || 28));
   const recentDates = availableDates.slice(-days).sort();
   const known = readProCoverage_(ss);
   const byPath = {};
   (registry || []).filter(item => item.enabled)
-    .filter(item => item.type !== 'Пагинация' && item.type !== 'Юридическая')
     .forEach(item => {
       const path = canonicalPath_(item.url);
-      if (path && !byPath[path]) byPath[path] = { path: path, url: item.url };
+      if (path && !byPath[path]) byPath[path] = {
+        path: path,
+        apiPath: String(item.url).trim().replace(/^https?:\/\/[^/]+/i, '').split(/[?#]/)[0] || '/',
+        commercial: ['Главная', 'Кейс', 'Сервис'].includes(item.type)
+      };
     });
-
-  const pageSheet = ss.getSheetByName(SEO_CFG.SHEETS.PAGES);
-  const imps = {};
-  if (pageSheet && pageSheet.getLastRow() >= 2) {
-    const rows = pageSheet.getRange(2, 1, pageSheet.getLastRow() - 1, 17).getValues();
-    rows.forEach(row => {
-      const path = canonicalPath_(row[3]);
-      if (path) imps[path] = Math.max(imps[path] || 0, Number(row[16]) || 0);
-    });
+  const all = Object.keys(byPath).map(path => {
+    const item = byPath[path];
+    item.covered = recentDates.filter(date => known.has(proCoverageKey_(date, path))).length;
+    return item;
+  });
+  const newestFirst = Number(moscowDate_().slice(-2)) % 2 === 0;
+  const dates = newestFirst ? recentDates.slice().reverse() : recentDates.slice();
+  const limit = Math.max(0, Math.min(99, Number(remaining) || 0));
+  for (const date of dates) {
+    const candidates = all.filter(item => !known.has(proCoverageKey_(date, item.path)));
+    if (!candidates.length) continue;
+    candidates.sort((a, b) => a.covered - b.covered || a.path.localeCompare(b.path));
+    const preferred = candidates.filter(item => item.commercial).slice(0, Math.ceil(limit / 3));
+    const chosen = new Set(preferred.map(item => item.path));
+    const rest = candidates.filter(item => !chosen.has(item.path)).slice(0, limit - preferred.length);
+    return { dates: [date], paths: preferred.concat(rest).map(item => item.apiPath) };
   }
-  const priorities = (SEO_CFG.PRO_PRIORITY_PATHS || []).map(canonicalPath_);
-  const index = {};
-  priorities.forEach((path, i) => { index[path] = i; });
-
-  const items = Object.keys(byPath).map(path => {
-    const missing = recentDates.filter(date => !known.has(proCoverageKey_(date, path)));
-    return {
-      path: path,
-      missing: missing,
-      priority: index.hasOwnProperty(path) ? index[path] : 9999,
-      imps: imps[path] || 0
-    };
-  }).filter(x => x.missing.length);
-
-  if (!items.length) return null;
-
-  // Первая очередь: старые выбранные статьи. Потом другие страницы с
-  // наибольшими реальными показами и самой неполной 28-дневной историей.
-  items.sort((a, b) => {
-    const aBackfill = a.missing.length >= 7 ? 0 : 1;
-    const bBackfill = b.missing.length >= 7 ? 0 : 1;
-    if (aBackfill !== bBackfill) return aBackfill - bBackfill;
-    if (a.priority !== b.priority) return a.priority - b.priority;
-    if (b.imps !== a.imps) return b.imps - a.imps;
-    if (b.missing.length !== a.missing.length) return b.missing.length - a.missing.length;
-    return a.path.localeCompare(b.path);
-  });
-
-  const first = items[0];
-  const dates = first.missing.slice(0, Math.min(days, SEO_CFG.PRO_FREE_DAILY_QUOTA - 1));
-  const maxPaths = Math.min(
-    Math.floor(SEO_CFG.PRO_FREE_DAILY_QUOTA / dates.length),
-    100 - dates.length
-  );
-  const paths = [first.path];
-  items.slice(1).forEach(item => {
-    if (paths.length >= maxPaths) return;
-    const missingSet = new Set(item.missing);
-    if (dates.every(date => missingSet.has(date))) paths.push(item.path);
-  });
-  return { dates: dates, paths: paths };
+  return null;
 }
 
 function proBatchAttempts_(plan) {
@@ -1078,7 +1074,9 @@ function proBatchAttempts_(plan) {
     seen.add(key);
     attempts.push({ dates: dates.slice(), paths: paths.slice() });
   }
-  for (let p = plan.paths.length; p >= 1; p--) add(plan.dates, plan.paths.slice(0, p));
+  for (let p = plan.paths.length; p >= 1; p = p === 1 ? 0 : Math.max(1, Math.floor(p / 2))) {
+    add(plan.dates, plan.paths.slice(0, p));
+  }
   // При неполной дневной квоте пытаемся взять короткий исторический отрезок.
   [14, 7, 3, 1].forEach(n => {
     if (n >= plan.dates.length) return;
@@ -1092,6 +1090,7 @@ function proBatchAttempts_(plan) {
 
 function appendProCoverage_(ss, dates, paths) {
   if (!dates.length || !paths.length) return;
+  ensureProCoverageEpoch_();
   ensureProHistorySheets_();
   const sheet = ss.getSheetByName(SEO_CFG.SHEETS.PRO_COVERAGE);
   const existing = readProCoverage_(ss);
@@ -1108,6 +1107,12 @@ function appendProCoverage_(ss, dates, paths) {
   ensureRows_(sheet, firstRow + rows.length - 1);
   sheet.getRange(firstRow, 1, rows.length, 3).setValues(rows);
   sheet.getRange(firstRow, 3, rows.length, 1).setNumberFormat('dd.MM.yyyy HH:mm:ss');
+}
+
+function ensureProCoverageEpoch_() {
+  if (!getSetting_('PRO_COVERAGE_VERIFIED_FROM')) {
+    setSetting_('PRO_COVERAGE_VERIFIED_FROM', new Date().toISOString());
+  }
 }
 
 // Суммирует клики/показы по URL и фразе; усредняет позицию с весом по показам.
@@ -1144,11 +1149,15 @@ function rebuildProQueryReport_(ss) {
     coveredByPath[path] = (coveredByPath[path] || 0) + 1;
   });
   const result = {};
+  const seenRows = new Set();
   data.forEach(row => {
     const date = normalizeDateText_(row[0]);
     const path = canonicalPath_(row[2]);
     const query = String(row[3] || '').trim();
     if (!date || !path || !query) return;
+    const rowKey = proKey_(date, path, query, row[4]);
+    if (seenRows.has(rowKey)) return;
+    seenRows.add(rowKey);
     const key = path + '\\u0001' + normalizePhrase_(query);
     if (!result[key]) {
       result[key] = {
@@ -1217,7 +1226,10 @@ function pollProAndRefresh_() {
   if (!getSetting_('PRO_PENDING_TASK_ID')) return 'NONE';
 
   const lock = LockService.getScriptLock();
-  if (!lock.tryLock(3000)) return 'BUSY';
+  if (!lock.tryLock(3000)) {
+    scheduleProFollowUp_();
+    return 'BUSY';
+  }
 
   let state = 'NONE';
   let refreshWeekly = false;
@@ -1253,16 +1265,17 @@ function pollProAndRefresh_() {
     setSetting_('LAST_PRO_ERROR', errorText_(e));
     setSetting_('PRO_STATUS', 'ERROR');
     setSetting_('PRO_STATUS_MESSAGE', errorText_(e));
+    if (getSetting_('PRO_PENDING_TASK_ID')) scheduleProFollowUp_();
     markRunError_('Ошибка проверки PRO', e);
     throw e;
   } finally {
     lock.releaseLock();
     if (refreshWeekly) {
       try {
-        runWeeklySeoAudit();
+        scheduleSeoRefreshContinuation_(2);
       } catch (auditErr) {
         setSetting_('LAST_ERROR', errorText_(auditErr));
-        markRunError_('Ошибка пересчёта SEO-отчёта после PRO', auditErr);
+        markRunError_('Ошибка запуска SEO-отчёта после PRO', auditErr);
       }
     }
   }
@@ -1275,6 +1288,17 @@ function scheduleProFollowUp_() {
     .timeBased()
     .after(SEO_CFG.PRO_FOLLOWUP_MINUTES * 60 * 1000)
     .create();
+}
+
+function runProQuotaContinuation() {
+  deleteTriggersByHandler_('runProQuotaContinuation');
+  const state = runDailyCollector(true);
+  if (state === 'BUSY') scheduleProQuotaContinuation_();
+}
+
+function scheduleProQuotaContinuation_() {
+  deleteTriggersByHandler_('runProQuotaContinuation');
+  ScriptApp.newTrigger('runProQuotaContinuation').timeBased().after(5 * 60 * 1000).create();
 }
 
 function deleteTriggersByHandler_(handlerName) {
@@ -1502,7 +1526,43 @@ function processPendingProExport_(ss, token, access) {
     'PRO-пакет готов и импортирован. Сырые данные сохранены на техническом листе URL-запросы PRO.'
   );
 
+  refreshProCoverageStatus_(ss);
+  if (normalizeDateText_(getSetting_('PRO_FREE_QUOTA_DATE')) === moscowDate_() &&
+      Number(getSetting_('PRO_FREE_QUOTA_REMAINING')) > 0) {
+    scheduleProQuotaContinuation_();
+  }
+
   return 'SUCCESS';
+}
+
+function refreshProCoverageStatus_(ss) {
+  const registry = readRegistry_(ss).filter(item => item.enabled);
+  const paths = new Set(registry.map(item => canonicalPath_(item.url)).filter(Boolean));
+  const covered = new Set();
+  readProCoverage_(ss).forEach(key => {
+    const path = key.slice(key.indexOf('|') + 1);
+    if (paths.has(path)) covered.add(path);
+  });
+  const total = paths.size;
+  setSetting_('PRO_COVERAGE_STATUS', 'Подтверждённое покрытие: ' + covered.size + ' из ' + total +
+    ' URL (' + (total ? round2_(covered.size * 100 / total) : 0) + '%); без отметок: ' +
+    (total - covered.size) + '. Для 28 фиксированных дат минимум ' +
+    Math.ceil(total * SEO_CFG.PRO_HISTORY_DAYS / SEO_CFG.PRO_FREE_DAILY_QUOTA) +
+    ' суток при полной бесплатной квоте. Старые отметки требуют проверки.');
+}
+
+function refreshSeoMonitoringHealth() {
+  const lock = LockService.getScriptLock();
+  if (!lock.tryLock(3000)) throw new Error('Другой запуск мониторинга уже выполняется.');
+  try {
+    const ss = SpreadsheetApp.getActiveSpreadsheet();
+    ensureProCoverageEpoch_();
+    refreshPageHistoryStatus_(ss);
+    refreshProCoverageStatus_(ss);
+    rebuildProQueryReport_(ss);
+  } finally {
+    lock.releaseLock();
+  }
 }
 
 function getKnownProDates_(ss) {
@@ -1564,7 +1624,7 @@ function parseProReport_(blob, forcedDate, registryByPath) {
 
     if (isZip) {
       const unpacked = Utilities.unzip(blob);
-      if (!unpacked.length) return [];
+      if (!unpacked.length) throw new Error('Пустой архив PRO-отчёта.');
       text = unpacked[0].getDataAsString('UTF-8');
     } else if (isGzip) {
       text = Utilities.ungzip(blob).getDataAsString('UTF-8');
@@ -1572,17 +1632,15 @@ function parseProReport_(blob, forcedDate, registryByPath) {
       text = blob.getDataAsString('UTF-8');
     }
   } catch (e) {
-    text = blob.getDataAsString('UTF-8');
+    throw new Error('Не удалось распаковать PRO-отчёт: ' + errorText_(e));
   }
 
   text = String(text || '').replace(/^\uFEFF/, '').trim();
-  if (!text) return [];
+  if (!text) throw new Error('PRO-отчёт пустой и не содержит заголовков. Покрытие не подтверждено.');
 
   const firstLine = text.split(/\r?\n/, 1)[0];
   const delimiter = detectDelimiter_(firstLine);
   const table = Utilities.parseCsv(text, delimiter);
-
-  if (table.length < 2) return [];
 
   const headers = table[0].map(normalizeHeader_);
   const index = headerIndexMap_(headers);
@@ -1592,7 +1650,7 @@ function parseProReport_(blob, forcedDate, registryByPath) {
   const idxHost = findHeader_(index, ['host', 'hostname', 'domain', 'хост', 'домен']);
   const idxPath = findHeader_(index, ['path', 'urlpath', 'путь']);
   const idxQuery = findHeader_(index, ['query', 'запрос', 'searchquery']);
-  const idxRegionName = findHeader_(index, ['regionname', 'region_name', 'названиерегиона', 'регион']);
+  const idxRegionName = findHeader_(index, ['region', 'regionname', 'region_name', 'названиерегиона', 'регион']);
   const idxRegionId = findHeader_(index, ['regionid', 'region_id', 'idрегиона']);
   const idxClicks = findHeader_(index, ['clicks', 'клики']);
   const idxImpressions = findHeader_(index, ['impressions', 'показы', 'shows']);
@@ -1604,7 +1662,9 @@ function parseProReport_(blob, forcedDate, registryByPath) {
   const hasUrl = idxUrl >= 0;
   const hasHostPath = idxHost >= 0 && idxPath >= 0;
 
-  if ((!hasUrl && !hasHostPath) || idxQuery < 0) {
+  if ((!hasUrl && !hasHostPath) || idxQuery < 0 || idxDate < 0 ||
+      idxClicks < 0 || idxImpressions < 0 || idxPosition < 0 ||
+      (idxRegionName < 0 && idxRegionId < 0)) {
     throw new Error(
       'В PRO-отчёте не найдены обязательные колонки query и адрес страницы ' +
       '(URL либо связка host + path). Заголовки: ' + table[0].join(' | ')
@@ -1617,7 +1677,7 @@ function parseProReport_(blob, forcedDate, registryByPath) {
   for (let r = 1; r < table.length; r++) {
     const row = table[r];
     const query = String(row[idxQuery] || '').trim();
-    if (!query) continue;
+    if (!query) throw new Error('PRO-отчёт содержит строку без запроса.');
 
     let url = hasUrl ? String(row[idxUrl] || '').trim() : '';
 
@@ -1641,7 +1701,7 @@ function parseProReport_(blob, forcedDate, registryByPath) {
       }
     }
 
-    if (!url) continue;
+    if (!url) throw new Error('PRO-отчёт содержит строку без URL.');
 
     let region = '';
     if (idxRegionName >= 0) {
@@ -1654,6 +1714,16 @@ function parseProReport_(blob, forcedDate, registryByPath) {
     const reportDate = idxDate >= 0
       ? normalizeDateText_(row[idxDate])
       : String(forcedDate || '').split(',')[0].trim();
+
+    const requestedDates = String(forcedDate || '').split(',').map(normalizeDateText_);
+    const requestedPaths = String(getSetting_('PRO_PENDING_PATHS') || '').split('\n').map(canonicalPath_);
+    if (!requestedDates.includes(reportDate) || !requestedPaths.includes(canonicalPath_(url))) {
+      throw new Error('PRO-отчёт содержит дату или URL вне запрошенного пакета.');
+    }
+    if (!region || !Number.isFinite(parseLocaleNumber_(row[idxImpressions])) ||
+        !Number.isFinite(parseLocaleNumber_(row[idxClicks]))) {
+      throw new Error('PRO-отчёт содержит неполную строку статистики.');
+    }
 
     const reg = registryByPath ? registryByPath[canonicalPath_(url)] : null;
 
@@ -2227,6 +2297,11 @@ function writeQueries_(ss, models) {
 }
 
 function writePages_(ss, models) {
+  const limits = {
+    minImpressions: Number(getSetting_('MIN_IMPRESSIONS_ALERT')) || 20,
+    dropImpPct: Number(getSetting_('DROP_IMPRESSIONS_PCT')) || 40,
+    dropPosition: Number(getSetting_('DROP_POSITION')) || 5
+  };
   const rows = models.map(m => [
     m.group,
     m.type,
@@ -2243,7 +2318,7 @@ function writePages_(ss, models) {
     m.current.clicks,
     m.previous.clicks,
     round2_(m.current.ctr),
-    pageStatus_(m)
+    pageStatus_(m, limits)
   ]);
 
   const sheet = ss.getSheetByName(SEO_CFG.SHEETS.PAGES);
@@ -2970,10 +3045,10 @@ function queryStatus_(m) {
   return 'Стабильно';
 }
 
-function pageStatus_(m) {
-  const minImpressions = Number(getSetting_('MIN_IMPRESSIONS_ALERT')) || 20;
-  const dropImpPct = Number(getSetting_('DROP_IMPRESSIONS_PCT')) || 40;
-  const dropPosition = Number(getSetting_('DROP_POSITION')) || 5;
+function pageStatus_(m, limits) {
+  const minImpressions = limits.minImpressions;
+  const dropImpPct = limits.dropImpPct;
+  const dropPosition = limits.dropPosition;
 
   if (m.inSearch === false && m.type !== 'Пагинация' && m.type !== 'Юридическая') {
     return 'Нет в поиске';
@@ -3514,9 +3589,12 @@ function markRunStage_(status, stage, progress) {
 
 function completeRun_(stage) {
   const now = nowText_();
+  const proStatus = String(getSetting_('PRO_COVERAGE_STATUS') || '');
+  const partial = !!getSetting_('LAST_PRO_ERROR') || !!getSetting_('LAST_METRIKA_ERROR') ||
+    !proStatus || /без отметок: [1-9]/.test(proStatus) || /требуют проверки/i.test(proStatus);
   setSettingsBatch_({
-    RUN_STATUS: 'Готово',
-    RUN_STAGE: stage || 'Обновление завершено',
+    RUN_STATUS: partial ? 'Частично' : 'Готово',
+    RUN_STAGE: partial ? 'Основной отчёт обновлён. Полнота PRO и Метрики указана отдельно' : (stage || 'Обновление завершено'),
     RUN_PROGRESS: '100%',
     RUN_UPDATED_AT: now,
     LAST_REFRESH_RUN: now

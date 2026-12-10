@@ -194,9 +194,20 @@ function runMetrikaRefresh() {
     const current = metrikaFetchLandingReport_(token, counterId, periods.current.from, periods.current.to);
     const previous = metrikaFetchLandingReport_(token, counterId, periods.previous.from, periods.previous.to);
     const long90 = metrikaFetchLandingReport_(token, counterId, periods.long90.from, periods.long90.to);
+    if (current.sampled || previous.sampled || long90.sampled) {
+      throw new Error('Метрика вернула выборочные данные. Отчёт и история не перезаписаны, чтобы не принять отсутствующие URL за ноль.');
+    }
 
     const goalsInfo = metrikaRefreshGoals_(token, counterId);
     const registry = metrikaReadRegistry_(ss);
+    const matchedVisits = registry.reduce(function(total, reg) {
+      const metrics = current.byPath[metrikaNormalizePath_(reg.url)];
+      return total + (metrics ? metrics.visits : 0);
+    }, 0);
+    if (access.organicVisits > 0 && matchedVisits === 0) {
+      throw new Error('В Метрике есть органические визиты, но URL не сопоставлены с реестром. Примеры: ' +
+        Object.keys(current.byPath).slice(0, 3).join(' | '));
+    }
     const minVisits = Number(metrikaGetSetting_('METRIKA_MIN_VISITS')) || SEO_METRIKA_CFG.DEFAULT_MIN_VISITS;
 
     const rows = registry.map(function(reg) {
@@ -398,9 +409,48 @@ function metrikaFetchLandingReport_(token, counterId, dateFrom, dateTo) {
     lang: 'ru'
   };
 
-  const json = metrikaApiGet_(token, SEO_METRIKA_CFG.REPORT_PATH, params);
+  const metricNames = params.metrics.split(',');
+  const groups = [metricNames.slice(0, 3), metricNames.slice(3, 6), metricNames.slice(6)];
+  const combined = {};
+  let sampled = false;
+  let sampleShare = 1;
+  let dataLag = 0;
+  groups.forEach(function(metrics, groupIndex) {
+    const requestMetrics = groupIndex ? [metricNames[0]].concat(metrics) : metrics;
+    const request = Object.assign({}, params, {metrics: requestMetrics.join(',')});
+    const json = metrikaApiGet_(token, SEO_METRIKA_CFG.REPORT_PATH, request);
+    if (json.contains_sensitive_data) {
+      throw new Error('Метрика ограничила раскрытие данных по посадочным страницам. Отсутствующие URL нельзя считать нулевыми.');
+    }
+    if (!Array.isArray(json.data) || Number(json.total_rows || 0) > SEO_METRIKA_CFG.REPORT_LIMIT) {
+      throw new Error('Метрика вернула неполный отчёт по посадочным страницам.');
+    }
+    sampled = sampled || !!json.sampled;
+    sampleShare = Math.min(sampleShare, Number(json.sample_share || 1));
+    dataLag = Math.max(dataLag, Number(json.data_lag || 0));
+    const seen = new Set();
+    json.data.forEach(function(row) {
+      const dim = row && row.dimensions && row.dimensions[0] ? row.dimensions[0] : {};
+      const path = metrikaNormalizePath_(dim.name != null ? dim.name : dim.id);
+      if (seen.has(path)) throw new Error('Метрика вернула несколько вариантов одного URL: ' + path);
+      if (!Array.isArray(row.metrics) || row.metrics.length !== requestMetrics.length ||
+          row.metrics.some(value => value === null || !Number.isFinite(Number(value)))) {
+        throw new Error('Метрика вернула неполные показатели для ' + path);
+      }
+      seen.add(path);
+      if (!combined[path]) combined[path] = {dimensions: [{name: path}], metrics: [], groups: 0};
+      combined[path].metrics.push.apply(combined[path].metrics, groupIndex ? row.metrics.slice(1) : row.metrics);
+      combined[path].groups++;
+    });
+  });
+  const data = Object.keys(combined).map(function(path) {
+    if (combined[path].groups !== groups.length) {
+      throw new Error('Метрика вернула разные наборы URL в частях отчёта: ' + path +
+        '. Выборка: ' + sampled + ', доля: ' + sampleShare);
+    }
+    return combined[path];
+  });
   const byPath = {};
-  const data = Array.isArray(json.data) ? json.data : [];
 
   data.forEach(function(row) {
     const dim = row && row.dimensions && row.dimensions[0] ? row.dimensions[0] : {};
@@ -423,10 +473,31 @@ function metrikaFetchLandingReport_(token, counterId, dateFrom, dateTo) {
 
   return {
     byPath: byPath,
-    sampled: !!json.sampled,
-    sampleShare: Number(json.sample_share || 1),
-    dataLag: Number(json.data_lag || 0)
+    sampled: sampled,
+    sampleShare: sampleShare,
+    dataLag: dataLag
   };
+}
+
+function inspectMetrikaLandingDiagnostics() {
+  const props = PropertiesService.getScriptProperties();
+  const token = props.getProperty(SEO_METRIKA_CFG.TOKEN_PROPERTY) || props.getProperty(SEO_METRIKA_CFG.FALLBACK_TOKEN_PROPERTY);
+  const counterId = props.getProperty(SEO_METRIKA_CFG.COUNTER_PROPERTY) || metrikaGetSetting_('METRIKA_COUNTER_ID');
+  const period = metrikaBuildPeriods_().current;
+  ['ym:s:startURLPath', 'ym:s:startURL'].forEach(function(dimension) {
+    try {
+      const json = metrikaApiGet_(token, SEO_METRIKA_CFG.REPORT_PATH, {
+        ids: String(counterId), dimensions: dimension, metrics: 'ym:s:visits',
+        filters: "ym:s:trafficSource=='organic' AND ym:s:isRobot=='No'",
+        date1: period.from, date2: period.to, accuracy: 'full', limit: '1000', lang: 'ru', include_undefined: 'true'
+      });
+      console.log(JSON.stringify({dimension: dimension, total: json.total_rows, sampled: json.sampled, sensitive: json.contains_sensitive_data,
+        share: json.sample_share, totals: json.totals,
+        examples: (json.data || []).slice(0, 3).map(row => row.dimensions)}));
+    } catch (e) {
+      console.log(dimension + ': ' + String(e && e.message ? e.message : e));
+    }
+  });
 }
 
 function metrikaRefreshGoals_(token, counterId) {
@@ -763,8 +834,8 @@ function metrikaResolveCounter_(token, preferredCounterId, dateFrom, dateTo) {
 
   const diagnostic =
     'Выбран #' + selected.id +
-    ': SEO-визиты=' + Math.max(0, Number(probe.organicVisits) || 0) +
-    ', все визиты=' + Math.max(0, Number(probe.totalVisits) || 0) +
+    ': SEO-визиты=' + (probe.error ? 'нет данных' : probe.organicVisits) +
+    ', все визиты=' + (probe.error ? 'нет данных' : probe.totalVisits) +
     ' за ' + probeFrom + ' - ' + probeTo +
     '. Кандидаты: ' + candidateSummary;
 
@@ -852,6 +923,10 @@ function metrikaApiGet_(token, path, params) {
 
   if (code < 200 || code >= 300) {
     const apiMessage = json && json.message ? json.message : text;
+    if (code === 400 && path === SEO_METRIKA_CFG.REPORT_PATH && params.accuracy === 'full' &&
+        /сложн|complex|query_error/i.test(String(apiMessage))) {
+      return metrikaApiGet_(token, path, Object.assign({}, params, {accuracy: '0.1'}));
+    }
     throw new Error('Яндекс Метрика API: HTTP ' + code + '. ' + String(apiMessage || 'Неизвестная ошибка'));
   }
   return json;
