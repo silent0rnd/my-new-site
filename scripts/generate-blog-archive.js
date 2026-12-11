@@ -775,7 +775,7 @@ function normalizeCard(card, depth) {
   const prefix = depth === 0 ? "" : "../../";
   return card
     .replace(/href="(?:\.\.\/\.\.\/)?([^/"]+)\//g, `href="${prefix}$1/`)
-    .replace(/(srcset|src)="(?:\.\.\/\.\.\/)?([^/"]+)"/g, `$1="${prefix}$2"`);
+    .replace(/(srcset|src)="(?:\.\.\/\.\.\/)?(?!\/)([^"]+)"/g, `$1="${prefix}$2"`);
 }
 
 function pagination(page, total) {

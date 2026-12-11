@@ -555,7 +555,7 @@ function pageHtml(caseItem, cases) {
     <script src="../../case-page.js?v=20261125-interactive-case-author" defer></script>
     <script src="../../script.js?v=20260810-mobile-layout" defer></script>
     <meta property="og:type" content="article" />
-    <meta property="og:site_name" content="${attr(author)}" />
+${caseItem.dateModified ? `    <meta property="article:modified_time" content="${attr(caseItem.dateModified)}" />\n` : ""}    <meta property="og:site_name" content="${attr(author)}" />
     <meta property="og:locale" content="ru_RU" />
     <meta property="og:url" content="${pageUrl}" />
     <meta property="og:title" content="${attr(title)}" />

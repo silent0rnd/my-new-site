@@ -17,7 +17,6 @@
       "topic": "budget",
       "topicLabel": "Бюджет и стоимость",
       "tags": [
-        "analytics",
         "economics",
         "lead-generation"
       ],
@@ -76,12 +75,12 @@
     },
     {
       "slug": "prodvizhenie-arendy-bani-sauny",
-      "topic": "local-promotion",
-      "topicLabel": "Локальное продвижение",
+      "topic": "budget",
+      "topicLabel": "Бюджет и стоимость",
       "tags": [
         "economics"
       ],
-      "intent": "strategy"
+      "intent": "instruction"
     },
     {
       "slug": "celevaya-auditoriya-avtoservisa",
@@ -123,12 +122,11 @@
       "tags": [
         "economics",
         "search",
-        "specialist",
         "avito",
         "local",
         "lead-generation"
       ],
-      "intent": "service"
+      "intent": "instruction"
     },
     {
       "slug": "celevaya-auditoriya-avtoshkoly",
@@ -600,6 +598,7 @@
       "topicLabel": "Локальное продвижение",
       "tags": [
         "economics",
+        "ad-formats",
         "lead-generation"
       ],
       "intent": "instruction"
@@ -660,8 +659,7 @@
         "analytics",
         "economics",
         "website",
-        "avito",
-        "lead-generation"
+        "avito"
       ],
       "intent": "strategy"
     },
@@ -767,14 +765,14 @@
     },
     {
       "slug": "golosovye-roboty-ii-sotrudniki-dlya-biznesa-v-2026-godu",
-      "topic": "budget",
-      "topicLabel": "Бюджет и стоимость",
+      "topic": "analytics",
+      "topicLabel": "Аналитика",
       "tags": [
         "economics",
-        "traffic-quality",
-        "lead-generation"
+        "website",
+        "specialist"
       ],
-      "intent": "problem"
+      "intent": "instruction"
     },
     {
       "slug": "prodvizhenie-avtomatizatsii-biznesa-v-2027-godu",
@@ -811,11 +809,10 @@
     },
     {
       "slug": "lid-boty",
-      "topic": "marketing",
-      "topicLabel": "Маркетинг",
+      "topic": "analytics",
+      "topicLabel": "Аналитика",
       "tags": [
         "analytics",
-        "traffic-quality",
         "website",
         "lead-generation"
       ],
@@ -1020,8 +1017,8 @@
     },
     {
       "slug": "prodvizhenie-ar-vr-razrabotki",
-      "topic": "budget",
-      "topicLabel": "Бюджет и стоимость",
+      "topic": "production",
+      "topicLabel": "Производство и B2B",
       "tags": [
         "b2b",
         "economics",
@@ -1057,10 +1054,12 @@
       "topic": "social-ads",
       "topicLabel": "Реклама в соцсетях",
       "tags": [
+        "analytics",
+        "economics",
         "automation",
         "campaign-setup"
       ],
-      "intent": "instruction"
+      "intent": "explanation"
     },
     {
       "slug": "skolko-deneg-na-test-yandex-direct",
@@ -1124,8 +1123,8 @@
     },
     {
       "slug": "prodvizhenie-dorogih-tovarov-uslug",
-      "topic": "budget",
-      "topicLabel": "Бюджет и стоимость",
+      "topic": "analytics",
+      "topicLabel": "Аналитика",
       "tags": [
         "analytics",
         "economics",
@@ -1171,8 +1170,8 @@
     },
     {
       "slug": "reklama-strahovyh-finansovykh-uslug",
-      "topic": "budget",
-      "topicLabel": "Бюджет и стоимость",
+      "topic": "marketing",
+      "topicLabel": "Маркетинг",
       "tags": [
         "economics",
         "specialist",
@@ -1187,15 +1186,16 @@
       "tags": [
         "economics",
         "website",
+        "specialist",
         "avito",
-        "lead-generation"
+        "seo"
       ],
       "intent": "strategy"
     },
     {
       "slug": "prodvizhenie-metalloprokata-metalloobrabotki",
-      "topic": "budget",
-      "topicLabel": "Бюджет и стоимость",
+      "topic": "ecommerce",
+      "topicLabel": "Интернет-магазины",
       "tags": [
         "b2b",
         "economics",
@@ -1226,36 +1226,35 @@
     },
     {
       "slug": "prodvizhenie-event-agentstva-yandex-direct",
-      "topic": "marketing",
-      "topicLabel": "Маркетинг",
+      "topic": "analytics",
+      "topicLabel": "Аналитика",
       "tags": [
-        "analytics",
         "economics",
-        "search",
-        "website",
+        "automation",
         "specialist"
       ],
       "intent": "strategy"
     },
     {
       "slug": "prodvizhenie-detskih-centrov-kruzhkov-sekcij",
-      "topic": "budget",
-      "topicLabel": "Бюджет и стоимость",
+      "topic": "local-promotion",
+      "topicLabel": "Локальное продвижение",
       "tags": [
         "economics",
-        "search"
+        "search",
+        "comparison",
+        "local"
       ],
       "intent": "strategy"
     },
     {
       "slug": "prodvizhenie-otelya-bazy-otdyha",
-      "topic": "marketing",
-      "topicLabel": "Маркетинг",
+      "topic": "local-promotion",
+      "topicLabel": "Локальное продвижение",
       "tags": [
         "economics",
         "automation",
-        "comparison",
-        "seo"
+        "comparison"
       ],
       "intent": "strategy"
     },
@@ -1272,8 +1271,8 @@
     },
     {
       "slug": "prodvizhenie-sportivnyh-sektsiy",
-      "topic": "budget",
-      "topicLabel": "Бюджет и стоимость",
+      "topic": "local-promotion",
+      "topicLabel": "Локальное продвижение",
       "tags": [
         "analytics",
         "economics",
@@ -1287,9 +1286,10 @@
       "topicLabel": "Медицина и здоровье",
       "tags": [
         "healthcare",
+        "analytics",
         "economics",
-        "seo",
-        "lead-generation"
+        "specialist",
+        "seo"
       ],
       "intent": "strategy"
     },
@@ -1620,14 +1620,14 @@
     },
     {
       "slug": "prodvizhenie-avtosalona-2026",
-      "topic": "ecommerce",
-      "topicLabel": "Интернет-магазины",
+      "topic": "marketing",
+      "topicLabel": "Маркетинг",
       "tags": [
         "economics",
         "seo",
         "lead-generation"
       ],
-      "intent": "instruction"
+      "intent": "strategy"
     },
     {
       "slug": "prodvizhenie-ustanovki-zaborov-2026",
@@ -1672,9 +1672,7 @@
       "tags": [
         "analytics",
         "economics",
-        "search",
-        "website",
-        "specialist"
+        "search"
       ],
       "intent": "instruction"
     },
@@ -1735,11 +1733,10 @@
       "topic": "specialist",
       "topicLabel": "Работа со специалистом",
       "tags": [
-        "analytics",
+        "economics",
         "campaign-setup",
         "specialist",
-        "local",
-        "lead-generation"
+        "local"
       ],
       "intent": "service"
     },
@@ -2062,7 +2059,6 @@
       "topic": "direct-management",
       "topicLabel": "Настройка Яндекс Директа",
       "tags": [
-        "analytics",
         "economics",
         "automation"
       ],
@@ -2107,12 +2103,9 @@
       "topic": "sites",
       "topicLabel": "Сайты и конверсия",
       "tags": [
-        "analytics",
-        "economics",
         "campaign-setup",
         "website",
-        "telegram",
-        "lead-generation"
+        "telegram"
       ],
       "intent": "strategy"
     },
@@ -2385,11 +2378,10 @@
         "analytics",
         "economics",
         "search",
-        "campaign-setup",
         "website",
         "lead-generation"
       ],
-      "intent": "instruction"
+      "intent": "strategy"
     },
     {
       "slug": "yandex-direct-dlya-zastroyshchika",
@@ -2420,9 +2412,9 @@
       "topicLabel": "Онлайн-образование",
       "tags": [
         "education",
-        "analytics",
         "economics",
         "search",
+        "ad-formats",
         "lead-generation"
       ],
       "intent": "strategy"
@@ -2856,7 +2848,9 @@
       "topicLabel": "Производство и B2B",
       "tags": [
         "b2b",
+        "economics",
         "search",
+        "campaign-setup",
         "lead-generation"
       ],
       "intent": "strategy"
@@ -2911,6 +2905,7 @@
       "topic": "specialist",
       "topicLabel": "Работа со специалистом",
       "tags": [
+        "analytics",
         "economics",
         "specialist"
       ],
@@ -2941,8 +2936,7 @@
       "topic": "specialist",
       "topicLabel": "Работа со специалистом",
       "tags": [
-        "specialist",
-        "comparison"
+        "specialist"
       ],
       "intent": "service"
     },
@@ -2996,11 +2990,8 @@
       "topic": "specialist",
       "topicLabel": "Работа со специалистом",
       "tags": [
-        "analytics",
-        "economics",
         "campaign-setup",
-        "specialist",
-        "lead-generation"
+        "specialist"
       ],
       "intent": "service"
     },
@@ -3067,10 +3058,8 @@
       "topicLabel": "Настройка Яндекс Директа",
       "tags": [
         "analytics",
-        "economics",
-        "search",
         "campaign-setup",
-        "traffic-quality",
+        "website",
         "specialist"
       ],
       "intent": "service"
@@ -3106,9 +3095,7 @@
       "topicLabel": "Маркетинг",
       "tags": [
         "analytics",
-        "economics",
         "campaign-setup",
-        "traffic-quality",
         "specialist"
       ],
       "intent": "service"
@@ -3128,8 +3115,7 @@
       "topic": "metrics",
       "topicLabel": "Показатели рекламы",
       "tags": [
-        "search",
-        "traffic-quality"
+        "search"
       ],
       "intent": "strategy"
     },
@@ -3178,7 +3164,8 @@
       "topic": "sites",
       "topicLabel": "Сайты и конверсия",
       "tags": [
-        "website"
+        "website",
+        "comparison"
       ],
       "intent": "explanation"
     },
@@ -3430,8 +3417,7 @@
       "tags": [
         "analytics",
         "campaign-setup",
-        "website",
-        "lead-generation"
+        "website"
       ],
       "intent": "instruction"
     },
@@ -3459,9 +3445,7 @@
       "topicLabel": "Показатели рекламы",
       "tags": [
         "analytics",
-        "economics",
-        "comparison",
-        "lead-generation"
+        "economics"
       ],
       "intent": "service"
     },
