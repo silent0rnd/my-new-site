@@ -1,4 +1,4 @@
-// SEO Webmaster v3.12: проверяемые окна, очередь усилений и сопоставимая PRO-история.
+// SEO Webmaster v3.13: полный аудит статей, 28-дневные кластеры и кандидаты новых публикаций.
 const SEO_CFG = {
   API_BASE: 'https://api.webmaster.yandex.net/v4',
   SITEMAP_URL: 'https://naklikay.ru/sitemap.xml',
@@ -6,9 +6,12 @@ const SEO_CFG = {
   TIMEZONE: 'Europe/Moscow',
   PRO_HISTORY_DAYS: 28,
   PRO_REPORT_DAYS: 28,
+  QUERY_HISTORY_DAYS: 28,
   OPPORTUNITY_MIN_IMPRESSIONS: 20,
   OPPORTUNITY_MIN_QUERIES: 3,
   OPPORTUNITY_COOLDOWN_DAYS: 28,
+  NEW_ARTICLE_MIN_SIGNAL: 20,
+  NEW_ARTICLE_MAX_PER_PAGE: 3,
   PRO_PRIORITY_PATHS: [
     '/blog/reklama-psihologicheskogo-centra/',
     '/blog/yandex-direct-dlya-yuridicheskih-uslug/',
@@ -18,7 +21,7 @@ const SEO_CFG = {
   PRO_FOLLOWUP_MINUTES: 30,
   AUTO_START_HOUR: 7,
   AUTO_START_MINUTE: 0,
-  SETTINGS_LAYOUT_VERSION: 5,
+  SETTINGS_LAYOUT_VERSION: 6,
   URL_ALIASES: {
     '/blog/kakoy-ctr-schitaetsya-horoshim-v-yandex-direct':
       '/blog/kakoy-ctr-schitaetsya-horoshim-v-yandex-direkt'
@@ -31,7 +34,11 @@ const SEO_CFG = {
     PAGES: 'Страницы',
     PAGE_HISTORY: 'История страниц',
     URL_DAILY: 'URL-дни',
+    QUERY_DAILY: 'Запрос-дни',
+    QUERY_COVERAGE: 'Покрытие запросов',
     OPPORTUNITIES: 'Очередь усилений',
+    ARTICLE_AUDIT: 'Аудит статей',
+    NEW_ARTICLE_CANDIDATES: 'Кандидаты новых статей',
     PROBLEMS: 'Проблемы',
     WEEKLY_HISTORY: 'Недельная история',
     PRO_RAW: 'URL-запросы PRO',
@@ -61,11 +68,30 @@ const SEO_CFG = {
     ],
     OPPORTUNITIES: [
       'Приоритет', 'Группа', 'Тип', 'Страница', 'URL',
-      'Запросов 4-15', 'Показы 7 дн', 'Клики 7 дн', 'CTR, %',
-      'Взвешенная позиция', 'Спрос 7 дн', 'Примеры запросов',
+      'Запросов 6-20', 'Показы 28 дн', 'Клики 28 дн', 'CTR, %',
+      'Взвешенная позиция', 'Спрос 28 дн', 'Примеры запросов',
       'Показы 28 дн', 'Дней истории 28', 'Дата усиления',
       'Контроль после', 'Статус решения', 'Рекомендация',
       'Основание', 'Период', 'Полнота данных'
+    ],
+    QUERY_DAILY: [
+      'Дата', 'Запрос', 'URL', 'Показы', 'Клики', 'Позиция', 'Спрос', 'Обновлено'
+    ],
+    QUERY_COVERAGE: ['Дата', 'Статус', 'Запросов', 'Обновлено'],
+    ARTICLE_AUDIT: [
+      'Приоритет', 'Группа', 'Страница', 'URL', 'Статус решения',
+      'Рекомендация', 'Основание', 'Запросов 28 дн', 'ТОП-5', 'ТОП-10',
+      'Позиции 6-10', 'Позиции 11-20', 'Позиции ниже 20',
+      'Показы 28 дн', 'Клики 28 дн', 'CTR 28 дн, %', 'Взвешенная позиция',
+      'Спрос 28 дн', 'Дней URL 28', 'Дней запросов 28', 'Визиты 28 дн',
+      'Целевые действия 28 дн', 'Дата усиления', 'Контроль после',
+      'Период', 'Полнота данных', 'Риск', 'Примеры запросов'
+    ],
+    NEW_ARTICLE_CANDIDATES: [
+      'Приоритет', 'Исходная страница', 'Исходный URL', 'Опорный запрос',
+      'Связанные запросы', 'Запросов', 'Показы 28 дн', 'Клики 28 дн',
+      'CTR 28 дн, %', 'Спрос 28 дн', 'Взвешенная позиция', 'Дней запросов 28',
+      'Статус', 'Рекомендация', 'Основание', 'Риск'
     ],
     GROUPS: [
       'Группа', 'Страниц в карте', 'Реальных запросов',
@@ -121,7 +147,7 @@ function onOpen() {
     .addItem('1. Обновить SEO-данные сейчас', 'runSeoRefresh')
     .addItem('Обновить данные Метрики', 'runMetrikaRefresh')
     .addItem('Отчёт по запросам из PRO', 'rebuildProQueryReport')
-    .addItem('Подготовить листы версии 3.12', 'prepareV312Sheets')
+    .addItem('Подготовить листы версии 3.13', 'prepareV313Sheets')
     .addSeparator()
     .addItem('2. Включить автообновление', 'installAutomation')
     .addItem('3. Отключить автообновление', 'removeAutomation')
@@ -172,6 +198,26 @@ function prepareV312Sheets() {
     preparedAt: nowText_()
   };
   setSetting_('V312_PREPARE_STATUS', JSON.stringify(result));
+  return result;
+}
+
+function prepareV313Sheets() {
+  const ss = SpreadsheetApp.getActiveSpreadsheet();
+  prepareV312Sheets();
+  ensureQueryHistorySheets_(ss);
+  ensureOpportunitySheet_(ss);
+  ensureArticleAuditSheet_(ss);
+  ensureNewArticleCandidatesSheet_(ss);
+  hideTechnicalSheets_();
+  const result = {
+    version: '3.13',
+    articleAuditColumns: SEO_CFG.HEADERS.ARTICLE_AUDIT.length,
+    newArticleCandidateColumns: SEO_CFG.HEADERS.NEW_ARTICLE_CANDIDATES.length,
+    queryDailyColumns: SEO_CFG.HEADERS.QUERY_DAILY.length,
+    queryCoverageColumns: SEO_CFG.HEADERS.QUERY_COVERAGE.length,
+    preparedAt: nowText_()
+  };
+  setSetting_('V313_PREPARE_STATUS', JSON.stringify(result));
   return result;
 }
 
@@ -237,6 +283,9 @@ function runWeeklySeoAudit() {
     const ss = SpreadsheetApp.getActiveSpreadsheet();
     ensurePageHistorySheet_(ss);
     ensureEnhancementJournalV312_();
+    ensureQueryHistorySheets_(ss);
+    ensureArticleAuditSheet_(ss);
+    ensureNewArticleCandidatesSheet_(ss);
     assertSheets_(ss);
     syncRegistryWithSitemap_(ss);
 
@@ -474,18 +523,53 @@ function runWeeklySeoAudit() {
     updateTargetPhrases_(ss, registry, queryModels, periods);
     writeQueries_(ss, visibleQueryModels);
     upsertUrlDailyHistory_(ss, urlFetch.items, registry, periods, !urlFetch.truncated);
+    const queryHistory = upsertQueryDailyHistory_(
+      ss, queryFetch.items, periods, !queryFetch.truncated
+    );
     const pageWindows = buildPageWindows_(ss, periods.current.end);
+    const queryWindows = buildQueryWindows_(ss, periods.current.end);
+    const queryModels28 = buildQueryWindowModels_(queryWindows, registryByPath);
+    const metrikaIndex = readMetrikaIndex_(ss);
+    const journal = readEnhancementIndex_(ss);
+    const analysisPeriods = {
+      current: {
+        start: isoDate_(addDays_(parseIsoDate_(periods.current.end), 1 - SEO_CFG.QUERY_HISTORY_DAYS)),
+        end: periods.current.end
+      },
+      previous: periods.previous
+    };
     writePages_(ss, pageModels, pageWindows);
     upsertPageHistory_(ss, pageModels, periods);
     writeGroups_(ss, registry, queryModels);
     writeProblems_(ss, problems);
     writeOpportunityQueue_(ss, {
-      queryModels: visibleQueryModels,
+      queryModels: queryModels28,
       registry: registry,
       windows: pageWindows,
-      journal: readEnhancementIndex_(ss),
-      periods: periods,
-      analyticsTruncated: queryFetch.truncated || urlFetch.truncated
+      journal: journal,
+      periods: analysisPeriods,
+      analyticsTruncated: queryFetch.truncated || urlFetch.truncated,
+      queryCoverageDays: queryHistory.coverageDays,
+      metrikaIndex: metrikaIndex
+    });
+    writeArticleAudit_(ss, {
+      pageModels: pageModels,
+      registry: registry,
+      queryWindows: queryWindows,
+      windows: pageWindows,
+      journal: journal,
+      periods: analysisPeriods,
+      analyticsTruncated: queryFetch.truncated || urlFetch.truncated,
+      queryCoverageDays: queryHistory.coverageDays,
+      metrikaIndex: metrikaIndex
+    });
+    writeNewArticleCandidates_(ss, {
+      registry: registry,
+      queryWindows: queryWindows,
+      periods: analysisPeriods,
+      queryCoverageDays: queryHistory.coverageDays,
+      analyticsTruncated: queryFetch.truncated || urlFetch.truncated,
+      metrikaIndex: metrikaIndex
     });
 
     const summaryValues = {
@@ -1088,6 +1172,279 @@ function finalizeDailyAggregate_(aggregate, expectedDays) {
 
 function emptyDailyWindow_(expectedDays) {
   return {impressions: 0, clicks: 0, ctr: 0, position: null, days: 0, expectedDays: expectedDays};
+}
+
+function ensureQueryHistorySheets_(ss) {
+  const daily = ss.getSheetByName(SEO_CFG.SHEETS.QUERY_DAILY) ||
+    ss.insertSheet(SEO_CFG.SHEETS.QUERY_DAILY);
+  daily.getRange(1, 1, 1, SEO_CFG.HEADERS.QUERY_DAILY.length)
+    .setValues([SEO_CFG.HEADERS.QUERY_DAILY]);
+  daily.setFrozenRows(1);
+  daily.getRange(1, 1, 1, SEO_CFG.HEADERS.QUERY_DAILY.length).setFontWeight('bold');
+
+  const coverage = ss.getSheetByName(SEO_CFG.SHEETS.QUERY_COVERAGE) ||
+    ss.insertSheet(SEO_CFG.SHEETS.QUERY_COVERAGE);
+  coverage.getRange(1, 1, 1, SEO_CFG.HEADERS.QUERY_COVERAGE.length)
+    .setValues([SEO_CFG.HEADERS.QUERY_COVERAGE]);
+  coverage.setFrozenRows(1);
+  coverage.getRange(1, 1, 1, SEO_CFG.HEADERS.QUERY_COVERAGE.length).setFontWeight('bold');
+}
+
+function queryDailyKey_(date, query, url) {
+  return normalizeDateText_(date) + '|' + normalizePhrase_(query) + '|' + canonicalPath_(url);
+}
+
+function queryDailyFingerprint_(row) {
+  return [
+    normalizeDateText_(row[0]), String(row[1] || ''), canonicalPath_(row[2]),
+    Number(row[3]) || 0, Number(row[4]) || 0,
+    toNumberOrNull_(row[5]), toNumberOrNull_(row[6])
+  ].join('|');
+}
+
+function extractQueryDailyRows_(items, periods, collectedAt) {
+  const rows = {};
+  const queriesByDate = {};
+  (items || []).forEach(item => {
+    const query = item && item.text_indicator
+      ? String(item.text_indicator.value || '').trim()
+      : '';
+    const url = item && item.popular_complementary_indicator
+      ? String(item.popular_complementary_indicator.value || '').trim()
+      : '';
+    if (!query) return;
+
+    const byDate = {};
+    (item && Array.isArray(item.statistics) ? item.statistics : []).forEach(stat => {
+      const date = normalizeDateText_(stat.date);
+      if (!date || date < periods.previous.start || date > periods.current.end) return;
+      if (!byDate[date]) {
+        byDate[date] = { impressions: 0, clicks: 0, position: null, demand: null };
+      }
+      const value = toNumberOrNull_(stat.value);
+      if (stat.field === 'IMPRESSIONS') byDate[date].impressions = value == null ? 0 : value;
+      if (stat.field === 'CLICKS') byDate[date].clicks = value == null ? 0 : value;
+      if (stat.field === 'POSITION') byDate[date].position = value;
+      if (stat.field === 'DEMAND') byDate[date].demand = value;
+    });
+
+    Object.keys(byDate).forEach(date => {
+      const stats = byDate[date];
+      const key = queryDailyKey_(date, query, url);
+      rows[key] = [
+        date, query, url, stats.impressions, stats.clicks,
+        blankIfNull_(stats.position), blankIfNull_(stats.demand), collectedAt
+      ];
+      if (!queriesByDate[date]) queriesByDate[date] = new Set();
+      queriesByDate[date].add(normalizePhrase_(query) + '|' + canonicalPath_(url));
+    });
+  });
+  return { rows: rows, queriesByDate: queriesByDate };
+}
+
+function updateSheetRows_(sheet, updates, width) {
+  updates.sort((a, b) => a.rowNumber - b.rowNumber);
+  let start = null;
+  let batch = [];
+  const flush = () => {
+    if (start !== null && batch.length) sheet.getRange(start, 1, batch.length, width).setValues(batch);
+    start = null;
+    batch = [];
+  };
+  updates.forEach(update => {
+    if (start !== null && update.rowNumber === start + batch.length) {
+      batch.push(update.values);
+      return;
+    }
+    flush();
+    start = update.rowNumber;
+    batch = [update.values];
+  });
+  flush();
+}
+
+function upsertQueryDailyHistory_(ss, items, periods, completeFetch) {
+  ensureQueryHistorySheets_(ss);
+  const sheet = ss.getSheetByName(SEO_CFG.SHEETS.QUERY_DAILY);
+  const coverageSheet = ss.getSheetByName(SEO_CFG.SHEETS.QUERY_COVERAGE);
+  const collectedAt = nowText_();
+  const extracted = extractQueryDailyRows_(items, periods, collectedAt);
+  const existing = {};
+  const lastRow = sheet.getLastRow();
+  if (lastRow > 1) {
+    sheet.getRange(2, 1, lastRow - 1, SEO_CFG.HEADERS.QUERY_DAILY.length)
+      .getValues().forEach((row, index) => {
+        const key = queryDailyKey_(row[0], row[1], row[2]);
+        if (!normalizeDateText_(row[0]) || !row[1]) return;
+        existing[key] = { rowNumber: index + 2, fingerprint: queryDailyFingerprint_(row) };
+      });
+  }
+
+  const appendRows = [];
+  const updates = [];
+  const recentRefreshStart = isoDate_(addDays_(parseIsoDate_(periods.current.end), -1));
+  Object.keys(extracted.rows).forEach(key => {
+    const values = extracted.rows[key];
+    const old = existing[key];
+    if (!old) {
+      appendRows.push(values);
+      return;
+    }
+    if (normalizeDateText_(values[0]) < recentRefreshStart) return;
+    if (old.fingerprint === queryDailyFingerprint_(values)) return;
+    updates.push({ rowNumber: old.rowNumber, values: values });
+  });
+
+  if (appendRows.length) {
+    const start = sheet.getLastRow() + 1;
+    ensureRows_(sheet, start + appendRows.length - 1);
+    sheet.getRange(start, 1, appendRows.length, SEO_CFG.HEADERS.QUERY_DAILY.length)
+      .setValues(appendRows);
+  }
+  updateSheetRows_(sheet, updates, SEO_CFG.HEADERS.QUERY_DAILY.length);
+
+  const coverageExisting = {};
+  const coverageLast = coverageSheet.getLastRow();
+  if (coverageLast > 1) {
+    coverageSheet.getRange(2, 1, coverageLast - 1, 1).getValues().forEach((row, index) => {
+      const date = normalizeDateText_(row[0]);
+      if (date) coverageExisting[date] = index + 2;
+    });
+  }
+  const coverageUpdates = [];
+  const coverageAppends = [];
+  dateRange_(periods.previous.start, periods.current.end).forEach(date => {
+    const count = extracted.queriesByDate[date] ? extracted.queriesByDate[date].size : 0;
+    const values = [date, completeFetch ? 'Полная загрузка' : 'Частичная загрузка', count, collectedAt];
+    if (coverageExisting[date]) {
+      coverageUpdates.push({ rowNumber: coverageExisting[date], values: values });
+    } else {
+      coverageAppends.push(values);
+    }
+  });
+  if (coverageAppends.length) {
+    const start = coverageSheet.getLastRow() + 1;
+    ensureRows_(coverageSheet, start + coverageAppends.length - 1);
+    coverageSheet.getRange(start, 1, coverageAppends.length, SEO_CFG.HEADERS.QUERY_COVERAGE.length)
+      .setValues(coverageAppends);
+  }
+  updateSheetRows_(coverageSheet, coverageUpdates, SEO_CFG.HEADERS.QUERY_COVERAGE.length);
+
+  const coverageDays = buildQueryCoverageDays_(ss, periods.current.end);
+  setSettingsBatch_({
+    QUERY_DAILY_STATUS: (completeFetch ? 'Полная загрузка' : 'Частичная загрузка') +
+      '; добавлено строк: ' + appendRows.length + '; обновлено: ' + updates.length,
+    QUERY_DAILY_UPDATED_AT: collectedAt,
+    QUERY_COVERAGE_DAYS: String(coverageDays)
+  }, false);
+  return { coverageDays: coverageDays };
+}
+
+function buildQueryCoverageDays_(ss, endDate) {
+  const sheet = ss.getSheetByName(SEO_CFG.SHEETS.QUERY_COVERAGE);
+  if (!sheet || sheet.getLastRow() < 2 || !endDate) return 0;
+  const start = isoDate_(addDays_(parseIsoDate_(endDate), 1 - SEO_CFG.QUERY_HISTORY_DAYS));
+  const dates = new Set();
+  sheet.getRange(2, 1, sheet.getLastRow() - 1, 2).getValues().forEach(row => {
+    const date = normalizeDateText_(row[0]);
+    if (date >= start && date <= endDate && row[1] === 'Полная загрузка') dates.add(date);
+  });
+  return Math.min(SEO_CFG.QUERY_HISTORY_DAYS, dates.size);
+}
+
+function buildQueryWindows_(ss, endDate) {
+  const sheet = ss.getSheetByName(SEO_CFG.SHEETS.QUERY_DAILY);
+  const result = {};
+  if (!sheet || sheet.getLastRow() < 2 || !endDate) return result;
+  const start = isoDate_(addDays_(parseIsoDate_(endDate), 1 - SEO_CFG.QUERY_HISTORY_DAYS));
+  const rows = sheet.getRange(2, 1, sheet.getLastRow() - 1, SEO_CFG.HEADERS.QUERY_DAILY.length)
+    .getValues();
+
+  rows.forEach(row => {
+    const date = normalizeDateText_(row[0]);
+    const query = String(row[1] || '').trim();
+    const path = canonicalPath_(row[2]);
+    if (!date || !query || !path || date < start || date > endDate) return;
+    const normalized = normalizePhrase_(query);
+    if (!result[path]) result[path] = {};
+    if (!result[path][normalized]) {
+      result[path][normalized] = {
+        path: path, url: row[2], query: query,
+        impressions: 0, clicks: 0, demand: 0,
+        posWeighted: 0, posWeight: 0, positions: [],
+        dates: new Set(), first: date, last: date
+      };
+    }
+    const out = result[path][normalized];
+    const impressions = Number(row[3]) || 0;
+    const clicks = Number(row[4]) || 0;
+    const position = toNumberOrNull_(row[5]);
+    const demand = Number(row[6]) || 0;
+    out.impressions += impressions;
+    out.clicks += clicks;
+    out.demand += demand;
+    if (position !== null) {
+      out.positions.push(position);
+      if (impressions > 0) {
+        out.posWeighted += position * impressions;
+        out.posWeight += impressions;
+      }
+    }
+    if (impressions > 0) out.dates.add(date);
+    if (date < out.first) out.first = date;
+    if (date > out.last) out.last = date;
+  });
+
+  Object.keys(result).forEach(path => {
+    Object.keys(result[path]).forEach(key => {
+      const item = result[path][key];
+      item.position = item.posWeight > 0
+        ? item.posWeighted / item.posWeight
+        : (item.positions.length
+          ? item.positions.reduce((sum, value) => sum + value, 0) / item.positions.length
+          : null);
+      item.ctr = item.impressions > 0 ? item.clicks / item.impressions * 100 : 0;
+      item.days = item.dates.size;
+      delete item.posWeighted;
+      delete item.posWeight;
+      delete item.positions;
+      delete item.dates;
+    });
+  });
+  return result;
+}
+
+function buildQueryWindowModels_(queryWindows, registryByPath) {
+  const models = [];
+  Object.keys(queryWindows || {}).forEach(path => {
+    const registry = registryByPath[path] || null;
+    Object.keys(queryWindows[path]).forEach(key => {
+      const item = queryWindows[path][key];
+      if (item.impressions <= 0) return;
+      models.push({
+        indicator: 'QUERY',
+        text: item.query,
+        complementary: item.url,
+        current: {
+          hasData: true,
+          impressions: item.impressions,
+          clicks: item.clicks,
+          ctr: item.ctr,
+          position: item.position == null ? null : round2_(item.position),
+          demand: item.demand
+        },
+        previous: emptyStats_(),
+        deltaPosition: null,
+        deltaImpressionsPct: null,
+        registry: registry,
+        group: registry ? registry.group : 'Вне карты',
+        type: registry ? registry.type : 'Вне карты',
+        page: registry ? registry.page : '',
+        targetUrl: registry ? registry.url : ''
+      });
+    });
+  });
+  return models.sort(compareQueryModels_);
 }
 
 function buildPageWindows_(ss, endDate) {
@@ -2811,7 +3168,7 @@ function opportunityStatusRank_(status) {
   return 4;
 }
 
-function buildOpportunityRows_(queryModels, registry, windows, journal, periods, analyticsTruncated) {
+function buildOpportunityRows_(queryModels, registry, windows, journal, periods, analyticsTruncated, queryCoverageDays, metrikaIndex) {
   const registryByPath = {};
   (registry || []).forEach(reg => {
     const path = canonicalPath_(reg.url);
@@ -2822,7 +3179,7 @@ function buildOpportunityRows_(queryModels, registry, windows, journal, periods,
     const position = model.current.position;
     const impressions = Number(model.current.impressions) || 0;
     const path = canonicalPath_(model.complementary);
-    if (!path || impressions <= 0 || position == null || position < 4 || position > 15) return;
+    if (!path || impressions <= 0 || position == null || position < 6 || position > 20) return;
     if (!byPath[path]) byPath[path] = [];
     byPath[path].push(model);
   });
@@ -2853,8 +3210,10 @@ function buildOpportunityRows_(queryModels, registry, windows, journal, periods,
     const controlDate = change && change.controlDate
       ? change.controlDate
       : (publicationDate ? isoDate_(addDays_(parseIsoDate_(publicationDate), SEO_CFG.OPPORTUNITY_COOLDOWN_DAYS)) : '');
-    const enoughSignal = models.length >= SEO_CFG.OPPORTUNITY_MIN_QUERIES &&
-      impressions >= SEO_CFG.OPPORTUNITY_MIN_IMPRESSIONS;
+    const singleCommercialSignal = Number(group) === 1 &&
+      (demand >= SEO_CFG.OPPORTUNITY_MIN_IMPRESSIONS || impressions >= 50);
+    const enoughSignal = impressions >= SEO_CFG.OPPORTUNITY_MIN_IMPRESSIONS &&
+      (models.length >= SEO_CFG.OPPORTUNITY_MIN_QUERIES || singleCommercialSignal);
 
     let status = 'Кандидат на усиление';
     if (!enoughSignal) {
@@ -2865,8 +3224,9 @@ function buildOpportunityRows_(queryModels, registry, windows, journal, periods,
       status = 'Наблюдение после усиления';
     } else if (analyticsTruncated) {
       status = 'Предварительный кандидат: неполный API';
-    } else if (w28.days < 28) {
-      status = 'Предварительный кандидат: ' + w28.days + '/28 дней';
+    } else if (w28.days < 28 || Number(queryCoverageDays) < 28) {
+      status = 'Предварительный кандидат: URL ' + w28.days +
+        '/28 дней; запросы ' + (Number(queryCoverageDays) || 0) + '/28 дней';
     }
 
     let recommendation = 'Не создавать редакционную задачу до накопления достаточного сигнала.';
@@ -2880,15 +3240,21 @@ function buildOpportunityRows_(queryModels, registry, windows, journal, periods,
         : 'Проверить покрытие интента и структуру статьи по всему кластеру, а не по одному запросу.';
     }
 
-    const priority = Number(group) === 1 || impressions >= 100
+    const metrika = metrikaIndex && metrikaIndex.byPath ? metrikaIndex.byPath[path] : null;
+    const conversions = metrika ? metrika.actions : null;
+    const priority = Number(group) === 1 || impressions >= 100 || Number(conversions) > 0
       ? 'Высокий'
       : (Number(group) === 2 || impressions >= 50 ? 'Средний' : 'Низкий');
     const quality = (analyticsTruncated ? 'API частично; ' : 'API полностью; ') +
-      'ежедневная история ' + w28.days + '/28 дней';
-    const basis = 'Позиции 4-15; запросов: ' + models.length +
+      'ежедневная история URL ' + w28.days + '/28 дней; запросы ' +
+      (Number(queryCoverageDays) || 0) + '/28 дней; Метрика: ' +
+      (metrikaIndex ? metrikaIndex.status : 'NOT_RUN');
+    const basis = 'Позиции 6-20 за 28 дней; запросов: ' + models.length +
       '; порог запросов: ' + SEO_CFG.OPPORTUNITY_MIN_QUERIES +
+      (singleCommercialSignal ? '; допущен один коммерческий запрос с сильным сигналом' : '') +
       '; показов: ' + impressions +
       '; порог показов: ' + SEO_CFG.OPPORTUNITY_MIN_IMPRESSIONS +
+      (conversions !== null ? '; целевых действий: ' + conversions : '') +
       (publicationDate ? '; дней после публикации: ' + ageDays : '');
 
     rows.push([
@@ -2923,7 +3289,9 @@ function writeOpportunityQueue_(ss, options) {
     options.windows,
     options.journal,
     options.periods,
-    options.analyticsTruncated
+    options.analyticsTruncated,
+    options.queryCoverageDays,
+    options.metrikaIndex
   );
   const sheet = ss.getSheetByName(SEO_CFG.SHEETS.OPPORTUNITIES);
   writeRows_(sheet, SEO_CFG.HEADERS.OPPORTUNITIES, rows);
@@ -2946,6 +3314,419 @@ function writeOpportunityQueue_(ss, options) {
   setSetting_('OPPORTUNITY_QUEUE_STATUS',
     'Страниц в очереди: ' + rows.length + '; кандидатов с полным окном: ' +
     rows.filter(row => row[16] === 'Кандидат на усиление').length);
+  return rows;
+}
+
+function readMetrikaIndex_(ss) {
+  const result = {
+    status: getSetting_('METRIKA_DATA_STATUS') || 'NOT_RUN',
+    byPath: {}
+  };
+  const sheet = ss.getSheetByName('Метрика');
+  if (!sheet || sheet.getLastRow() < 2) return result;
+  if (result.status !== 'COMPLETE') return result;
+
+  const headers = sheet.getRange(1, 1, 1, sheet.getLastColumn()).getDisplayValues()[0];
+  const urlIndex = headers.indexOf('URL');
+  const visitsIndex = headers.indexOf('Визиты 28 дн');
+  const actionsIndex = headers.indexOf('Целевые действия 28 дн');
+  const statusIndex = headers.indexOf('Статус Метрики');
+  if (urlIndex < 0 || visitsIndex < 0 || actionsIndex < 0) {
+    result.status = 'SCHEMA_ERROR';
+    return result;
+  }
+
+  const width = Math.max(urlIndex, visitsIndex, actionsIndex, statusIndex) + 1;
+  sheet.getRange(2, 1, sheet.getLastRow() - 1, width).getValues().forEach(row => {
+    const path = canonicalPath_(row[urlIndex]);
+    if (!path) return;
+    result.byPath[path] = {
+      visits: Number(row[visitsIndex]) || 0,
+      actions: Number(row[actionsIndex]) || 0,
+      status: statusIndex >= 0 ? String(row[statusIndex] || '') : ''
+    };
+  });
+  return result;
+}
+
+function ensureArticleAuditSheet_(ss) {
+  const sheet = ss.getSheetByName(SEO_CFG.SHEETS.ARTICLE_AUDIT) ||
+    ss.insertSheet(SEO_CFG.SHEETS.ARTICLE_AUDIT);
+  if (sheet.isSheetHidden()) sheet.showSheet();
+  sheet.getRange(1, 1, 1, SEO_CFG.HEADERS.ARTICLE_AUDIT.length)
+    .setValues([SEO_CFG.HEADERS.ARTICLE_AUDIT]);
+  sheet.setFrozenRows(1);
+  sheet.getRange(1, 1, 1, SEO_CFG.HEADERS.ARTICLE_AUDIT.length).setFontWeight('bold');
+}
+
+function ensureNewArticleCandidatesSheet_(ss) {
+  const sheet = ss.getSheetByName(SEO_CFG.SHEETS.NEW_ARTICLE_CANDIDATES) ||
+    ss.insertSheet(SEO_CFG.SHEETS.NEW_ARTICLE_CANDIDATES);
+  if (sheet.isSheetHidden()) sheet.showSheet();
+  sheet.getRange(1, 1, 1, SEO_CFG.HEADERS.NEW_ARTICLE_CANDIDATES.length)
+    .setValues([SEO_CFG.HEADERS.NEW_ARTICLE_CANDIDATES]);
+  sheet.setFrozenRows(1);
+  sheet.getRange(1, 1, 1, SEO_CFG.HEADERS.NEW_ARTICLE_CANDIDATES.length).setFontWeight('bold');
+}
+
+function classifyArticle_(facts) {
+  if (facts.localPending) {
+    return {
+      status: 'Не оценивать: ждёт публикации',
+      recommendation: 'Сначала опубликовать уже подготовленные изменения. Новую правку не назначать.'
+    };
+  }
+  if (facts.recentChange) {
+    return {
+      status: 'Наблюдение после усиления',
+      recommendation: 'Не редактировать повторно до контрольной даты. Оценить полный кластер после завершения окна.'
+    };
+  }
+  if (!facts.enabled) {
+    return {
+      status: 'Проверить реестр',
+      recommendation: 'Проверить, почему статья отключена в реестре. Не исключать её из общего аудита молча.'
+    };
+  }
+  if (facts.inSearch === false) {
+    return {
+      status: 'Проверить индексацию',
+      recommendation: 'Проверить HTTP, robots, canonical, дату публикации и наличие в поиске. Контент не переписывать до технической диагностики.'
+    };
+  }
+  if (!facts.queryCount) {
+    return {
+      status: facts.impressions > 0 ? 'Проверить привязку запросов' : 'Проверить видимость',
+      recommendation: facts.impressions > 0
+        ? 'Показы URL есть, но связанные запросы не найдены в архиве. Проверить полноту API и PRO, не удалять страницу.'
+        : 'Проверить спрос, индексацию, возраст статьи и интент. Не удалять и не ставить 301 только из-за отсутствия показов.'
+    };
+  }
+  if (facts.impressions >= 20 && facts.clicks === 0 && facts.weightedPosition != null && facts.weightedPosition <= 10) {
+    return {
+      status: 'Проверить сниппет',
+      recommendation: 'Проверить CTR по запросам, видимый сниппет, Title и Description. Основной текст не переписывать без отдельной причины.'
+    };
+  }
+  if (facts.weightedPosition != null && facts.weightedPosition <= 5 && facts.impressions > 0 &&
+      facts.top5Impressions / facts.impressions >= 0.7) {
+    return {
+      status: 'Не трогать',
+      recommendation: 'Основной кластер преимущественно находится в ТОП-5. Сохранить статью и продолжить наблюдение.'
+    };
+  }
+  if (facts.band6to10 > 0) {
+    return {
+      status: 'Точечно усилить',
+      recommendation: 'Проверить запросы на позициях 6-10, покрытие интента, недостающие блоки, сниппет и внутренние ссылки. Сохранить запросы ТОП-5.'
+    };
+  }
+  if (facts.band11to20 > 0) {
+    return {
+      status: 'Усилить',
+      recommendation: 'Проверить запросы на позициях 11-20, соответствие интенту и выдачу конкурентов. Подготовить точечное или существенное усиление по результатам аудита.'
+    };
+  }
+  if (facts.below20 > 0 || (facts.weightedPosition != null && facts.weightedPosition > 20)) {
+    return {
+      status: 'Проверить интент и переработать',
+      recommendation: 'Проверить наличие спроса, тип выдачи и назначение статьи. Переработку, разграничение или объединение рассматривать только после диагностики.'
+    };
+  }
+  return {
+    status: 'Наблюдать',
+    recommendation: 'Недостаточно подтверждённого основания для правки. Продолжить накопление данных.'
+  };
+}
+
+function buildArticleAuditRows_(options) {
+  const pageByPath = {};
+  (options.pageModels || []).forEach(model => {
+    const path = canonicalPath_(model.url);
+    if (path) pageByPath[path] = model;
+  });
+  const rows = [];
+
+  (options.registry || []).forEach(reg => {
+    if (reg.type !== 'Статья') return;
+    const path = canonicalPath_(reg.url);
+    if (!path) return;
+    const model = pageByPath[path] || {
+      url: reg.url, group: reg.group, type: reg.type, page: reg.page,
+      current: emptyStats_(), inSearch: null, registry: reg
+    };
+    const window = options.windows && options.windows[path];
+    const w28 = window ? window[28] : emptyDailyWindow_(28);
+    const queries = options.queryWindows && options.queryWindows[path]
+      ? Object.keys(options.queryWindows[path]).map(key => options.queryWindows[path][key])
+        .filter(item => item.impressions > 0)
+      : [];
+    queries.sort((a, b) => b.impressions - a.impressions);
+
+    let top5 = 0;
+    let top10 = 0;
+    let band6to10 = 0;
+    let band11to20 = 0;
+    let below20 = 0;
+    let top5Impressions = 0;
+    let posWeighted = 0;
+    let posWeight = 0;
+    let demand = 0;
+    queries.forEach(item => {
+      const position = item.position;
+      if (position == null) return;
+      posWeighted += position * item.impressions;
+      posWeight += item.impressions;
+      demand += Number(item.demand) || 0;
+      if (position <= 5) {
+        top5++;
+        top5Impressions += item.impressions;
+      }
+      if (position <= 10) top10++;
+      if (position >= 6 && position <= 10) band6to10++;
+      if (position >= 11 && position <= 20) band11to20++;
+      if (position > 20) below20++;
+    });
+    const weightedPosition = posWeight > 0 ? posWeighted / posWeight : null;
+    const change = findLatestEnhancement_(options.journal || [], reg.url, options.periods.current.end);
+    const publicationDate = change ? change.publicationDate : '';
+    const ageDays = publicationDate
+      ? Math.floor((parseIsoDate_(options.periods.current.end).getTime() - parseIsoDate_(publicationDate).getTime()) / 86400000)
+      : null;
+    const controlDate = change && change.controlDate
+      ? change.controlDate
+      : (publicationDate ? isoDate_(addDays_(parseIsoDate_(publicationDate), SEO_CFG.OPPORTUNITY_COOLDOWN_DAYS)) : '');
+    const metrika = options.metrikaIndex && options.metrikaIndex.byPath
+      ? options.metrikaIndex.byPath[path]
+      : null;
+    const decision = classifyArticle_({
+      enabled: reg.enabled,
+      localPending: Boolean(change && change.localPending),
+      recentChange: Boolean(publicationDate && ageDays !== null && ageDays < SEO_CFG.OPPORTUNITY_COOLDOWN_DAYS),
+      inSearch: model.inSearch,
+      impressions: w28.impressions,
+      clicks: w28.clicks,
+      queryCount: queries.length,
+      weightedPosition: weightedPosition,
+      top5Impressions: top5Impressions,
+      band6to10: band6to10,
+      band11to20: band11to20,
+      below20: below20
+    });
+
+    const incomplete = options.analyticsTruncated || w28.days < 28 || Number(options.queryCoverageDays) < 28;
+    if (incomplete && decision.status.indexOf('Не оценивать') !== 0 && decision.status !== 'Наблюдение после усиления') {
+      decision.status = 'Предварительно: ' + decision.status;
+    }
+    const priority = /^(?:Предварительно: )?(?:Не трогать|Наблюдать|Наблюдение)/.test(decision.status)
+      ? 'Низкий'
+      : (Number(reg.group) === 1 || (metrika && metrika.actions > 0) || w28.impressions >= 100 || band6to10 > 0
+        ? 'Высокий'
+        : (Number(reg.group) === 2 || w28.impressions >= 50 ? 'Средний' : 'Низкий'));
+    const topQueries = queries.filter(item => item.position != null && item.position <= 5)
+      .slice(0, 5).map(item => item.query);
+    const quality = (options.analyticsTruncated ? 'API частично; ' : 'API полностью; ') +
+      'URL ' + w28.days + '/28 дней; запросы ' + (Number(options.queryCoverageDays) || 0) +
+      '/28 дней; Метрика: ' + (options.metrikaIndex ? options.metrikaIndex.status : 'NOT_RUN');
+    const basis = 'Запросов: ' + queries.length + '; ТОП-5: ' + top5 +
+      '; позиции 6-10: ' + band6to10 + '; позиции 11-20: ' + band11to20 +
+      '; ниже 20: ' + below20 + '; показы URL: ' + w28.impressions +
+      '; клики URL: ' + w28.clicks +
+      (metrika ? '; визиты: ' + metrika.visits + '; целевые действия: ' + metrika.actions : '');
+    const risk = topQueries.length
+      ? 'Сохранить запросы ТОП-5: ' + topQueries.join(' | ')
+      : (incomplete
+        ? 'Не удалять, не объединять и не переписывать до полного окна и диагностики.'
+        : 'Не удалять и не объединять без подтверждённой избыточности и отдельного согласования.');
+
+    rows.push([
+      priority, reg.group, reg.page || model.page || '', reg.url,
+      decision.status, decision.recommendation, basis,
+      queries.length, top5, top10, band6to10, band11to20, below20,
+      w28.impressions, w28.clicks, w28.impressions ? w28.clicks / w28.impressions * 100 : 0,
+      blankIfNull_(weightedPosition), demand, w28.days, Number(options.queryCoverageDays) || 0,
+      metrika ? metrika.visits : '', metrika ? metrika.actions : '',
+      publicationDate || (change ? change.date : ''), controlDate,
+      options.periods.current.start + ' - ' + options.periods.current.end,
+      quality, risk,
+      queries.slice(0, 8).map(item => item.query + ' [' + blankIfNull_(item.position) + ']').join(' | ')
+    ]);
+  });
+
+  const priorityRank = { 'Высокий': 1, 'Средний': 2, 'Низкий': 3 };
+  rows.sort((a, b) => {
+    const priorityDiff = (priorityRank[a[0]] || 9) - (priorityRank[b[0]] || 9);
+    if (priorityDiff) return priorityDiff;
+    const groupDiff = groupSortValue_(a[1]) - groupSortValue_(b[1]);
+    if (groupDiff) return groupDiff;
+    return Number(b[13]) - Number(a[13]);
+  });
+  return rows;
+}
+
+function writeArticleAudit_(ss, options) {
+  ensureArticleAuditSheet_(ss);
+  const rows = buildArticleAuditRows_(options);
+  const sheet = ss.getSheetByName(SEO_CFG.SHEETS.ARTICLE_AUDIT);
+  writeRows_(sheet, SEO_CFG.HEADERS.ARTICLE_AUDIT, rows);
+  sheet.setColumnWidth(3, 300);
+  sheet.setColumnWidth(4, 360);
+  sheet.setColumnWidth(5, 250);
+  sheet.setColumnWidth(6, 500);
+  sheet.setColumnWidth(7, 430);
+  sheet.setColumnWidth(26, 390);
+  sheet.setColumnWidth(27, 390);
+  sheet.setColumnWidth(28, 450);
+  if (rows.length) {
+    sheet.getRange(2, 8, rows.length, 7).setNumberFormat('0');
+    sheet.getRange(2, 16, rows.length, 2).setNumberFormat('0.00');
+    sheet.getRange(2, 18, rows.length, 4).setNumberFormat('0');
+    sheet.getRange(2, 5, rows.length, 3).setWrap(true);
+    sheet.getRange(2, 26, rows.length, 3).setWrap(true);
+  }
+  setSetting_('ARTICLE_AUDIT_STATUS',
+    'Статей в аудите: ' + rows.length + '; полных окон запросов: ' +
+    (Number(options.queryCoverageDays) >= 28 ? 'да' : 'нет, ' + (Number(options.queryCoverageDays) || 0) + '/28 дней') +
+    '; автоматических удалений и редиректов нет.');
+  return rows;
+}
+
+function queryTokens_(query) {
+  const stopwords = {
+    'и': true, 'в': true, 'на': true, 'для': true, 'как': true, 'что': true,
+    'при': true, 'по': true, 'из': true, 'у': true, 'о': true, 'с': true,
+    'the': true, 'a': true, 'of': true
+  };
+  return normalizePhrase_(query).split(/\s+/)
+    .filter(token => token.length > 2 && !stopwords[token]);
+}
+
+function querySimilarity_(a, b) {
+  const normalizedA = normalizePhrase_(a);
+  const normalizedB = normalizePhrase_(b);
+  if (!normalizedA || !normalizedB) return 0;
+  if (normalizedA === normalizedB) return 1;
+  if (normalizedA.indexOf(normalizedB) >= 0 || normalizedB.indexOf(normalizedA) >= 0) return 0.9;
+  const tokensA = queryTokens_(normalizedA);
+  const tokensB = queryTokens_(normalizedB);
+  if (!tokensA.length || !tokensB.length) return 0;
+  const setB = new Set(tokensB);
+  const intersection = unique_(tokensA.filter(token => setB.has(token))).length;
+  return intersection / Math.min(unique_(tokensA).length, unique_(tokensB).length);
+}
+
+function buildNewArticleCandidateRows_(options) {
+  const registryByPath = {};
+  const phraseOwners = {};
+  (options.registry || []).forEach(reg => {
+    const path = canonicalPath_(reg.url);
+    if (path) registryByPath[path] = reg;
+    const phrase = normalizePhrase_(reg.phrase);
+    if (phrase && path) phraseOwners[phrase] = path;
+  });
+  const rows = [];
+
+  Object.keys(options.queryWindows || {}).forEach(path => {
+    const reg = registryByPath[path];
+    if (!reg || !reg.enabled || reg.type !== 'Статья') return;
+    const candidates = Object.keys(options.queryWindows[path])
+      .map(key => options.queryWindows[path][key])
+      .filter(item => {
+        if (item.impressions <= 0 || item.position == null || item.position <= 5) return false;
+        const minSignal = item.position > 10
+          ? SEO_CFG.NEW_ARTICLE_MIN_SIGNAL
+          : SEO_CFG.NEW_ARTICLE_MIN_SIGNAL * 2.5;
+        if (item.impressions < minSignal && item.demand < minSignal) return false;
+        if (phraseOwners[normalizePhrase_(item.query)]) return false;
+        return true;
+      })
+      .sort((a, b) => (b.demand - a.demand) || (b.impressions - a.impressions));
+    if (!candidates.length) return;
+
+    const clusters = [];
+    candidates.forEach(item => {
+      let target = null;
+      for (let i = 0; i < clusters.length; i++) {
+        if (querySimilarity_(clusters[i][0].query, item.query) >= 0.5) {
+          target = clusters[i];
+          break;
+        }
+      }
+      if (target) target.push(item);
+      else clusters.push([item]);
+    });
+
+    const metrika = options.metrikaIndex && options.metrikaIndex.byPath
+      ? options.metrikaIndex.byPath[path]
+      : null;
+    clusters.sort((a, b) => {
+      const demandA = a.reduce((sum, item) => sum + item.demand, 0);
+      const demandB = b.reduce((sum, item) => sum + item.demand, 0);
+      const impressionsA = a.reduce((sum, item) => sum + item.impressions, 0);
+      const impressionsB = b.reduce((sum, item) => sum + item.impressions, 0);
+      return demandB - demandA || impressionsB - impressionsA;
+    });
+
+    clusters.slice(0, SEO_CFG.NEW_ARTICLE_MAX_PER_PAGE).forEach(cluster => {
+      const impressions = cluster.reduce((sum, item) => sum + item.impressions, 0);
+      const clicks = cluster.reduce((sum, item) => sum + item.clicks, 0);
+      const demand = cluster.reduce((sum, item) => sum + item.demand, 0);
+      const posWeight = cluster.reduce((sum, item) => sum + item.impressions, 0);
+      const position = posWeight
+        ? cluster.reduce((sum, item) => sum + item.position * item.impressions, 0) / posWeight
+        : null;
+      const fullWindow = !options.analyticsTruncated && Number(options.queryCoverageDays) >= 28;
+      const priority = Number(reg.group) === 1 || (metrika && metrika.actions > 0) ||
+        demand >= 100 || impressions >= 100
+        ? 'Высокий'
+        : (Number(reg.group) === 2 || demand >= 50 || impressions >= 50 ? 'Средний' : 'Низкий');
+      rows.push([
+        priority, reg.page, reg.url, cluster[0].query,
+        cluster.slice(0, 8).map(item => item.query).join(' | '),
+        cluster.length, impressions, clicks, impressions ? clicks / impressions * 100 : 0,
+        demand, blankIfNull_(position), Number(options.queryCoverageDays) || 0,
+        fullWindow ? 'Требуется проверка выдачи' : 'Предварительный кандидат: неполное окно',
+        'Сравнить интент и органическую выдачу Яндекса по опорному запросу и текущей статье. ' +
+          'Создавать отдельную статью только при самостоятельном спросе и подтверждённом различии поисковой задачи. ' +
+          'Если выдача совпадает, усилить существующий URL.',
+        'Исходная статья уже получает показы по этой группе, но взвешенная позиция ниже 5. ' +
+          'Запросов: ' + cluster.length + '; показы: ' + impressions + '; спрос: ' + demand + '.',
+        'Разных ключевых слов недостаточно для нового URL. Проверить пересечение, отличие структуры и полезного содержания. ' +
+          'Не создавать перефразированную копию.'
+      ]);
+    });
+  });
+
+  const priorityRank = { 'Высокий': 1, 'Средний': 2, 'Низкий': 3 };
+  rows.sort((a, b) => {
+    const diff = (priorityRank[a[0]] || 9) - (priorityRank[b[0]] || 9);
+    if (diff) return diff;
+    return Number(b[9]) - Number(a[9]) || Number(b[6]) - Number(a[6]);
+  });
+  return rows;
+}
+
+function writeNewArticleCandidates_(ss, options) {
+  ensureNewArticleCandidatesSheet_(ss);
+  const rows = buildNewArticleCandidateRows_(options);
+  const sheet = ss.getSheetByName(SEO_CFG.SHEETS.NEW_ARTICLE_CANDIDATES);
+  writeRows_(sheet, SEO_CFG.HEADERS.NEW_ARTICLE_CANDIDATES, rows);
+  sheet.setColumnWidth(2, 300);
+  sheet.setColumnWidth(3, 360);
+  sheet.setColumnWidth(4, 260);
+  sheet.setColumnWidth(5, 430);
+  sheet.setColumnWidth(13, 280);
+  sheet.setColumnWidth(14, 520);
+  sheet.setColumnWidth(15, 420);
+  sheet.setColumnWidth(16, 420);
+  if (rows.length) {
+    sheet.getRange(2, 6, rows.length, 3).setNumberFormat('0');
+    sheet.getRange(2, 9, rows.length, 3).setNumberFormat('0.00');
+    sheet.getRange(2, 12, rows.length, 1).setNumberFormat('0');
+    sheet.getRange(2, 13, rows.length, 4).setWrap(true);
+  }
+  setSetting_('NEW_ARTICLE_CANDIDATES_STATUS',
+    'Кандидатов: ' + rows.length + '; это темы для проверки выдачи, а не автоматические задания на создание статей.');
   return rows;
 }
 
@@ -3861,7 +4642,13 @@ function getToken_() {
 
 function hideTechnicalSheets_() {
   const ss = SpreadsheetApp.getActiveSpreadsheet();
-  [SEO_CFG.SHEETS.PRO_RAW, SEO_CFG.SHEETS.PRO_COVERAGE, SEO_CFG.SHEETS.URL_DAILY].forEach(name => {
+  [
+    SEO_CFG.SHEETS.PRO_RAW,
+    SEO_CFG.SHEETS.PRO_COVERAGE,
+    SEO_CFG.SHEETS.URL_DAILY,
+    SEO_CFG.SHEETS.QUERY_DAILY,
+    SEO_CFG.SHEETS.QUERY_COVERAGE
+  ].forEach(name => {
     const sheet = ss.getSheetByName(name);
     if (sheet && !sheet.isSheetHidden()) sheet.hideSheet();
   });
@@ -3896,6 +4683,11 @@ function settingsVisibleDefinitions_() {
     ['LAST_DATA_PERIOD', 'Период последних SEO-данных', 'Единый период текущего основного отчёта'],
     ['URL_DAILY_STATUS', 'Ежедневный архив URL', 'Полнота последней записи ежедневных данных'],
     ['URL_DAILY_UPDATED_AT', 'Обновление ежедневного архива', 'Время последней записи'],
+    ['QUERY_DAILY_STATUS', 'Ежедневный архив запросов', 'Добавленные и обновлённые строки истории запросов'],
+    ['QUERY_DAILY_UPDATED_AT', 'Обновление архива запросов', 'Время последней записи'],
+    ['QUERY_COVERAGE_DAYS', 'Полнота запросов за 28 дней', 'Число полностью загруженных дат в окне'],
+    ['ARTICLE_AUDIT_STATUS', 'Полный аудит статей', 'Все статьи и ограничения окна данных'],
+    ['NEW_ARTICLE_CANDIDATES_STATUS', 'Кандидаты новых статей', 'Группы запросов для проверки выдачи, не автоматические задания'],
     ['QUERY_API_COUNT', 'Запросов доступно в API', 'Общее число строк до ограничения'],
     ['QUERY_API_LOADED', 'Запросов загружено', 'Фактически загружено в отчёт'],
     ['URL_API_COUNT', 'URL доступно в API', 'Общее число строк до ограничения'],
