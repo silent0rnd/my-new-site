@@ -2,6 +2,16 @@
   "version": 1,
   "articles": [
     {
+      "slug": "kak-vybrat-podryadchika-po-reklame",
+      "topic": "marketing",
+      "topicLabel": "Маркетинг",
+      "tags": [
+        "economics",
+        "lead-generation"
+      ],
+      "intent": "instruction"
+    },
+    {
       "slug": "prodvizhenie-detskoy-onlayn-shkoly",
       "topic": "education",
       "topicLabel": "Онлайн-образование",
