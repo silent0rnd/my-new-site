@@ -186,6 +186,7 @@ function classifyArticle(article, articleHtml) {
     || (article.slug === "reklama-betonnogo-zavoda" && { id: "production", label: "Производство и B2B" })
     || (article.slug === "reklama-remonta-ofisov" && { id: "construction", label: "Строительство" })
     || (article.slug === "prodvizhenie-studii-rastyazhki" && { id: "marketing", label: "Маркетинг" })
+    || (article.slug === "prodvizhenie-keyteringa" && { id: "marketing", label: "Маркетинг" })
     || topicDefinitions.find((item) => item.patterns.some((pattern) => pattern.test(titleText)))
     || topicDefinitions.find((item) => item.patterns.some((pattern) => pattern.test(searchText)))
     || { id: "direct-management", label: "Настройка Яндекс Директа" };
@@ -292,6 +293,7 @@ function relatedArticlesFor(article, articles) {
   }
 
   const selectedSlugs = {
+    "prodvizhenie-keyteringa": ["prodvizhenie-event-agentstva-yandex-direct", "prodvizhenie-restorana-i-dostavki-edy-v-2026-godu", "kvalifikaciya-lidov-v-prodazhah"],
     "prodvizhenie-edtech": ["kontekstnaya-reklama-dlya-onlayn-shkoly", "yandex-direct-dlya-online-shkoly", "prodvizhenie-it-kompanii-saas"],
     "prodvizhenie-krovelnyh-rabot-2027": ["reklama-stroitelnoy-kompanii", "kvalifikaciya-lidov-v-prodazhah", "kolltreking-dlya-yandeks-direkt"],
     "prodvizhenie-brenda-odezhdy": ["reklama-wildberries-ozon-yandex-direct", "yunit-ekonomika", "ecommerce-yandex-metrika"],

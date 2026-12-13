@@ -1,4 +1,4 @@
-// SEO Webmaster v3.14: органические приоритеты, подтверждение URL и контроль усилений.
+// SEO Webmaster v3.15: органические приоритеты, подтверждение URL и контроль усилений.
 const SEO_CFG = {
   API_BASE: 'https://api.webmaster.yandex.net/v4',
   SITEMAP_URL: 'https://naklikay.ru/sitemap.xml',
@@ -62,7 +62,7 @@ const SEO_CFG = {
       'Действия из поиска', 'Дней истории URL', 'Дней истории запросов', 'Полнота',
       'Период', 'Контроль после'
     ],
-    RANK_CHECKS: ['Дата замера', 'Запрос', 'Целевой URL', 'URL в выдаче', 'ID региона', 'Устройство', 'Позиция'],
+    RANK_CHECKS: ['Дата замера', 'Запрос', 'Целевой URL', 'URL в выдаче', 'ID региона', 'Устройство', 'Позиция', 'Глубина проверки'],
     DIRECT_SIGNALS: ['Начало периода', 'Конец периода', 'Поисковый запрос', 'Посадочный URL', 'Подтверждённые заявки', 'Источник'],
     CHANGE_EFFECT: [
       'URL', 'Дата публикации', 'Дата переобхода', 'Фиксированный запрос', 'Регион', 'Устройство',
@@ -70,7 +70,10 @@ const SEO_CFG = {
       'Замеров после', 'Средняя позиция до', 'Средняя позиция после', 'Замеров в ТОП-10 до',
       'Замеров в ТОП-10 после', 'Замеров в ТОП-5 до', 'Замеров в ТОП-5 после',
       'Клики URL до', 'Клики URL после', 'Изменение кликов URL',
-      'Клики запроса PRO до', 'Клики запроса PRO после', 'Изменение кликов запроса PRO'
+      'Клики запроса PRO до', 'Клики запроса PRO после', 'Изменение кликов запроса PRO',
+      'Основание дат','Версия HTML','Версия Яндекса','Показы до','Показы после','CTR до, %','CTR после, %','Фраза до, средняя','Фраза после, средняя',
+      'ТОП-5 до','ТОП-5 после','ТОП-10 до','ТОП-10 после','ТОП-20 до','ТОП-20 после','Новые запросы','Потерянные запросы',
+      'Целевые действия до','Целевые действия после','Клики URL, %','Остальной блог, %','Разница, п.п.','Полнота сравнения'
     ],
     QUERIES: [
       'Группа', 'Запрос', 'Страница', 'URL',
@@ -160,6 +163,535 @@ const SEO_CFG = {
 let SITEMAP_SYNC_CACHE = null;
 const SEO_DATE_TEXT_CACHE = new Map();
 
+// Проект SEO 3.15. Оперативные решения отделены от подтверждённого эффекта.
+function runOrganicReview() {
+  const lock=LockService.getScriptLock();
+  if(!lock.tryLock(3000)) throw new Error('Выполняется другой сбор');
+  try {
+    if(getSetting_('PRO_PENDING_TASK_ID') && getSetting_('PRO_STATUS')==='ERROR'){
+      const token=getToken_();
+      processPendingProExport_(SpreadsheetApp.getActiveSpreadsheet(),token,resolveAccess_(token));
+    }
+  } catch(e) { console.warn('PRO: '+e.message); } finally { lock.releaseLock(); }
+  runMetrikaRefreshSafe_();
+  runSeoDecisionReport();
+}
+function runMetrikaRefreshSafe_() {
+  try { runMetrikaRefresh(); } catch (e) { console.warn('Метрика: ' + e.message); }
+}
+
+function reviewDay_(day, delta) {
+  return isoDate_(addDays_(parseIsoDate_(day), delta));
+}
+
+function reviewSheet_(ss, name, headers, rows) {
+  const sh = ss.getSheetByName(name) || ss.insertSheet(name);
+  if (sh.getMaxColumns() < headers.length) sh.insertColumnsAfter(sh.getMaxColumns(), headers.length - sh.getMaxColumns());
+  const first = sh.getRange(1,1,1,headers.length);
+  if (sh.getLastRow() && first.getDisplayValues()[0].some((v,i) => v && v !== headers[i])) {
+    throw new Error('Проверьте заголовки листа ' + name);
+  }
+  if (!sh.getLastRow()) {
+    first.setValues([headers]).setFontWeight('bold').setWrap(true);
+    sh.setFrozenRows(1);
+    sh.setColumnWidths(1, headers.length, 165);
+    sh.setColumnWidth(1, 295);
+  }
+  if (rows) {
+    writeRows_(sh, headers, rows.map(row => row.map(v => typeof v === 'string' && v.startsWith('=') ? "'" + v : v)));
+  }
+  return sh;
+}
+
+function readReviewRows_(sh, width) {
+  return sh && sh.getLastRow() > 1 ? sh.getRange(2,1,sh.getLastRow()-1,width).getValues() : [];
+}
+
+function articleTopic_(text) {
+  const q = normalizePhrase_(text);
+  if (/отключ|удал|отмен|останов/.test(q)) return 'Отключение';
+  if (/ошиб|не работа|не показ|нет заяв|причин|почему/.test(q)) return 'Диагностика';
+  if (/стоим|сколько стоит|цена|цену|прайс|бюджет|расход/.test(q)) return 'Стоимость';
+  if (/сравн|отлич|выбра|лучше|рейтинг/.test(q)) return 'Выбор';
+  if (/заказ|нанять|услуги|под ключ/.test(q)) return 'Заказ';
+  if (/пример|образец|шаблон/.test(q)) return 'Примеры';
+  if (/настро|созда|запуст|добав|подключ|установ|инструкц/.test(q)) return 'Инструкция';
+  if (/что такое|что это|зачем|определени/.test(q)) return 'Определение';
+  return 'Основная тема';
+}
+
+function reviewTokens_(text) {
+  return unique_(queryTokens_(String(text).replace(/[^а-яёa-z0-9]+/gi,' '))
+    .filter(w => !/^(?:это|такое|что|при|или|202[0-9]|году|год|сколько)$/.test(w))
+    .map(w => w.replace(/^(?:стоимость|стоит|цены|цена)$/,'цен').replace(/(?:ями|ами|ого|ему|ах|ов|ый|ая|ия|ие|ую|ой|ы|и|а|е|у)$/,'')));
+}
+
+function reviewSimilarity_(a,b) {
+  if (!a.length || !b.length) return 0;
+  return a.filter(t => b.includes(t)).length / Math.max(a.length,b.length);
+}
+
+function reviewBand_(pos) {
+  if (!(pos >= 1)) return 'Нет позиции';
+  return ['1-3','4-5','6-10','11-20','21-30','31-50','51-100','100+'][[3,5,10,20,30,50,100,Infinity].findIndex(x => pos <= x)];
+}
+
+function reviewAdvice_(band) {
+  return ({
+    '1-3':'Сохранить ответ и заголовки. Проверить падение CTR и актуальность.',
+    '4-5':'Сравнить первый ответ и сниппет с ТОП-3. Менять только при подтверждённом пробеле.',
+    '6-10':'Сверить сниппет и полноту ответа с ТОП-5. Дополнить недостающий пример.',
+    '11-20':'Сопоставить тип страниц ТОП-10, H2 и внутренние ссылки. Закрыть пропущенную задачу.',
+    '21-30':'Проверить соответствие основного ответа задаче и глубину раскрытия.',
+    '31-50':'Сверить тип выдачи, структуру и целевой URL. Проверить конкуренцию своих страниц.',
+    '51-100':'Разобрать весь кластер, спрос и индексирование. Проверить целесообразность переработки.',
+    '100+':'Проверить индекс, спрос, тип выдачи и все конкурирующие URL сайта.',
+    'Нет позиции':'Проверить индексирование, возраст, спрос Вордстата и выдачу Яндекса. Не считать пропуск позицией за 100.'
+  })[band];
+}
+
+function reviewState_(reg, meta) {
+  const status = String(meta[5] || '');
+  if (!reg.enabled) return 'Отключён в реестре';
+  if (/^HTTP 3/.test(status)) return 'Редирект';
+  if (/^HTTP [45]|Другой canonical/.test(status)) return status;
+  return '';
+}
+
+function reviewRegistry_(ss, options) {
+  const table = articleDateTable_(ss);
+  const sh = table.sheet;
+  const labels = ['Дата разбора редактором','Неделя назначения','Место в очереди','Заголовки H2 и H3','Ссылки на статьи','Источник группы и фразы','Закреплённые запросы'];
+  if (sh.getMaxColumns() < 33) sh.insertColumnsAfter(sh.getMaxColumns(),33-sh.getMaxColumns());
+  const hdr = sh.getRange(1,27,1,labels.length);
+  if (hdr.getValues()[0].some((v,i)=>v && v!==labels[i])) throw new Error('Проверьте Фразы AA:AG');
+  hdr.setValues([labels]).setFontWeight('bold').setWrap(true);
+  const extra = sh.getRange(2,27,sh.getLastRow()-1,labels.length).getValues();
+  const today = moscowDate_();
+  const week = reviewDay_(today,-((parseIsoDate_(today).getUTCDay()+6)%7));
+  const result = {sh, extra, today, week, byPath:new Map(), docs:[], sitemap:null};
+  try {
+    const response = UrlFetchApp.fetch(SEO_CFG.SITEMAP_URL,{muteHttpExceptions:true});
+    const urls = readSitemapUrls_(response.getContentText());
+    if (response.getResponseCode() === 200 && urls.length) result.sitemap = new Set(urls.map(canonicalPath_));
+  } catch(e) { console.warn('Sitemap: '+e.message); }
+  const groups = {}, phrases = [];
+  options.registry.forEach(reg=>{
+    const path = canonicalPath_(reg.url);
+    const meta = table.rows[reg.row-1], saved = extra[reg.row-2];
+    const state = reviewState_(reg,meta);
+    const info = {reg,path,meta,saved,state,first:normalizeDateText_(meta[0]),last:normalizeDateText_(saved[0]),prior:normalizeDateText_(saved[1])};
+    result.byPath.set(path,info);
+    if (reg.type !== 'Статья' || state) return;
+    if (reg.outline) { saved[3]=reg.outline; saved[4]=reg.outlinks || ''; }
+    const items = Object.values(options.queryWindows[path] || {}).filter(q=>q.impressions>0).sort((a,b)=>b.impressions-a.impressions);
+    const title = String(reg.page).split(/:| - |\? /)[0].replace(/ в 202\d году.*$/,'').trim();
+    if (!reg.group) {
+      reg.group = /продвижен|реклам|привлеч|клиент|заявк|заказ|стоим|бюджет|директолог/i.test(title) ? 2 : 3;
+      (groups[reg.group] || (groups[reg.group]=[])).push('B'+reg.row);
+      saved[5] = 'Группа по теме, проверить';
+    }
+    if (!reg.phrase && title) {
+      const match = items.find(q=>reviewSimilarity_(reviewTokens_(title),reviewTokens_(q.query))>=0.65);
+      reg.phrase = match ? match.query : title.toLowerCase();
+      phrases.push(reg);
+      saved[5] = [saved[5],match?'Фраза Вебмастера, проверить':'Гипотеза по заголовку'].filter(Boolean).join('. ');
+    }
+    if (!saved[6] && items.length) {
+      const ordered=items.slice().sort((a,b)=>Number(b.position>0 && b.position<=5)-Number(a.position>0 && a.position<=5)||b.impressions-a.impressions);
+      saved[6]=unique_(ordered.slice(0,2).concat(items).map(q=>q.query)).filter(q=>normalizePhrase_(q)!==normalizePhrase_(reg.phrase)).slice(0,5).join(' | ');
+    }
+    info.sections=String(saved[3]||'').split(' | ').filter(Boolean).map(text=>({text,tokens:reviewTokens_(text),topic:articleTopic_(text)}));
+    info.tokens=reviewTokens_(title+' '+reg.phrase);
+    result.docs.push(info);
+  });
+  Object.keys(groups).forEach(g=>sh.getRangeList(groups[g]).setValue(Number(g)));
+  // Only fill empty cells. Do not write the rest of the manual registry.
+  const ranges = [];
+  phrases.forEach(reg=>{
+    let block=ranges[ranges.length-1];
+    if (!block || block.start+block.rows.length!==reg.row) { block={start:reg.row,rows:[]};ranges.push(block); }
+    block.rows.push([reg.phrase.startsWith('=') ? "'"+reg.phrase : reg.phrase]);
+  });
+  ranges.forEach(b=>sh.getRange(b.start,5,b.rows.length,1).setValues(b.rows));
+  return result;
+}
+
+function reviewEvidence_(path,key,tracks,pro,start,end) {
+  const urls=pro.get(key)||new Map(), others=new Map(), samples=[];
+  urls.forEach((v,u)=>{if(u!==path) others.set(u,v.url);});
+  (tracks.get(JSON.stringify([path,key]))||[]).forEach(t=>{
+    const latest=Array.from(t.samples.values()).filter(s=>s.date>=start && s.date<=end).sort((a,b)=>b.date.localeCompare(a.date))[0];
+    if (!latest) return;
+    samples.push(Object.assign({region:t.region,device:t.device},latest));
+    if (latest.actual && latest.actual!==path) others.set(latest.actual,latest.url);
+  });
+  const sample=samples.length===1?samples[0]:null;
+  const miss=samples.some(s=>s.actual!==path || s.conflict);
+  const conflict=samples.length>1 || miss || others.size>0;
+  const status=samples.length>1?'Раздельные замеры по регионам и устройствам':
+    sample ? sample.conflict?'Противоречивые замеры':sample.actual===path?'Подтверждено замером':
+    sample.actual?'В замере другой URL':'Не найден в замере'+(sample.depth?' до '+sample.depth:' (глубина неизвестна)'):
+    urls.has(path)?'Есть пара в PRO':'Подсказка Вебмастера';
+  return {sample, samples, status, conflict, confirmed:!conflict && (sample?sample.actual===path:urls.has(path)), alternatives:Array.from(others.values())};
+}
+
+function reviewSlot_(band) {
+  return ({'4-5':1,'6-10':1,'11-20':2,'21-30':3,'31-50':3,'51-100':4,'100+':4})[band]||5;
+}
+
+// Reserve an article even when its largest query is already in the first ten.
+function reviewDeepFocus_(o) {
+  const result=new Map(), candidates=[];
+  const end=o.periods.current.end;
+  const excluded=new Set(o.pageModels.filter(p=>p.inSearch===false).map(p=>canonicalPath_(p.url)));
+  o.review.docs.forEach(doc=>{
+    if(excluded.has(doc.path) || (o.review.sitemap && !o.review.sitemap.has(doc.path))) return;
+    const change=findLatestEnhancement_(o.journal,doc.reg.url,o.review.today);
+    if(change && (change.localPending || hasUnconfirmedSeoPublication_(change,end) || articleUnderObservation_(change,end))) return;
+    Object.entries(o.queryWindows[doc.path]||{}).forEach(([key,v])=>{
+      if(v.position<=20 || !v.impressions || reviewSimilarity_(doc.tokens,reviewTokens_(key))<0.25) return;
+      candidates.push({doc,key,v,group:v.position>50?4:3});
+    });
+  });
+  candidates.sort((a,b)=>Number(b.doc.prior===o.review.week && b.doc.saved[2]>=6)-Number(a.doc.prior===o.review.week && a.doc.saved[2]>=6) ||
+    Number(a.doc.prior===o.review.week)-Number(b.doc.prior===o.review.week) ||
+    [a.doc.prior,a.doc.last].sort().pop().localeCompare([b.doc.prior,b.doc.last].sort().pop()) || b.v.impressions-a.v.impressions);
+  [4,3].forEach(group=>{
+    const found=candidates.find(c=>c.group===group && !result.has(c.doc.path));
+    if(found) result.set(found.doc.path,found.key);
+  });
+  return result;
+}
+
+function reviewRotate_(cards,week) {
+  const chosen=[];
+  const pool=cards.filter(c=>c.available);
+  const take=c=>{ if(c && !chosen.includes(c)) chosen.push(c); };
+  const order=(a,b)=> a.reviewed.localeCompare(b.reviewed) || b.score-a.score || a.url.localeCompare(b.url);
+  const assigned=pool.filter(c=>c.prior===week && c.slot).sort((a,b)=>a.slot-b.slot);
+  assigned.forEach(c=>{ if(chosen.filter(p=>p.group===c.group).length<(c.group<3?2:1)) take(c); });
+  [1,1,2,2,3,4,5].forEach((group,i)=>{
+    if (chosen.length>=7) return;
+    if (chosen.filter(c=>c.group===group).length >= (group<3?2:1)) return;
+    take(pool.filter(c=>!chosen.includes(c) && c.group===group).sort(order)[0]);
+  });
+  assigned.concat(pool.sort(order)).forEach(c=>{if(chosen.length<7) take(c);});
+  chosen.forEach((c,i)=>{ c.row[0]=i+1; c.info.saved[1]=week; c.info.saved[2]=i+1; });
+  return chosen;
+}
+
+function reviewPlan_(ss,o,priorities,ranks,pro,days) {
+  const ctx=o.review, end=o.periods.current.end, today=ctx.today;
+  const byPair=new Map();
+  ranks.forEach(t=>{
+    const k=JSON.stringify([t.target,t.query]);
+    if(!byPair.has(k)) byPair.set(k,[]);
+    byPair.get(k).push(t);
+  });
+  const samples=new Map(), cards=[], plans=[], urgent=[], intents=[];
+  days.forEach(r=>{
+    const path=canonicalPath_(r[4]), d=normalizeDateText_(r[0]);
+    if(!samples.has(path)) samples.set(path,new Map());
+    if(d && r[5]!=='' && r[6]!=='') samples.get(path).set(d,[Number(r[5]),Number(r[6])]);
+  });
+  const pageIndex=new Map(o.pageModels.map(p=>[canonicalPath_(p.url),p]));
+  priorities.forEach(row=>{
+    row[0]='';
+    if(row[1]!=='Статья') return;
+    const path=canonicalPath_(row[3]), info=ctx.byPath.get(path);
+    if(!info) return;
+    const {reg,saved,state,meta}=info;
+    const page=pageIndex.get(path)||{};
+    const change=findLatestEnhancement_(o.journal,reg.url,today);
+    const q=o.queryWindows[path]||{};
+    const all=Object.values(q).filter(v=>v.impressions>0).sort((a,b)=>b.impressions-a.impressions);
+    const pinned=unique_([reg.phrase].concat(String(saved[6]||'').split(' | ')).filter(Boolean));
+    const key=normalizePhrase_(row[6]||reg.phrase);
+    const evidence=reviewEvidence_(path,key,byPair,pro,reviewDay_(today,-34),today);
+    const signal=q[key];
+    const sample=evidence.sample;
+    const mismatch=sample && sample.actual===path && signal && signal.impressions && signal.position>0 &&
+      ((sample.position<=10 && signal.position>20)||(sample.position>20 && signal.position<=10));
+    if(mismatch) {
+      evidence.conflict=true;
+      evidence.status='Сильное расхождение замера и средней позиции';
+    }
+    const pos=evidence.conflict?null:sample?sample.position:signal && signal.impressions?signal.position:null;
+    const band=reviewBand_(pos);
+    const protect=all.filter(v=>v.position>0 && v.position<=5).map(v=>v.query);
+    const weak=all.filter(v=>v.position>5);
+    const issues=[];
+    const history=samples.get(path)||new Map();
+    const trend=n=>{
+      const a=[0,0],b=[0,0];
+      for(let i=0;i<n*2;i++){
+        const d=ctx.calendar[i], v=history.get(d);
+        if(!v || d<info.first) return 'Нет двух окон';
+        const s=i<n?a:b;
+        s[0]+=v[0];s[1]+=v[1];
+      }
+      if(n===7 && b[0]>0 && !a[0]) issues.push('Потеря показов');
+      else if(n===7 && ((b[0]>=20 && a[0]<=b[0]*0.6)||(b[1]>=5 && a[1]<=b[1]/2))) issues.push('Резкое падение');
+      return 'Показы '+b[0]+' / '+a[0]+', клики '+b[1]+' / '+a[1];
+    };
+    const t7=trend(7),t28=trend(28);
+    if(state) issues.push(state);
+    if(!state && ctx.sitemap && !ctx.sitemap.has(path)) issues.push('Нет в sitemap');
+    if(!state && page.inSearch===false) issues.push('Не подтверждено присутствие в поиске');
+    if(meta[5] && !['HTML проверен','Нет dateModified'].includes(meta[5]) && !state) issues.push(meta[5]);
+    if(evidence.conflict) issues.push(evidence.status);
+    if(change && change.localPending && change.date<reviewDay_(today,-7)) issues.push('Сверить версию с журналом');
+    if(change && change.liveVersion && !change.searchVersion && !change.recrawlDate && change.liveVersion<reviewDay_(today,-28)) issues.push('Проверить версию в Яндексе');
+    const hold=change && (change.localPending || hasUnconfirmedSeoPublication_(change,end) || articleUnderObservation_(change,end));
+    const technical=state || page.inSearch===false || issues.includes('Нет в sitemap');
+    const source=sample || evidence.samples.length || signal ? evidence.status : 'Нет наблюдения по фразе';
+    const details=evidence.samples.map(s=>[s.date,s.region,s.device,s.actual||'не найден',s.position||'',s.depth?'глубина '+s.depth:''].join(' ')).join(' | ');
+    row[7]=source;
+    if(state){row[4]='Проверить URL';row[5]=state+'. Исключить из редакционных работ до проверки.';}
+    else if(evidence.conflict){
+      row[4]='Сверить источники';
+      row[5]='Проверить «'+row[6]+'» по каждому региону и устройству. Сопоставить найденные URL и историю PRO.';
+      row[15]='';
+    } else if(technical) {
+      row[4]='Проверить индексирование';
+      row[5]='Сверить точный URL, sitemap и статус в Яндексе. '+(hold?'До контроля не редактировать.':'Проверить спрос и дату публикации.');
+    } else if(!hold) {
+      const ctr=/сниппет/i.test(row[5]);
+      row[4]=band==='Нет позиции'?'Диагностика видимости':band==='1-3'?'Защита ТОП-3':band==='4-5'?'Проверить выход в ТОП-3':'Разбор позиций '+band;
+      row[5]=(signal&&!evidence.confirmed?'Проверить связь фразы с URL. ':'')+reviewAdvice_(band)+(ctr?' Проверить низкий CTR.':'');
+    }
+    if(!state && issues.length) urgent.push([reg.url,issues.join('. '),t7,meta[5],meta[3],hold?'Только проверка, правка на контроле':'Проверить статус и причины до правки',today]);
+    const peers=ctx.docs.filter(doc=>doc.path!==path && !String(doc.saved[4]).split(' | ').includes(path))
+      .map(doc=>[reviewSimilarity_(doc.tokens,info.tokens||[]),doc.path]).filter(v=>v[0]>=0.35).sort((a,b)=>b[0]-a[0]).slice(0,3).map(v=>v[1]);
+    const last=info.last, prior=info.prior;
+    const reviewed=[last,prior].sort().pop();
+    const group=reviewSlot_(band);
+    const available=!state && !hold && !evidence.conflict && (!technical || band==='Нет позиции') && !/Ошибка сети/.test(meta[5]||'');
+    const card={row,info,url:reg.url,available,group,score:Number(row[16])||0,slot:Number(saved[2]),prior,reviewed};
+    cards.push(card);
+    const subject=articleTopic_(row[6]);
+    const extra=ctx.external.get(key);
+    const next=last?reviewDay_(last,28):today;
+    const section=reviewSection_(info,row[6]);
+    if(!technical && !hold && !evidence.conflict && pos>5) {
+      row[5]+=section?' Проверить раздел «'+section+'».':' Проверить, нужен ли отдельный H2 по фразе «'+row[6]+'».';
+    }
+    const plan=[reg.url,'',reg.phrase,pinned.slice(1).join(' | '),row[6],subject,pos?round2_(pos):'',band,source,details,t7,t28,
+      protect.join(' | ').slice(0,40000),weak.slice(0,12).map(v=>v.query+' ('+round2_(v.position)+')').join(' | '),
+      signal?signal.demand:'',row[15],issues.join('. '),row[4],row[5],peers.join(' | '),
+      extra?extra.competitors:'Нет сверенной выдачи',extra?extra.gap:'',last,next,row[23],row[21],saved[5],
+      meta[0],meta[1],meta[2],meta[3],prior,extra?extra.season:''];
+    plans.push(plan);
+    card.plan=plan;
+    const queries=new Map(all.map(v=>[normalizePhrase_(v.query),v]));
+    ranks.forEach(t=>{if(t.target===path) pinned.push(t.query);});
+    pinned.forEach(query=>{if(!queries.has(normalizePhrase_(query))) queries.set(normalizePhrase_(query),{query});});
+    queries.forEach((v,k)=>{
+      const ev=reviewEvidence_(path,k,byPair,pro,reviewDay_(today,-34),today);
+      const p=ev.conflict?null:ev.sample?ev.sample.position:v.position;
+      const zone=reviewBand_(p);
+      const topic=articleTopic_(v.query);
+      const found=reviewSection_(info,v.query);
+      const action=state?'Проверить URL':ev.conflict?'Проверить расхождение':hold?'Наблюдать без повторной правки':
+        technical?'Проверить индекс и URL':p>0 && p<=5?'Защитить ответ':!p?'Проверить спрос и индекс':found?'Уточнить раздел': 'Сверить интент и необходимость H2';
+      intents.push([reg.url,v.query,topic,p?round2_(p):'',zone,ev.sample||ev.conflict||v.impressions?ev.status:'Нет данных',
+        blankIfNull_(v.impressions),blankIfNull_(v.clicks),blankIfNull_(v.demand),found,action,reviewAdvice_(zone),ev.alternatives.join(' | '),
+        ev.samples.map(s=>[s.date,s.region,s.device,s.position||'не найден',s.depth||''].join(' ')).join(' | ')]);
+    });
+  });
+  const chosen=reviewRotate_(cards,ctx.week);
+  chosen.forEach(c=>{c.plan[1]=c.row[0];c.plan[31]=ctx.week;});
+  cards.forEach(c=>{if(c.info.last) c.plan[23]=reviewDay_(c.info.last,28);});
+  cards.forEach(c=>{
+    if(c.info.prior===ctx.week && !c.row[0]) c.info.saved[2]='';
+  });
+  ctx.sh.getRange(2,28,ctx.extra.length,6).setValues(ctx.extra.map(r=>r.slice(1)));
+  const sort=(a,b)=>(a||999)-(b||999);
+  priorities.sort((a,b)=>sort(a[0],b[0]));
+  plans.sort((a,b)=>sort(a[1],b[1]));
+  reviewSheet_(ss,'План статей',['URL','Неделя, место','Основная фраза','Дополнительные фразы','Фокус разбора','Задача читателя','Позиция фокуса','Диапазон','Источник','Условия замеров','7 дней, было / стало','28 дней, было / стало','Защитить ТОП-5','Запросы вне ТОП-5','Спрос Вебмастера','Потенциал кликов','Сигналы','Решение','Что проверить и изменить','Возможные доноры ссылок','Конкуренты','Пробел в ответе','Разбор редактором','Плановая проверка','Контроль правки','Полнота','Происхождение фразы','Первая публикация','Изменено в HTML','Версия замечена','Версия в поиске','Последнее назначение','Сезонность'],plans);
+  reviewSheet_(ss,'Разбор запросов',['URL','Запрос','Интент, гипотеза','Позиция','Диапазон','Источник','Показы запроса','Клики запроса','Спрос','Похожий раздел','Решение','Метод проверки','Другие URL','Замеры по условиям'],intents);
+  reviewSheet_(ss,'Срочные проверки',['URL','Сигнал','7 дней, было / стало','Статус HTML','Версия в поиске','Действие','Дата анализа'],urgent);
+}
+
+function reviewSection_(info,query) {
+  if(!info || !info.sections) return '';
+  const tokens=reviewTokens_(query), topic=articleTopic_(query);
+  const hits=info.sections.filter(s=>s.topic===topic).map(s=>[reviewSimilarity_(tokens,s.tokens),s.text]).sort((a,b)=>b[0]-a[0]);
+  return hits.length && hits[0][0]>=0.48 ? hits[0][1] : '';
+}
+
+function reviewOutside_(ss) {
+  const sh=reviewSheet_(ss,'Внешний спрос',['Запрос','Частотность','Источник','Дата','Регион','Целевой URL','Конкуренты ТОП-10','Пробел в ответе','Сезонность','Проверка интента','Устройство','ТОП-10 основной фразы']);
+  const map=new Map();
+  try {
+    const ws=SpreadsheetApp.openById('1cd_7zAU0UdCV-M0wN3Rzh_IZ79Xp5FWH9plzR0sKNd0');
+    const settings=ws.getSheetByName('Настройки');
+    const keys=settings.getRange(1,1,settings.getLastRow(),1).getValues().map(r=>r[0]);
+    const read=k=>keys.includes(k)?settings.getRange(keys.indexOf(k)+1,2).getValue():'';
+    const region=read('REGION'),date=articleDay_(read('LAST_RUN'),moscowDate_());
+    const archive=readReviewRows_(ws.getSheetByName('Использованные темы'),2);
+    map.history=new Map(archive.map(r=>[normalizePhrase_(r[0]),r[1]]));
+    if(region && date) readReviewRows_(ws.getSheetByName('Кандидаты'),7).forEach(r=>{
+      const k=normalizePhrase_(r[2]);
+      if(k && Number(r[5])>0) map.set(k,{query:r[2],count:Number(r[5]),region,date,source:r[6]||'Wordstat SEO',url:'',competitors:'',gap:'',season:''});
+    });
+    sh.getRange(1,1).setNote('Wordstat SEO. Дата последнего сбора '+date+'. Запросов с частотностью '+map.size+'. Исторических решений '+archive.length+'.');
+  } catch(e) { sh.getRange(1,1).setNote('Wordstat SEO недоступен. Используются введённые данные. '+e.message); }
+  readReviewRows_(sh,12).forEach(([query,count,source,date,region,url,competitors,gap,season,verdict,device,main])=>{
+    const key=normalizePhrase_(query);
+    if(!key || !source || !region || !articleDay_(date,moscowDate_()) || count==='' || !(Number(count)>=0)) return;
+    const links=s=>unique_(String(s).split(/[\s|]+/).filter(v=>/^https?:\/\//.test(v))).slice(0,10);
+    const urls=links(competitors), primary=links(main);
+    const overlap=urls.filter(u=>primary.includes(u)).length;
+    const verified=urls.length===10 && primary.length===10 && device && normalizeDateText_(date)>=reviewDay_(moscowDate_(),-35);
+    const record={query,count:Number(count),source,date,region,url,competitors,gap,season,verdict,device,verified,overlap};
+    if(!map.has(key) || normalizeDateText_(date)>normalizeDateText_(map.get(key).date)) map.set(key,record);
+  });
+  return map;
+}
+
+function reviewCandidates_(rows,o) {
+  const ctx=o.review;
+  const seen=new Set(), output=[];
+  ctx.external.forEach((v,k)=>{
+    if(v.count>0 && !rows.some(r=>normalizePhrase_(r[3])===k)) rows.push(['Средний','Внешний спрос',v.url,v.query,v.query,1,'','','','','',o.queryCoverageDays,'','','','']);
+  });
+  rows.forEach(row=>{
+    const key=normalizePhrase_(row[3]), path=canonicalPath_(row[2]);
+    const info=ctx.byPath.get(path);
+    if(info && info.state) return;
+    const topic=articleTopic_(key), tokens=reviewTokens_(key);
+    const signature=topic+'|'+tokens.slice().sort().join(' ');
+    if(seen.has(signature)) return;
+    seen.add(signature);
+    const ext=ctx.external.get(key);
+    const hits=ctx.docs.map(d=>[reviewSimilarity_(tokens,d.tokens),d]).sort((a,b)=>b[0]-a[0]);
+    const owner=hits.find(x=>x[0]>=0.65 && x[1].path!==path);
+    const section=reviewSection_(info,key);
+    const alternate=ctx.docs.find(d=>d.path!==path && reviewSection_(d,key));
+    const other=alternate || (owner && owner[1]);
+    const previous=ctx.external.history && ctx.external.history.get(key);
+    const separate=ext && ext.count>0 && ext.verified && ext.overlap<=3 && ext.verdict==='Самостоятельный' && ext.gap && !/Уже есть|Не использовать|Объединено/.test(previous||'');
+    row[12]=section?'Уточнить существующий раздел':other?'Проверить соседнюю страницу':
+      ext && ext.verified && (ext.overlap>=6 || ext.verdict==='Совпадает')?'Усилить текущую статью':
+      separate?'Новая статья после редакционной проверки':'Проверить спрос и интент';
+    row[13]=section?'Сверить раздел «'+section+'» с ТОП-10. Не создавать дубль.':
+      other?'Сверить назначение '+other.reg.url+' и внутренние ссылки. Один замер не доказывает конфликт.':
+      separate?'Проверить самостоятельный ответ: '+ext.gap:
+      'Сравнить две выдачи Яндекса в одном регионе. При общей задаче дополнить H2, при отдельной проверить спрос и все URL.';
+    row[14]=topic+'. '+(ext?ext.source+', '+ext.region+', '+normalizeDateText_(ext.date)+', частотность '+ext.count+
+      (ext.verified?', общих URL '+ext.overlap+'/10':''):'Нет внешней проверки')+'. Покрытие запросов '+o.queryCoverageDays+'/28.';
+    row[15]=(previous?'Ранее в Wordstat SEO: '+previous+'. ':'')+'Проверить связанные темы и посадочные страницы до создания. '+(ext?String(ext.competitors):'');
+    output.push(row);
+  });
+  return output;
+}
+
+function reviewQueryHistory_(ss,first) {
+  const sh=ss.getSheetByName(SEO_CFG.SHEETS.QUERY_DAILY);
+  const latest=new Map();
+  const size=sh.getLastRow();
+  for(let offset=2;offset<=size;offset+=12000) sh.getRange(offset,1,Math.min(12000,size-offset+1),8).getValues().forEach(r=>{
+    const d=normalizeDateText_(r[0]), p=canonicalPath_(r[2]);
+    if(!d || !r[1] || !r[2] || d<(first.get(p)||'')) return;
+    const k=queryDailyKey_(d,r[1],r[2]);
+    const old=latest.get(k);
+    if(!old || r[7]>=old[7]) latest.set(k,r);
+  });
+  const result=[];
+  latest.forEach(r=>{if(Number(r[3])>0 || Number(r[4])>0 || Number(r[6])>0) result.push(r);});
+  return result;
+}
+
+function reviewChanges_(journal) {
+  return journal.map(c=>{
+    if(c.localPending || !c.liveVersion) return c;
+    const exact=c.publicationDate && c.recrawlDate && c.recrawlDate>=c.publicationDate;
+    if(exact) return c;
+    const pub=c.publicationDate||c.liveVersion;
+    return Object.assign({},c,{publicationDate:pub,recrawlDate:c.searchVersion>=pub?c.searchVersion:'',
+      estimated:true,exactPublication:c.publicationDate});
+  });
+}
+
+function reviewImpact_(ss, effect, daily, queries, o) {
+  const end=o.periods.current.end;
+  const days=new Map(), metrics=new Map(), keywords=new Map(), baseline=new Map();
+  const full=new Set(readReviewRows_(ss.getSheetByName('Покрытие запросов'),2).filter(r=>r[1]==='Полная загрузка' && !o.analyticsTruncated).map(r=>normalizeDateText_(r[0])));
+  daily.forEach(r=>{
+    const d=normalizeDateText_(r[0]),path=canonicalPath_(r[4]);
+    if(!d || r[5]==='' || r[6]==='') return;
+    if(!days.has(path)) days.set(path,new Map());
+    days.get(path).set(d,[Number(r[5]),Number(r[6])]);
+  });
+  queries.forEach(r=>{
+    const path=canonicalPath_(r[2]);
+    if(!keywords.has(path)) keywords.set(path,[]);
+    if(Number(r[3])>0) keywords.get(path).push([normalizeDateText_(r[0]),normalizePhrase_(r[1]),Number(r[3]),toNumberOrNull_(r[5])]);
+  });
+  readReviewRows_(ss.getSheetByName('История Метрики'),17).forEach(r=>{
+    if(r[16]!=='' && r[16]!=null) metrics.set(canonicalPath_(r[5])+'|'+r[1],r[16]);
+  });
+  const calc=(path,from,to)=>{
+    if(!from || !to || to>end) return null;
+    const list=dateRange_(from,to), map=days.get(path);
+    if(list.length!==28 || !map || !list.every(d=>map.has(d))) return null;
+    const imp=list.reduce((s,d)=>s+map.get(d)[0],0), clicks=list.reduce((s,d)=>s+map.get(d)[1],0);
+    const q=new Map(), complete=list.every(d=>full.has(d));
+    if(complete) (keywords.get(path)||[]).forEach(([d,k,n,p])=>{
+      if(d<from || d>to || !(p>=1)) return;
+      const v=q.get(k)||[0,0];v[0]+=n;v[1]+=p*n;q.set(k,v);
+    });
+    const pos=new Map();q.forEach(([n,w],k)=>pos.set(k,w/n));
+    return {imp,clicks,ctr:imp?round2_(clicks*100/imp):'',pos,complete,goals:metrics.get(path+'|'+from+' - '+to)};
+  };
+  effect.forEach(row=>{
+    const path=canonicalPath_(row[0]), a=calc(path,row[6],row[7]);
+    const b=/ещё одна правка/.test(row[10])?null:calc(path,row[8],row[9]);
+    const k=normalizePhrase_(row[3]);
+    const field=(v,name)=>v && v[name]!=null?v[name]:'';
+    const top=(v,n)=>v && v.complete?Array.from(v.pos.values()).filter(p=>p<=n).length:'';
+    const diff=(v,w)=>v && w && v.complete && w.complete?Array.from(v.pos.keys()).filter(q=>!w.pos.has(q)).join(' | ').slice(0,35000):'';
+    const fixed=v=>v && v.pos.has(k)?round2_(v.pos.get(k)):'';
+    const pivot=row[6]+'|'+row[8];
+    if(a && b && !baseline.has(pivot)){
+      let x=0,y=0;
+      const dates=dateRange_(row[6],row[7]).concat(dateRange_(row[8],row[9]));
+      o.review.docs.forEach(doc=>{
+        const m=days.get(doc.path);
+        if(m && dates.every(d=>m.has(d))) dates.forEach((d,i)=>{if(i<28)x+=m.get(d)[1];else y+=m.get(d)[1];});
+      });
+      baseline.set(pivot,[x,y]);
+    }
+    const [x,y]=baseline.get(pivot)||[0,0];
+    const blog=a && b && x>a.clicks?round2_(100*((y-b.clicks)/(x-a.clicks)-1)):'';
+    const delta=a && b && a.clicks?round2_(100*(b.clicks/a.clicks-1)):'';
+    row.push(field(a,'imp'),field(b,'imp'),field(a,'ctr'),field(b,'ctr'),fixed(a),fixed(b),
+      top(a,5),top(b,5),top(a,10),top(b,10),top(a,20),top(b,20),diff(b,a),diff(a,b),
+      field(a,'goals'),field(b,'goals'),delta,blog,delta!=='' && blog!==''?round2_(delta-blog):'',
+      a&&b?(a.complete&&b.complete?'Окна URL и запросов полные. Привязка запросов ориентировочная':'Полные окна URL, запросы неполные'):'Нет двух полных окон URL');
+  });
+}
+
+function reviewProSet_(ss) {
+  const paths=getProPriorityPaths_();
+  if(!ss || !ss.getSheetByName) return paths;
+  const rows=readReviewRows_(ss.getSheetByName('SEO-приоритеты'),24);
+  rows.filter(r=>r[0] || /распределение|Сверить источники/.test(r[4])).forEach(r=>paths.add(canonicalPath_(r[3])));
+  rows.filter(r=>/Наблюдение/.test(r[4])).sort((a,b)=>Number(b[12])-Number(a[12])).slice(0,15).forEach(r=>paths.add(canonicalPath_(r[3])));
+  return paths;
+}
+
+function articleFirstDates_(ss) {
+  const sh=ss.getSheetByName('Фразы'), first=new Map();
+  if(sh.getLastRow()>1) sh.getRange(2,6,sh.getLastRow()-1,15).getValues().forEach(r=>{
+    if(r[0] && r[14]) first.set(canonicalPath_(r[0]),normalizeDateText_(r[14]));
+  });
+  return first;
+}
+
 function onOpen() {
   try {
     ensureSettingsLayout_();
@@ -173,6 +705,7 @@ function onOpen() {
     .addItem('1. Обновить SEO-данные сейчас', 'runSeoRefresh')
     .addItem('Обновить данные Метрики', 'runMetrikaRefresh')
     .addItem('Отчёт по запросам из PRO', 'rebuildProQueryReport')
+    .addItem('Проверить Метрику и пересчитать план', 'runOrganicReview')
     .addItem('Пересчитать приоритеты и эффект', 'runSeoDecisionReport')
     .addItem('Подготовить листы версии 3.14', 'prepareV314Sheets')
     .addSeparator()
@@ -491,6 +1024,13 @@ function runWeeklySeoAudit() {
       }
     });
 
+    if (!inSearchSamplesResult.failed) {
+      try {
+        recordArticleSearchDates_(ss, inSearchSamplesResult.items || []);
+      } catch (error) {
+        console.warn('Даты версий в поиске: ' + error.message);
+      }
+    }
     const pageModels = mergePageModels_(
       registry,
       urlModelsBase,
@@ -1063,6 +1603,7 @@ function upsertUrlDailyHistory_(ss, items, registry, periods, completeFetch) {
     dates.push(isoDate_(d));
   }
   const collectedAt = nowText_();
+  const firstDates = articleFirstDates_(ss);
   const statsCache = new Map();
   const getStats = item => {
     if (!statsCache.has(item)) statsCache.set(item, dailyStatsByDate_(item));
@@ -1070,7 +1611,7 @@ function upsertUrlDailyHistory_(ss, items, registry, periods, completeFetch) {
   };
   const writeRow = (date, rawUrl, stats) => {
     const path = canonicalPath_(rawUrl);
-    if (!date || !path) return;
+    if (!date || !path || date < (firstDates.get(path)||'')) return;
     const reg = registryByPath[path];
     const imp = stats && stats.impressions != null ? stats.impressions : 0;
     const clicks = stats && stats.clicks != null ? stats.clicks : 0;
@@ -1179,7 +1720,7 @@ function ensureQueryHistorySheets_(ss) {
 }
 
 function queryDailyKey_(date, query, url) {
-  return normalizeDateText_(date) + '|' + normalizePhrase_(query) + '|' + canonicalPath_(url);
+  return normalizeDateText_(date) + '|' + normalizePhrase_(query);
 }
 
 function queryDailyFingerprint_(row) {
@@ -1303,7 +1844,7 @@ function upsertQueryDailyHistory_(ss, items, periods, completeFetch) {
   const coverageAppends = [];
   dateRange_(periods.previous.start, periods.current.end).forEach(date => {
     const count = extracted.queriesByDate[date] ? extracted.queriesByDate[date].size : 0;
-    const values = [date, completeFetch ? 'Полная загрузка' : 'Частичная загрузка', count, collectedAt];
+    const values = [date, completeFetch && count>0 ? 'Полная загрузка' : 'Частичная загрузка', count, collectedAt];
     if (coverageExisting[date]) {
       coverageUpdates.push({ rowNumber: coverageExisting[date], values: values });
     } else {
@@ -1340,12 +1881,12 @@ function buildQueryCoverageDays_(ss, endDate) {
   return Math.min(SEO_CFG.QUERY_HISTORY_DAYS, dates.size);
 }
 
-function buildQueryWindows_(ss, endDate) {
+function buildQueryWindows_(ss, endDate, sourceRows) {
   const sheet = ss.getSheetByName(SEO_CFG.SHEETS.QUERY_DAILY);
   const result = {};
   if (!sheet || sheet.getLastRow() < 2 || !endDate) return result;
   const start = isoDate_(addDays_(parseIsoDate_(endDate), 1 - SEO_CFG.QUERY_HISTORY_DAYS));
-  const rows = sheet.getRange(2, 1, sheet.getLastRow() - 1, SEO_CFG.HEADERS.QUERY_DAILY.length)
+  const rows = sourceRows || sheet.getRange(2, 1, sheet.getLastRow() - 1, SEO_CFG.HEADERS.QUERY_DAILY.length)
     .getValues();
 
   rows.forEach(row => {
@@ -1435,12 +1976,12 @@ function buildQueryWindowModels_(queryWindows, registryByPath) {
   return models.sort(compareQueryModels_);
 }
 
-function buildPageWindows_(ss, endDate) {
+function buildPageWindows_(ss, endDate, dailyRows) {
   const sheet = ss.getSheetByName(SEO_CFG.SHEETS.URL_DAILY);
   if (!sheet || sheet.getLastRow() < 2 || !endDate) return {};
   const start28 = isoDate_(addDays_(parseIsoDate_(endDate), -27));
   const start90 = isoDate_(addDays_(parseIsoDate_(endDate), -89));
-  const values = sheet.getRange(2, 1, sheet.getLastRow() - 1, SEO_CFG.HEADERS.URL_DAILY.length).getValues();
+  const values = dailyRows || sheet.getRange(2, 1, sheet.getLastRow() - 1, SEO_CFG.HEADERS.URL_DAILY.length).getValues();
   const byPath = {};
   values.forEach(row => {
     const date = normalizeDateText_(row[0]);
@@ -1603,6 +2144,131 @@ function refreshPageHistoryStatus_(ss) {
   }
 }
 
+// T:Z belong to the article registry. Journal N:O are reserved for exact event dates.
+const ARTICLE_DATE_HEADERS = [
+  'Первая публикация (HTML)', 'Последнее изменение (HTML)', 'Версия замечена на сайте',
+  'Версия в поиске Яндекса', 'Проверка HTML', 'Статус дат', 'Первая замеченная версия Яндекса после проверки'
+];
+const CHANGE_DATE_HEADERS = ['Версия на сайте (HTML)', 'Обнаружена на сайте', 'Версия Яндекса после проверки'];
+
+function articleDay_(value, today) {
+  const day = normalizeDateText_(value);
+  return day && day <= today && isoDate_(parseIsoDate_(day)) === day ? day : '';
+}
+
+function articleDateTable_(ss) {
+  const sheet = ss.getSheetByName(SEO_CFG.SHEETS.PHRASES);
+  const range = sheet.getRange(1, 20, sheet.getLastRow(), 7);
+  const rows = range.getValues();
+  if (!ARTICLE_DATE_HEADERS.every((name, i) => rows[0][i] === name)) throw new Error('Проверьте заголовки Фразы T:Z');
+  return {sheet, rows, registry: readRegistry_(ss)};
+}
+
+function recordArticleSearchDates_(ss, samples) {
+  const today = moscowDate_();
+  const versions = new Map();
+  samples.forEach(sample => {
+    if (!sample || !sample.url) return;
+    const day = articleDay_(sample.last_access, today);
+    const path = canonicalPath_(sample.url);
+    if (day && day > (versions.get(path) || '')) versions.set(path, day);
+  });
+  if (!versions.size) return;
+  const {sheet, rows, registry} = articleDateTable_(ss);
+  registry.forEach(reg => {
+    if (reg.type !== 'Статья' || !reg.enabled) return;
+    const row = rows[reg.row - 1];
+    const day = versions.get(canonicalPath_(reg.url));
+    if (day && day > normalizeDateText_(row[3])) row[3] = day;
+  });
+  if (rows.length > 1) sheet.getRange(2, 23, rows.length - 1, 1).setValues(rows.slice(1).map(row => [row[3]]));
+}
+
+function articleHtmlDates_(html, url, today) {
+  if (htmlCanonical_(html) !== url) throw new Error('Другой canonical');
+  const read = (field, property) => {
+    const json = html.match(new RegExp('"' + field + '"\\s*:\\s*"([^"]+)"'));
+    const meta = (html.match(/<meta\b[^>]*>/gi) || []).find(tag => tag.includes('"' + property + '"'));
+    const content = meta && meta.match(/\bcontent\s*=\s*["']([^"']+)/i);
+    const raw = [json && json[1], content && content[1]].filter(Boolean);
+    if (!raw.length) return '';
+    const dates = raw.map(v => articleDay_(v, today));
+    if (!dates[0] || new Set(dates).size !== 1) throw new Error('Проверить ' + field);
+    return dates[0];
+  };
+  const first = read('datePublished', 'article:published_time');
+  const modified = read('dateModified', 'article:modified_time');
+  if (!first || (modified && modified < first)) throw new Error('Проверить даты HTML');
+  return [first, modified];
+}
+
+function syncArticleDates_(ss, journal, sourceRegistry) {
+  const {sheet, rows, registry} = articleDateTable_(ss);
+  const today = moscowDate_();
+  const started = Date.now();
+  const articles = registry.filter(r => r.type === 'Статья' && /^https:\/\/naklikay\.ru\/blog\/[a-z0-9-]+\/$/.test(r.url));
+  const checked = reg => normalizeDateText_(rows[reg.row - 1][4]);
+  const source = new Map((sourceRegistry||[]).map(r=>[r.url,r]));
+  const queue = articles.filter(r => r.enabled && (checked(r) !== today || (source.get(r.url)||{}).needOutline))
+    .sort((a,b) => checked(a).localeCompare(checked(b)));
+  for (let i = 0; i < queue.length && Date.now() - started < 45000; i += 8) {
+    const batch = queue.slice(i, i + 8);
+    let responses;
+    try {
+      responses = UrlFetchApp.fetchAll(batch.map(r => ({url:r.url, followRedirects:false, muteHttpExceptions:true})));
+    } catch (error) {
+      console.warn('Пакет дат HTML: ' + error.message);
+      batch.forEach(r => { rows[r.row - 1][4] = today; rows[r.row - 1][5] = 'Ошибка сети'; });
+      continue;
+    }
+    batch.forEach((reg, n) => {
+      const row = rows[reg.row - 1];
+      row[4] = today;
+      try {
+        const response = responses[n];
+        if (response.getResponseCode() !== 200) throw new Error('HTTP ' + response.getResponseCode());
+        const html=response.getContentText('UTF-8');
+        const [first, modified] = articleHtmlDates_(html, reg.url, today);
+        const doc=source.get(reg.url);
+        if(doc){
+          doc.outline=(html.match(/<h[23]\b[^>]*>[\s\S]*?<\/h[23]>/gi)||[]).map(cleanHtmlText_).join(' | ').slice(0,30000);
+          doc.outlinks=unique_(Array.from(html.matchAll(/href=["'](?:https:\/\/naklikay\.ru)?(\/blog\/[a-z0-9-]+)\/?["'#]/gi),m=>m[1])).join(' | ').slice(0,30000);
+        }
+        if (row[0] && normalizeDateText_(row[0]) !== first) throw new Error('Изменилась первая публикация');
+        if (modified < normalizeDateText_(row[1])) throw new Error('Дата изменения стала раньше');
+        if (!row[2] || modified !== normalizeDateText_(row[1])) {
+          row[2] = today;
+          row[6] = '';
+        }
+        row[0] = first;
+        row[1] = modified;
+        row[5] = modified ? 'HTML проверен' : 'Нет dateModified';
+      } catch (error) {
+        row[5] = error.message;
+      }
+    });
+  }
+  const log = ss.getSheetByName('Журнал усилений');
+  const links = log.getRange(1, 16, log.getLastRow(), 3).getValues();
+  if (!CHANGE_DATE_HEADERS.every((h,i) => links[0][i] === h)) throw new Error('Проверьте заголовки журнала P:R');
+  articles.forEach(reg => {
+    const row = rows[reg.row - 1];
+    const seen = normalizeDateText_(row[2]);
+    const version = normalizeDateText_(row[3]);
+    if (seen && version > seen && !row[6]) row[6] = version;
+    if (!reg.enabled || row[5] !== 'HTML проверен' || !seen) return;
+    const change = findLatestEnhancement_(journal, reg.url, today);
+    const modified = normalizeDateText_(row[1]);
+    if (!change || change.url !== reg.url || modified < change.date) return;
+    links[change.row - 1] = [modified, seen, row[6]];
+    change.liveVersion = modified;
+    change.localPending = false;
+    change.searchVersion = normalizeDateText_(row[6]);
+  });
+  if (rows.length > 1) sheet.getRange(2, 20, rows.length - 1, 7).setValues(rows.slice(1));
+  if (links.length > 1) log.getRange(2, 16, links.length - 1, 3).setValues(links.slice(1));
+}
+
 function readEnhancementIndex_(ss) {
   const sheet = ss.getSheetByName('Журнал усилений');
   if (!sheet || sheet.getLastRow() < 2) return [];
@@ -1635,7 +2301,11 @@ function readEnhancementIndex_(ss) {
       ? normalizeDateText_(row[publicationIndex])
       : '';
     const pendingText = (description + ' ' + result).toLowerCase();
-    const localPending = !explicitPublication && (
+    const liveVersion = normalizeDateText_(row[indexOf('Версия на сайте (HTML)')]);
+    const seen = normalizeDateText_(row[indexOf('Обнаружена на сайте')]);
+    const searchVersion = normalizeDateText_(row[indexOf('Версия Яндекса после проверки')]);
+    const matched = Boolean(liveVersion && liveVersion >= date && seen >= liveVersion);
+    const localPending = !matched && !explicitPublication && (
       /локальн/.test(pendingText) ||
       /ожида.{0,50}(загруз|публикац)|не (загружен|опубликован)|публикац.{0,50}не подтвержд/.test(pendingText)
     );
@@ -1652,6 +2322,8 @@ function readEnhancementIndex_(ss) {
         : '',
       publicationDate: explicitPublication,
       recrawlDate: recrawlIndex >= 0 ? normalizeDateText_(row[recrawlIndex]) : '',
+      liveVersion: matched ? liveVersion : '',
+      searchVersion: matched && searchVersion > seen ? searchVersion : '',
       localPending: localPending
     };
   }).filter(item => item.url && item.date);
@@ -1677,6 +2349,7 @@ function proCoverageKey_(date, path) {
 
 function readProCoverage_(ss) {
   const known = new Set();
+  const epoch = Date.parse(getSetting_('PRO_COVERAGE_VERIFIED_FROM') || '');
   const coverage = ss.getSheetByName(SEO_CFG.SHEETS.PRO_COVERAGE);
   if (coverage && coverage.getLastRow() > 1) {
     const values = coverage.getRange(2, 1, coverage.getLastRow() - 1, 3).getValues();
@@ -1684,7 +2357,7 @@ function readProCoverage_(ss) {
       const date = normalizeDateText_(row[0]);
       const path = canonicalPath_(row[1]);
       const loadedAt = row[2] instanceof Date ? row[2].getTime() : Date.parse(String(row[2] || ''));
-      if (date && path && Number.isFinite(loadedAt)) {
+      if (date && path && Number.isFinite(loadedAt) && Number.isFinite(epoch) && loadedAt >= epoch) {
         known.add(proCoverageKey_(date, path));
       }
     });
@@ -1704,7 +2377,7 @@ function planProHistoryBatch_(ss, registry, availableDates, remaining) {
   const days = Math.max(1, Math.min(90, Number(SEO_CFG.PRO_HISTORY_DAYS) || 28));
   const recentDates = availableDates.slice(-days).sort();
   const known = readProCoverage_(ss);
-  const priorityPaths = getProPriorityPaths_();
+  const priorityPaths = reviewProSet_(ss);
   const byPath = {};
   (registry || []).filter(item => item.enabled)
     .forEach(item => {
@@ -1733,7 +2406,9 @@ function planProHistoryBatch_(ss, registry, availableDates, remaining) {
       Number(b.commercial) - Number(a.commercial) ||
       a.path.localeCompare(b.path)
     );
-    return { dates: [date], paths: candidates.slice(0, limit).map(item => item.apiPath) };
+    const head=candidates.slice(0, Math.floor(limit*0.35));
+    const rest=candidates.slice(head.length).sort((a,b)=>a.covered-b.covered || Number(a.commercial)-Number(b.commercial) || a.path.localeCompare(b.path));
+    return { dates: [date], paths: head.concat(rest).slice(0, limit).map(item => item.apiPath) };
   }
   return null;
 }
@@ -1946,6 +2621,10 @@ function pollProAndRefresh_() {
       return state;
     }
 
+    if (state === 'EMPTY') {
+      markRunStage_('Частично','Пустой PRO. Остальные источники сохранены',100);
+      return state;
+    }
     if (state === 'SUCCESS') {
       setSetting_('LAST_PRO_ERROR', '');
       deleteTriggersByHandler_('runProFollowUp');
@@ -2172,7 +2851,14 @@ function processPendingProExport_(ss, token, access) {
     registryByPath[canonicalPath_(item.url)] = item;
   });
 
-  const rows = parseProReport_(response.getBlob(), pendingDate, registryByPath);
+  let rows;
+  try { rows = parseProReport_(response.getBlob(), pendingDate, registryByPath); }
+  catch (error) {
+    if (!/пустой|пустой архив/i.test(error.message)) throw error;
+    const reason='Пустой ответ PRO за '+pendingDate+'. Покрытие не засчитано.';
+    setSettingsBatch_({PRO_PENDING_TASK_ID:'',PRO_PENDING_DATE:'',PRO_PENDING_PATHS:'',PRO_PENDING_NEXT_CURSOR:'',PRO_PENDING_BATCH_SIZE:'',PRO_PENDING_TOTAL_URLS:'',PRO_PENDING_CYCLE_COMPLETED:'', PRO_STATUS:'EMPTY',PRO_STATUS_MESSAGE:reason,LAST_PRO_ERROR:reason},false);
+    return 'EMPTY';
+  }
   ensureProHistorySheets_();
   appendProRows_(ss, rows);
   const completedPaths = String(getSetting_('PRO_PENDING_PATHS') || '')
@@ -3197,9 +3883,6 @@ function buildOpportunityRows_(queryModels, registry, windows, journal, periods,
     const w28 = window ? window[28] : emptyDailyWindow_(28);
     const change = findLatestEnhancement_(journal || [], url, observationDate);
     const publicationDate = change ? change.publicationDate : '';
-    const ageDays = publicationDate
-      ? Math.floor((parseIsoDate_(periods.current.end).getTime() - parseIsoDate_(publicationDate).getTime()) / 86400000)
-      : null;
     const controlDate = seoControlDate_(change);
     const normalSignal = impressions >= SEO_CFG.OPPORTUNITY_MIN_IMPRESSIONS &&
       models.length >= SEO_CFG.OPPORTUNITY_MIN_QUERIES;
@@ -3214,8 +3897,7 @@ function buildOpportunityRows_(queryModels, registry, windows, journal, periods,
       status = 'Не оценивать: ждёт публикации';
     } else if (hasUnconfirmedSeoPublication_(change, periods.current.end)) {
       status = 'Проверить дату публикации';
-    } else if (publicationDate && (ageDays < SEO_CFG.OPPORTUNITY_COOLDOWN_DAYS ||
-        !change.recrawlDate || change.recrawlDate < publicationDate || controlDate > periods.current.end)) {
+    } else if (articleUnderObservation_(change, periods.current.end)) {
       status = 'Наблюдение после усиления';
     } else if (analyticsTruncated) {
       status = 'Предварительный кандидат: неполный API';
@@ -3279,11 +3961,22 @@ function buildOpportunityRows_(queryModels, registry, windows, journal, periods,
 }
 
 function hasUnconfirmedSeoPublication_(change, end) {
-  return Boolean(change && !change.publicationDate && !change.localPending &&
+  return Boolean(change && !change.liveVersion && !change.publicationDate && !change.localPending &&
     change.date >= isoDate_(addDays_(parseIsoDate_(end), 1 - SEO_CFG.OPPORTUNITY_COOLDOWN_DAYS)));
 }
 
+function articleUnderObservation_(change, end) {
+  if (!change || !(change.liveVersion || change.publicationDate)) return false;
+  const control = seoControlDate_(change);
+  return !control || control > end;
+}
+
 function seoControlDate_(change) {
+  if (change && change.liveVersion && (!change.publicationDate || !change.recrawlDate || change.recrawlDate < change.publicationDate)) {
+    const base = [change.searchVersion, change.liveVersion, change.publicationDate].filter(Boolean).sort().pop();
+    const estimate = isoDate_(addDays_(parseIsoDate_(base), SEO_CFG.OPPORTUNITY_COOLDOWN_DAYS));
+    return change.controlDate && change.controlDate > estimate ? change.controlDate : estimate;
+  }
   if (!change || !change.publicationDate || !change.recrawlDate || change.recrawlDate < change.publicationDate) return '';
   const date = isoDate_(addDays_(parseIsoDate_(change.recrawlDate), SEO_CFG.OPPORTUNITY_COOLDOWN_DAYS));
   return change.controlDate && change.controlDate > date ? change.controlDate : date;
@@ -3293,9 +3986,13 @@ function ensureSeoDecisionSheets_(ss) {
   ['PRIORITIES', 'RANK_CHECKS', 'DIRECT_SIGNALS', 'CHANGE_EFFECT'].forEach(key => {
     const sheet = ss.getSheetByName(SEO_CFG.SHEETS[key]) || ss.insertSheet(SEO_CFG.SHEETS[key]);
     const headers = SEO_CFG.HEADERS[key];
+    if (sheet.getMaxColumns() < headers.length) sheet.insertColumnsAfter(sheet.getMaxColumns(), headers.length - sheet.getMaxColumns());
     if (sheet.getLastRow()) {
       const current = sheet.getRange(1, 1, 1, headers.length).getDisplayValues()[0];
       if (headers.every((header, index) => current[index] === header)) return;
+      if (key==='RANK_CHECKS' && !current[7] && headers.slice(0,7).every((h,i)=>h===current[i])) {
+        sheet.getRange(1,8).setValue(headers[7]); return;
+      }
       if (key === 'RANK_CHECKS' || key === 'DIRECT_SIGNALS') {
         throw new Error('Проверьте заголовки входного листа «' + SEO_CFG.SHEETS[key] + '». Данные сохранены.');
       }
@@ -3364,7 +4061,20 @@ function runSeoDecisionReport(event) {
     const start = isoDate_(addDays_(parseIsoDate_(end), 1 - SEO_CFG.QUERY_HISTORY_DAYS));
     const registry = readRegistry_(ss);
     const registryByPath = Object.fromEntries(registry.map(item => [canonicalPath_(item.url), item]));
-    const queryWindows = buildQueryWindows_(ss, end);
+    const journal = readEnhancementIndex_(ss);
+    try {
+      const registrySheet=ss.getSheetByName('Фразы');
+      if(registrySheet.getMaxColumns()<33) registrySheet.insertColumnsAfter(registrySheet.getMaxColumns(),33-registrySheet.getMaxColumns());
+      const outlines=registrySheet.getRange(1,30,registrySheet.getLastRow(),1).getValues();
+      registry.forEach(r=>{r.needOutline=!outlines[r.row-1][0];});
+      syncArticleDates_(ss, journal, registry);
+    } catch (error) {
+      console.warn('Синхронизация дат статей: ' + error.message);
+    }
+    const first=articleFirstDates_(ss);
+    const daily=seoDecisionData_(ss,'URL_DAILY').filter(r=>r[5]!=='' && r[6]!=='' && normalizeDateText_(r[0])>=(first.get(canonicalPath_(r[4]))||''));
+    const queryRows=reviewQueryHistory_(ss,first);
+    const queryWindows = buildQueryWindows_(ss, end, queryRows);
     const pageModels = seoDecisionData_(ss, 'PAGES').filter(row => row[3]).map(row => ({
       url: row[3], page: row[2], group: row[0], type: row[1],
       inSearch: row[15] === 'Нет в поиске' ? false : null
@@ -3374,13 +4084,16 @@ function runSeoDecisionReport(event) {
       registryByPath: registryByPath,
       pageModels: pageModels,
       queryWindows: queryWindows,
-      windows: buildPageWindows_(ss, end),
-      journal: readEnhancementIndex_(ss),
+      windows: buildPageWindows_(ss, end, daily),
+      journal: journal,
       periods: { current: { start: start, end: end } },
       analyticsTruncated: getSetting_('ANALYTICS_DATA_STATUS') !== 'COMPLETE' || getSetting_('DATA_QUALITY_STATUS') !== 'COMPLETE',
       queryCoverageDays: buildQueryCoverageDays_(ss, end),
       metrikaIndex: readMetrikaIndex_(ss)
     };
+    options.review=reviewRegistry_(ss,options);
+    options.review.external=reviewOutside_(ss);
+    options.review.calendar=Array.from({length:56},(_,i)=>reviewDay_(end,-i));
     writeOpportunityQueue_(ss, Object.assign({}, options, {
       queryModels: buildQueryWindowModels_(queryWindows, registryByPath)
     }));
@@ -3391,9 +4104,12 @@ function runSeoDecisionReport(event) {
     const direct = readSeoDirectSignals_(seoDecisionData_(ss, 'DIRECT_SIGNALS'), start, end);
     const proRows = seoDecisionData_(ss, 'PRO_RAW');
     const proByQuery = readSeoProEvidence_(proRows, start, end);
+    options.deepFocus=reviewDeepFocus_(options);
     const priorities = buildSeoPriorities_(options, ranks, direct, proByQuery);
-    const effect = buildSeoChangeEffect_(options.journal, registryByPath, ranks, seoDecisionData_(ss, 'URL_DAILY'), end,
+    reviewPlan_(ss,options,priorities,ranks,proByQuery,daily);
+    const effect = buildSeoChangeEffect_(reviewChanges_(journal), registryByPath, ranks, daily, end,
       readSeoProClicks_(proRows, ranks), readProCoverage_(ss));
+    reviewImpact_(ss,effect,daily,queryRows,options);
     writeRows_(ss.getSheetByName(SEO_CFG.SHEETS.PRIORITIES), SEO_CFG.HEADERS.PRIORITIES, priorities);
     writeRows_(ss.getSheetByName(SEO_CFG.SHEETS.CHANGE_EFFECT), SEO_CFG.HEADERS.CHANGE_EFFECT, effect);
     const prioritySheet = ss.getSheetByName(SEO_CFG.SHEETS.PRIORITIES);
@@ -3402,7 +4118,7 @@ function runSeoDecisionReport(event) {
     }
     setSettingsBatch_({
       LAST_ERROR: '',
-      SEO_DECISION_STATUS: 'Готово ' + nowText_(),
+      SEO_DECISION_STATUS: 'Готово 3.15 ' + nowText_(),
       SEO_DECISION_PERIOD: start + ' - ' + end,
       SEO_DECISION_INPUTS: 'Замеров: ' + ranks.size + ', сигналов Директа: ' + direct.size +
         ', URL в аудите: ' + priorities.length,
@@ -3449,8 +4165,12 @@ function readSeoRankChecks_(rows) {
     if (!date || !query || !target || !/^[1-9]\d*$/.test(region) || !/^(?:DESKTOP|MOBILE|TABLET|MOBILE_AND_TABLET)$/.test(device)) return;
     if ((String(row[3] || '').trim() && !actual) || (actual && (pos === null || pos < 1)) || (!actual && pos !== null)) return;
     const key = JSON.stringify([target, query, region, device]);
+    const depth=toNumberOrNull_(row[7]);
+    if(depth!==null && (!Number.isInteger(depth) || depth<1 || pos>depth)) return;
     if (!tracks.has(key)) tracks.set(key, { target: target, query: query, region: region, device: device, samples: new Map() });
-    tracks.get(key).samples.set(date, { date: date, actual: actual, position: pos, url: String(row[3] || '') });
+    const prev=tracks.get(key).samples.get(date);
+    const conflict=Boolean(prev && (prev.conflict || prev.actual!==actual || prev.position!==pos));
+    tracks.get(key).samples.set(date, { date, actual, position:pos, url:String(row[3]||''),depth,conflict });
   });
   return tracks;
 }
@@ -3512,28 +4232,7 @@ function seoCtrBenchmarks_(windows) {
 }
 
 function seoRankEvidence_(path, key, checks, pro, start, end) {
-  const urls = pro.get(key) || new Map();
-  const alternatives = new Map();
-  urls.forEach((value, url) => { if (url !== path) alternatives.set(url, value.url); });
-  let latest = null;
-  let visibility = '';
-  (checks.get(JSON.stringify([path, key])) || []).forEach(track => {
-    track.samples.forEach(sample => {
-      if (sample.date < start || sample.date > end) return;
-      if (!latest || sample.date > latest.date) {
-        latest = Object.assign({ region: track.region, device: track.device }, sample);
-        visibility = sample.actual === path ? 'Подтверждено замером' :
-          (sample.actual ? 'В замере другой URL' : 'Целевой URL не найден в замере');
-      }
-    });
-  });
-  if (latest && latest.actual && latest.actual !== path) alternatives.set(latest.actual, latest.url);
-  return {
-    status: visibility || (urls.has(path) ? 'Есть пара в PRO' : 'URL по подсказке Вебмастера'),
-    confirmed: latest ? latest.actual === path : urls.has(path),
-    alternatives: Array.from(alternatives.values()),
-    sample: latest
-  };
+  return reviewEvidence_(path,key,checks,pro,start,end);
 }
 
 function buildSeoPriorities_(options, ranks, direct, pro) {
@@ -3581,16 +4280,19 @@ function buildSeoPriorities_(options, ranks, direct, pro) {
     const ordered = opportunities.length ? opportunities : metrics;
     ordered.sort((a, b) => b.weighted - a.weighted || Number(b.key === mainKey) - Number(a.key === mainKey) ||
       b.item.impressions - a.item.impressions);
-    const anchor = ordered[0] || control;
+    const focus = metrics.find(m=>checksByPair.has(JSON.stringify([path,m.key])) && seoRankEvidence_(path,m.key,checksByPair,pro,reviewDay_(today,-34),today).conflict);
+    const chosenKey=options.deepFocus && options.deepFocus.get(path);
+    const mainEvidence=seoRankEvidence_(path,mainKey,checksByPair,pro,reviewDay_(today,-34),today);
+    const anchor = mainEvidence.samples.length && mainEvidence.conflict ? control :
+      focus || metrics.find(m=>m.key===chosenKey) || ordered[0] || control;
     const key = anchor ? anchor.key : mainKey;
-    const evidence = seoRankEvidence_(path, key, checksByPair, pro, start, today);
-    const measuredPosition = evidence.sample && evidence.sample.actual === path ? evidence.sample.position : null;
-    const position = measuredPosition == null ? (anchor ? anchor.item.position : null) : measuredPosition;
+    const evidence = seoRankEvidence_(path, key, checksByPair, pro, reviewDay_(today,-34), today);
+    const measuredPosition = evidence.sample && !evidence.sample.conflict && evidence.sample.actual === path ? evidence.sample.position : null;
+    const position = evidence.conflict ? null : measuredPosition == null ? (anchor ? anchor.item.position : null) : measuredPosition;
     const currentBenchmark = position == null ? null : benchmarks[seoCtrBand_(position)];
     const lowCtr = anchor && anchor.item.impressions >= 20 && currentBenchmark != null &&
       anchor.ctr < currentBenchmark * 0.65 && (!evidence.sample || seoCtrBand_(anchor.item.position) === seoCtrBand_(position));
     const commercial = Number(reg.group) === 1 || ['Главная', 'Кейс', 'Сервис'].includes(reg.type);
-    const aged = change && change.publicationDate;
     const cooldown = seoControlDate_(change);
     let decision = 'Диагностика видимости';
     let action = 'Проверить спрос, индексацию и соответствие страницы запросу.';
@@ -3611,15 +4313,17 @@ function buildSeoPriorities_(options, ranks, direct, pro) {
       decision = 'Проверить дату публикации';
       action = 'Подтвердить дату последней правки и исключить преждевременное редактирование.';
       order = 7;
-    } else if (aged && (!change.recrawlDate || change.recrawlDate < change.publicationDate || cooldown > end)) {
+    } else if (articleUnderObservation_(change, end)) {
       decision = 'Наблюдение после усиления';
-      action = 'Зафиксировать переобход и сравнить 28 дней до и после.';
+      action = change.liveVersion && !change.publicationDate
+        ? 'Версия от ' + change.liveVersion + ' есть на сайте. Контроль ориентировочный. Дата загрузки неизвестна.'
+        : 'Зафиксировать переобход и сравнить 28 дней до и после.';
       order = 8;
     } else if (page && page.inSearch === false) {
       decision = 'Проверить индексацию';
       action = 'Проверить статус в Вебмастере, HTTP, canonical и доступность для робота.';
       order = 1;
-    } else if (evidence.alternatives.length) {
+    } else if (evidence.conflict) {
       decision = 'Проверить распределение запросов';
       action = 'Сверить органическую выдачу по запросу в одном регионе и устройстве и определить целевой URL по интенту.';
       order = 1;
@@ -3662,7 +4366,7 @@ function buildSeoPriorities_(options, ranks, direct, pro) {
         anchor && anchor.benchmark !== null ? anchor.benchmark * 100 : '',
         fullEstimate ? round2_(estimate) : '', score,
         anchor && anchor.paid ? anchor.paid.leads : 'Нет данных',
-        conversion ? conversion.actions : 'Нет данных', window.days, options.queryCoverageDays,
+        conversion && conversion.actions!=null ? conversion.actions : 'Нет данных', window.days, options.queryCoverageDays,
         quality, start + ' - ' + end, cooldown
       ]
     });
@@ -3678,7 +4382,7 @@ function buildSeoPriorities_(options, ranks, direct, pro) {
 }
 
 function seoEffectWindow_(samples, target, from, to) {
-  const dates = samples.filter(sample => sample.date >= from && sample.date <= to);
+  const dates = samples.filter(sample => !sample.conflict && sample.date >= from && sample.date <= to);
   const matching = dates.filter(sample => sample.actual === target && sample.position !== null);
   return {
     days: dates.length,
@@ -3711,7 +4415,7 @@ function readSeoProClicks_(rows, ranks) {
 
 function seoEffectSummary_(rows) {
   const complete = rows.filter(row => row[10] === 'Два полных сопоставимых окна');
-  if (!complete.length) return 'Нет двух полных окон по фиксированным запросам';
+  if (!complete.length) return 'Событий с двумя окнами URL: '+new Set(rows.filter(r=>r[19]!=='' && r[20]!=='').map(r=>r[0]+'|'+r[6])).size+'. Парных замеров нет.';
   const counts = [15, 16, 17, 18].map((column, index) =>
     complete.filter(row => row[column] > row[11 + index % 2] / 2).length
   );
@@ -3736,7 +4440,7 @@ function buildSeoChangeEffect_(journal, registryByPath, ranks, dailyRows, end, p
   const output = [];
   const publishedByPath = new Map();
   journal.forEach(change => {
-    if (!change.publicationDate || change.publicationDate > end) return;
+    if (!change.publicationDate || change.publicationDate > moscowDate_()) return;
     const path = canonicalPath_(change.url);
     if (!publishedByPath.has(path)) publishedByPath.set(path, new Map());
     publishedByPath.get(path).set(change.publicationDate, change);
@@ -3771,9 +4475,9 @@ function buildSeoChangeEffect_(journal, registryByPath, ranks, dailyRows, end, p
         const before = seoEffectWindow_(samples, path, beforeStart, beforeEnd);
         const after = afterStart ? seoEffectWindow_(samples.filter(sample => sample.date <= end), path, afterStart, afterEnd) : null;
         const complete = before.days >= 2 && after && after.days === before.days && beforeClicks !== null && afterClicks !== null;
-        const status = !recrawl ? 'Нужна дата переобхода' : overlaps ? 'После публикации была ещё одна правка' :
-          !track ? 'Нет фиксированного замера до публикации' :
-          (complete ? 'Два полных сопоставимых окна' : 'Предварительно: неполные окна');
+        const status = date>end ? 'Правка позже данных Вебмастера' : !recrawl ? 'Ожидание версии в поиске' : overlaps ? 'После публикации была ещё одна правка' :
+          beforeClicks===null || afterClicks===null ? 'Предварительно: неполные окна' :
+          change.estimated ? 'Ориентировочное сравнение URL' : complete ? 'Два полных сопоставимых окна' : 'Полные окна URL без парных замеров';
         const byDay = track && proClicks && proClicks.get(JSON.stringify([path, track.query]));
         const coveredProClicks = (from, to) => {
           if (!track || !proCoverage || !from || to > end) return null;
@@ -3784,7 +4488,7 @@ function buildSeoChangeEffect_(journal, registryByPath, ranks, dailyRows, end, p
         const beforeQueryClicks = coveredProClicks(beforeStart, beforeEnd);
         const afterQueryClicks = overlaps ? null : coveredProClicks(afterStart, afterEnd);
         output.push([
-          reg.url, change.publicationDate, recrawl, track ? track.query : reg.phrase,
+          reg.url, change.estimated ? change.exactPublication || '' : change.publicationDate, change.estimated?'':recrawl, track ? track.query : reg.phrase,
           track ? track.region : '', track ? track.device : '', beforeStart, beforeEnd, afterStart, afterEnd,
           status, before.days, after ? after.days : '', before.position, after ? after.position : '',
           before.days ? before.top10 : '', after && after.days ? after.top10 : '',
@@ -3792,7 +4496,8 @@ function buildSeoChangeEffect_(journal, registryByPath, ranks, dailyRows, end, p
           blankIfNull_(beforeClicks), blankIfNull_(afterClicks),
           beforeClicks !== null && afterClicks !== null ? afterClicks - beforeClicks : '',
           blankIfNull_(beforeQueryClicks), blankIfNull_(afterQueryClicks),
-          beforeQueryClicks !== null && afterQueryClicks !== null ? afterQueryClicks - beforeQueryClicks : ''
+          beforeQueryClicks !== null && afterQueryClicks !== null ? afterQueryClicks - beforeQueryClicks : '',
+          change.estimated?'Ориентир по HTML и версии Яндекса':'Журнал',change.liveVersion||'',change.searchVersion||''
         ]);
       });
     });
@@ -3833,7 +4538,7 @@ function readMetrikaIndex_(ss) {
   };
   const sheet = ss.getSheetByName('Метрика');
   if (!sheet || sheet.getLastRow() < 2) return result;
-  if (result.status !== 'COMPLETE') return result;
+  if (!['COMPLETE','PARTIAL'].includes(result.status)) return result;
 
   const headers = sheet.getRange(1, 1, 1, sheet.getLastColumn()).getDisplayValues()[0];
   const urlIndex = headers.indexOf('URL');
@@ -3848,10 +4553,10 @@ function readMetrikaIndex_(ss) {
   const width = Math.max(urlIndex, visitsIndex, actionsIndex, statusIndex) + 1;
   sheet.getRange(2, 1, sheet.getLastRow() - 1, width).getValues().forEach(row => {
     const path = canonicalPath_(row[urlIndex]);
-    if (!path) return;
+    if (!path || row[visitsIndex]==='') return;
     result.byPath[path] = {
       visits: Number(row[visitsIndex]) || 0,
-      actions: Number(row[actionsIndex]) || 0,
+      actions: row[actionsIndex]==='' ? null : Number(row[actionsIndex]),
       status: statusIndex >= 0 ? String(row[statusIndex] || '') : ''
     };
   });
@@ -4006,9 +4711,6 @@ function buildArticleAuditRows_(options) {
     const weightedPosition = posWeight > 0 ? posWeighted / posWeight : null;
     const change = findLatestEnhancement_(options.journal || [], reg.url, observationDate);
     const publicationDate = change ? change.publicationDate : '';
-    const ageDays = publicationDate
-      ? Math.floor((parseIsoDate_(options.periods.current.end).getTime() - parseIsoDate_(publicationDate).getTime()) / 86400000)
-      : null;
     const controlDate = seoControlDate_(change);
     const metrika = options.metrikaIndex && options.metrikaIndex.byPath
       ? options.metrikaIndex.byPath[path]
@@ -4017,8 +4719,7 @@ function buildArticleAuditRows_(options) {
       enabled: reg.enabled,
       localPending: Boolean(change && change.localPending),
       publicationUnconfirmed: hasUnconfirmedSeoPublication_(change, options.periods.current.end),
-      recentChange: Boolean(publicationDate && (ageDays < SEO_CFG.OPPORTUNITY_COOLDOWN_DAYS ||
-        !change.recrawlDate || change.recrawlDate < publicationDate || controlDate > options.periods.current.end)),
+      recentChange: articleUnderObservation_(change, options.periods.current.end),
       inSearch: model.inSearch,
       impressions: w28.impressions,
       clicks: w28.clicks,
@@ -4112,13 +4813,14 @@ function querySimilarity_(a, b) {
   const normalizedB = normalizePhrase_(b);
   if (!normalizedA || !normalizedB) return 0;
   if (normalizedA === normalizedB) return 1;
+  if (articleTopic_(a)!==articleTopic_(b)) return 0;
   if (normalizedA.indexOf(normalizedB) >= 0 || normalizedB.indexOf(normalizedA) >= 0) return 0.9;
   const tokensA = queryTokens_(normalizedA);
   const tokensB = queryTokens_(normalizedB);
   if (!tokensA.length || !tokensB.length) return 0;
   const setB = new Set(tokensB);
   const intersection = unique_(tokensA.filter(token => setB.has(token))).length;
-  return intersection / Math.min(unique_(tokensA).length, unique_(tokensB).length);
+  return intersection / Math.max(unique_(tokensA).length, unique_(tokensB).length);
 }
 
 function buildNewArticleCandidateRows_(options) {
@@ -4173,7 +4875,7 @@ function buildNewArticleCandidateRows_(options) {
       return demandB - demandA || impressionsB - impressionsA;
     });
 
-    clusters.slice(0, SEO_CFG.NEW_ARTICLE_MAX_PER_PAGE).forEach(cluster => {
+    clusters.forEach(cluster => {
       const impressions = cluster.reduce((sum, item) => sum + item.impressions, 0);
       const clicks = cluster.reduce((sum, item) => sum + item.clicks, 0);
       const demand = cluster.reduce((sum, item) => sum + item.demand, 0);
@@ -4216,7 +4918,7 @@ function buildNewArticleCandidateRows_(options) {
 
 function writeNewArticleCandidates_(ss, options) {
   ensureNewArticleCandidatesSheet_(ss);
-  const rows = buildNewArticleCandidateRows_(options);
+  const rows = reviewCandidates_(buildNewArticleCandidateRows_(options),options);
   const sheet = ss.getSheetByName(SEO_CFG.SHEETS.NEW_ARTICLE_CANDIDATES);
   writeRows_(sheet, SEO_CFG.HEADERS.NEW_ARTICLE_CANDIDATES, rows);
   if (rows.length) {
@@ -5408,7 +6110,8 @@ function markRunStage_(status, stage, progress) {
 function completeRun_(stage) {
   const now = nowText_();
   const proStatus = String(getSetting_('PRO_COVERAGE_STATUS') || '');
-  const partial = !!getSetting_('LAST_PRO_ERROR') || !!getSetting_('LAST_METRIKA_ERROR') ||
+  const partial = getSetting_('METRIKA_DATA_STATUS')!=='COMPLETE' || getSetting_('PRO_STATUS')==='EMPTY' ||
+    Number(getSetting_('QUERY_COVERAGE_DAYS'))<28 || !!getSetting_('LAST_PRO_ERROR') || !!getSetting_('LAST_METRIKA_ERROR') ||
     !proStatus || /без отметок: [1-9]/.test(proStatus) || /требуют проверки/i.test(proStatus);
   setSettingsBatch_({
     RUN_STATUS: partial ? 'Частично' : 'Готово',

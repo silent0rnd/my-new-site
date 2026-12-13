@@ -211,13 +211,25 @@ function runMetrikaRefresh() {
       throw new Error('Метрика вернула выборочные данные. Отчёт и история не перезаписаны, чтобы не принять отсутствующие URL за ноль.');
     }
 
-    const goalsInfo = metrikaRefreshGoals_(token, counterId);
+    const partial=current.partial || previous.partial || long90.partial || current.limited || previous.limited || long90.limited;
+    let goalsInfo={favoriteCount:0};
+    if(!partial) goalsInfo = metrikaRefreshGoals_(token, counterId);
     const registry = metrikaReadRegistry_(ss);
     const matchedVisits = registry.reduce(function(total, reg) {
       const metrics = current.byPath[metrikaNormalizePath_(reg.url)];
       return total + (metrics ? metrics.visits : 0);
     }, 0);
     if (access.organicVisits > 0 && matchedVisits === 0) {
+      if (current.limited && !Object.keys(current.byPath).length) {
+        const period=periods.current.from+' - '+periods.current.to;
+        metrikaSetSettings_([
+          ['METRIKA_DATA_STATUS','SITE_ONLY'],
+          ['LAST_METRIKA_ERROR','Доступен только итог сайта. Яндекс не раскрыл URL за '+period+'. Предыдущий отчёт сохранён.'],
+          ['METRIKA_MATCHED_VISITS','Нет данных по URL'],
+          ['METRIKA_FILTER_STATUS',SEO_METRIKA_CFG.ORGANIC_FILTER]
+        ]);
+        return;
+      }
       throw new Error('В Метрике есть органические визиты, но URL не сопоставлены с реестром. Примеры: ' +
         Object.keys(current.byPath).slice(0, 3).join(' | '));
     }
@@ -273,6 +285,19 @@ function runMetrikaRefresh() {
       ];
     });
 
+    if(partial) rows.forEach(row=>{
+      const path=metrikaNormalizePath_(row[3]);
+      if(current.onlyVisits) [7,8,9,11,12,14,15,17].forEach(i=>row[i]='');
+      if(previous.onlyVisits) [10,11,13,14,16,17].forEach(i=>row[i]='');
+      if(current.limited && !current.byPath[path]) [4,6,7,8,9,11,12,14,15,17,18,19,24,26,28,31].forEach(i=>row[i]='');
+      if(previous.limited && !previous.byPath[path]) [5,6,10,11,13,14,16,17,25,26,29,32].forEach(i=>row[i]='');
+      if(long90.limited && !long90.byPath[path]) [20,21,27,30,33].forEach(i=>row[i]='');
+      if(current.partial) [18,19,24,28,31].forEach(i=>row[i]='');
+      if(previous.partial) [25,29,32].forEach(i=>row[i]='');
+      if(long90.partial) [21,27,30,33].forEach(i=>row[i]='');
+      if(current.partial || previous.partial) row[26]='';
+      row[22]=row[4]===''?'Нет раскрытых данных URL':'Частичный отчёт. Пропуски не равны нулю';
+    });
     rows.sort(function(a, b) {
       const ga = Number(a[0]) || 99;
       const gb = Number(b[0]) || 99;
@@ -289,7 +314,7 @@ function runMetrikaRefresh() {
       ['METRIKA_COUNTER_CHECK', access.diagnostic || ''],
       ['LAST_METRIKA_RUN', Utilities.formatDate(new Date(), SEO_METRIKA_CFG.TIMEZONE, 'dd.MM.yyyy HH:mm:ss')],
       ['LAST_METRIKA_ERROR', ''],
-      ['METRIKA_DATA_STATUS', 'COMPLETE'],
+      ['METRIKA_DATA_STATUS', partial?'PARTIAL':'COMPLETE'],
       ['METRIKA_FILTER_STATUS', SEO_METRIKA_CFG.ORGANIC_FILTER],
       ['METRIKA_SEGMENT', 'Переходы из поиска Яндекса, без роботов'],
       ['METRIKA_MATCHED_VISITS', matchedVisits]
@@ -440,15 +465,17 @@ function metrikaFetchLandingReport_(token, counterId, dateFrom, dateTo) {
   const groups = [metricNames.slice(0, 3), metricNames.slice(3, 6), metricNames.slice(6)];
   const combined = {};
   let sampled = false;
+  let partial=false, limited=false;
   let sampleShare = 1;
   let dataLag = 0;
   groups.forEach(function(metrics, groupIndex) {
     const requestMetrics = groupIndex ? [metricNames[0]].concat(metrics) : metrics;
     const request = Object.assign({}, params, {metrics: requestMetrics.join(',')});
-    const json = metrikaApiGet_(token, SEO_METRIKA_CFG.REPORT_PATH, request);
-    if (json.contains_sensitive_data) {
-      throw new Error('Метрика ограничила раскрытие данных по посадочным страницам. Отсутствующие URL нельзя считать нулевыми.');
-    }
+    let json;
+    try { json=metrikaApiGet_(token,SEO_METRIKA_CFG.REPORT_PATH,request); }
+    catch(e){ if(groupIndex!==2) throw e; partial=true; return; }
+    if(groupIndex===2 && (json.contains_sensitive_data || json.sampled || !Array.isArray(json.data) || Number(json.total_rows)>SEO_METRIKA_CFG.REPORT_LIMIT)) {partial=true;return;}
+    if (json.contains_sensitive_data) limited=true;
     if (!Array.isArray(json.data) || Number(json.total_rows || 0) > SEO_METRIKA_CFG.REPORT_LIMIT) {
       throw new Error('Метрика вернула неполный отчёт по посадочным страницам.');
     }
@@ -471,7 +498,9 @@ function metrikaFetchLandingReport_(token, counterId, dateFrom, dateTo) {
     });
   });
   const data = Object.keys(combined).map(function(path) {
-    if (combined[path].groups !== groups.length) {
+    if (combined[path].groups===2 && combined[path].metrics.length===6) partial=true;
+    else if (limited && combined[path].groups !== groups.length) return null;
+    else if (combined[path].groups !== groups.length) {
       throw new Error('Метрика вернула разные наборы URL в частях отчёта: ' + path +
         '. Выборка: ' + sampled + ', доля: ' + sampleShare);
     }
@@ -479,7 +508,7 @@ function metrikaFetchLandingReport_(token, counterId, dateFrom, dateTo) {
   });
   const byPath = {};
 
-  data.forEach(function(row) {
+  data.filter(Boolean).forEach(function(row) {
     const dim = row && row.dimensions && row.dimensions[0] ? row.dimensions[0] : {};
     const rawPath = dim.name != null ? dim.name : (dim.id != null ? dim.id : '');
     const path = metrikaNormalizePath_(rawPath);
@@ -499,8 +528,24 @@ function metrikaFetchLandingReport_(token, counterId, dateFrom, dateTo) {
     };
   });
 
+  let onlyVisits=false;
+  if(limited && !Object.keys(byPath).length){
+    const base=metrikaApiGet_(token,SEO_METRIKA_CFG.REPORT_PATH,Object.assign({},params,{metrics:'ym:s:visits'}));
+    if(!base.sampled && Array.isArray(base.data) && Number(base.total_rows||0)<=SEO_METRIKA_CFG.REPORT_LIMIT){
+      base.data.forEach(row=>{
+        const dim=row.dimensions && row.dimensions[0];
+        if(!dim || !dim.name || !row.metrics || !Number.isFinite(row.metrics[0])) return;
+        const path=metrikaNormalizePath_(dim.name);
+        if(byPath[path]) throw new Error('Дублируется URL в отчёте визитов');
+        byPath[path]=Object.assign(metrikaEmptyMetrics_(),{visits:row.metrics[0]});
+      });
+    }
+    onlyVisits=true;
+    partial=true;
+  }
   return {
-    byPath: byPath,
+    byPath: byPath, onlyVisits:onlyVisits,
+    partial:partial, limited:limited,
     sampled: sampled,
     sampleShare: sampleShare,
     dataLag: dataLag
@@ -699,12 +744,14 @@ function metrikaUpsertHistory_(ss, rows, period, snapshotDate) {
   const existing = {};
   if (lastRow > 1) {
     sh.getRange(2, 1, lastRow - 1, 6).getValues().forEach(function(row, index) {
-      const key = String(row[0] || '') + '|' + metrikaNormalizePath_(row[5]);
+      const key = (row[0] instanceof Date ? metrikaDate_(row[0]) : String(row[0] || '')) + '|' + metrikaNormalizePath_(row[5]);
       if (row[0] && row[5]) existing[key] = index + 2;
     });
   }
 
+  const updates=[], additions=[];
   rows.forEach(function(row) {
+    if(row[4]==='') return;
     const historyRow = [
       snapshotDate,
       period,
@@ -718,18 +765,22 @@ function metrikaUpsertHistory_(ss, rows, period, snapshotDate) {
       row[12],
       row[15],
       row[24],
-      row[24] && row[4] ? metrikaRound_(row[24] / row[4] * 100, 2) : 0,
+      row[24]===''?'':row[24] && row[4] ? metrikaRound_(row[24] / row[4] * 100, 2) : 0,
       row[22],
       'Яндекс Метрика: переходы из поиска Яндекса без роботов',
       row[28],
       row[31]
     ];
     const key = snapshotDate + '|' + metrikaNormalizePath_(row[3]);
-    const targetRow = existing[key] || sh.getLastRow() + 1;
-    if (targetRow > sh.getMaxRows()) sh.insertRowsAfter(sh.getMaxRows(), targetRow - sh.getMaxRows());
-    sh.getRange(targetRow, 1, 1, historyRow.length).setValues([historyRow]);
-    existing[key] = targetRow;
+    if(existing[key]){
+      if(row[31]!=='') updates.push({rowNumber:existing[key],values:historyRow});
+    } else additions.push(historyRow);
   });
+  if(updates.length) updateSheetRows_(sh,updates,width);
+  if(additions.length){
+    ensureRows_(sh,lastRow+additions.length);
+    sh.getRange(lastRow+1,1,additions.length,width).setValues(additions);
+  }
 
   const count = sh.getLastRow() - 1;
   if (count > 0) {

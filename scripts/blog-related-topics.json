@@ -2,6 +2,76 @@
   "version": 1,
   "articles": [
     {
+      "slug": "prodvizhenie-landshaftnogo-dizayna",
+      "topic": "marketing",
+      "topicLabel": "Маркетинг",
+      "tags": [
+        "economics",
+        "specialist",
+        "avito",
+        "seo",
+        "lead-generation"
+      ],
+      "intent": "instruction"
+    },
+    {
+      "slug": "prodvizhenie-ocenki-nedvizhimosti",
+      "topic": "marketing",
+      "topicLabel": "Маркетинг",
+      "tags": [
+        "economics",
+        "specialist",
+        "avito",
+        "seo",
+        "lead-generation"
+      ],
+      "intent": "strategy"
+    },
+    {
+      "slug": "prodvizhenie-goncharnoy-masterskoy",
+      "topic": "marketing",
+      "topicLabel": "Маркетинг",
+      "tags": [
+        "economics",
+        "lead-generation"
+      ],
+      "intent": "instruction"
+    },
+    {
+      "slug": "celevaya-auditoriya-avtoyurista",
+      "topic": "legal",
+      "topicLabel": "Юридические услуги",
+      "tags": [
+        "economics",
+        "lead-generation"
+      ],
+      "intent": "strategy"
+    },
+    {
+      "slug": "prodvizhenie-graficheskogo-veb-dizaynera",
+      "topic": "budget",
+      "topicLabel": "Бюджет и стоимость",
+      "tags": [
+        "economics",
+        "search",
+        "specialist",
+        "avito",
+        "lead-generation"
+      ],
+      "intent": "instruction"
+    },
+    {
+      "slug": "prodvizhenie-keyteringa",
+      "topic": "marketing",
+      "topicLabel": "Маркетинг",
+      "tags": [
+        "economics",
+        "avito",
+        "lead-generation"
+      ],
+      "intent": "instruction"
+    },
+    {
       "slug": "kak-vybrat-podryadchika-po-reklame",
       "topic": "marketing",
       "topicLabel": "Маркетинг",

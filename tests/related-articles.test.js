@@ -178,6 +178,12 @@ test(requestedSlug ? "target article has three valid related links after the aut
       assert.deepEqual(relatedSlugs, ["prodvizhenie-arendy-spectehniki", "propushchennye-zvonki-klientov", "skvoznaya-analitika-yandex-direkt"]);
     } else if (slug === "prodvizhenie-parfyumerii") {
       assert.deepEqual(relatedSlugs, ["prodvizhenie-magazina-postelnogo-belya", "yunit-ekonomika", "ecommerce-yandex-metrika"]);
+    } else if (slug === "prodvizhenie-keyteringa") {
+      assert.deepEqual(relatedSlugs, [
+        "prodvizhenie-event-agentstva-yandex-direct",
+        "prodvizhenie-restorana-i-dostavki-edy-v-2026-godu",
+        "kvalifikaciya-lidov-v-prodazhah",
+      ]);
     } else if (slug === "prodvizhenie-studii-tancev") {
       assert.deepEqual(relatedSlugs, ["prodvizhenie-detskih-centrov-kruzhkov-sekcij", "reklama-v-yandex-kartah", "kvalifikaciya-lidov-v-prodazhah"]);
     } else if (archiveSlugs.has(slug)) {

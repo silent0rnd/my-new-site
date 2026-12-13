@@ -1,0 +1,52 @@
+const fs=require('fs'),vm=require('vm'),assert=require('assert');
+const code=fs.readFileSync('.apps-script/yandex-webmaster/Код.js','utf8'),met=fs.readFileSync('.apps-script/yandex-webmaster/metrica.js','utf8');
+vm.runInNewContext(code+'\n'+met+'\n'+checks.toString()+'\nchecks()', {assert,console,Utilities:{formatDate:d=>d.toISOString().slice(0,10)}});
+function checks(){
+moscowDate_=()=>'2026-12-13';
+const path='/blog/test',url='https://naklikay.ru/blog/test/',reg={url,row:2,type:'Статья',phrase:'продвижение',page:'Продвижение',enabled:true,group:2},query=reg.phrase;
+const defaults={registry:[reg],periods:{current:{start:'2026-11-11',end:'2026-12-08'}},windows:{},pageModels:[],journal:[],metrikaIndex:{byPath:{}},queryCoverageDays:14,queryWindows:{[path]:{[query]:{query,position:5,impressions:25,clicks:2,demand:100}}}};
+const nohit=['2026-12-12',query,url,'',213,'DESKTOP','',100],hit=['2026-12-12',query,url,url,213,'MOBILE',8,100];
+for(const samples of [[nohit],[hit,nohit],[hit,hit.slice(0,6).concat([18,100])]]){
+ const row=buildSeoPriorities_(defaults,readSeoRankChecks_(samples),new Map(),new Map())[0];
+ assert(!row[4].includes('ТОП-5')); assert(!row[15]);
+}
+assert.equal(reviewBand_(101),'100+');assert.equal(reviewBand_(null),'Нет позиции');
+assert.equal(queryDailyKey_('2026-12-01',query,'/a'),queryDailyKey_('2026-12-01',query,'/b'));
+assert.equal(querySimilarity_('как настроить директ','как отключить директ'),0);
+let cards=[1,1,1,1,2,2,3,4,5,5].map((group,i)=>({available:true,url:String(i),row:[],info:{saved:[]},group,reviewed:'',score:i}));
+const week=reviewRotate_(cards,'2026-12-07');assert.equal(week.length,7);assert.equal(week.map(c=>c.group).join(''),'1122345');
+week.forEach(c=>c.reviewed='2026-12-07');assert(reviewRotate_(cards,'2026-12-14').some(c=>!week.includes(c)));
+const change={date:'2026-11-01',url,publicationDate:'2026-11-01',recrawlDate:'2026-11-03'};
+const daily=Array.from({length:64},(_,i)=>[reviewDay_('2026-10-04',i),'','','',url,10,1]);
+let effect=buildSeoChangeEffect_([change],{[path]:reg},new Map(),daily,'2026-12-08',new Map(),new Set());
+assert.equal(effect[0][19],28);assert.equal(effect[0][20],28);assert(effect[0][10].includes('Полные окна URL'));
+const ss={getSheetByName:()=>null};const options=Object.assign({},defaults,{review:{docs:[]}});reviewImpact_(ss,effect,daily,[],options);
+assert.equal(effect[0].length,SEO_CFG.HEADERS.CHANGE_EFFECT.length);assert.equal(effect[0][28],280);
+const estimate=reviewChanges_([{url,liveVersion:'2026-11-01',searchVersion:'2026-11-03'}]);
+effect=buildSeoChangeEffect_(estimate,{[path]:reg},new Map(),daily,'2026-12-08',new Map(),new Set());assert(!effect[0][1]&&!effect[0][2]);assert(effect[0][10].includes('Ориентировочное'));
+let saved=[],meta=['2026-08-01','2026-12-01','','','','HTML проверен'],info={reg,path,meta,saved,state:'',first:meta[0],last:'',prior:'',tokens:[],sections:[]};
+options.review={sh:{getRange:()=>({setValues(){}})},extra:[saved],today:moscowDate_(),week:'2026-12-07',byPath:new Map([[path,info]]),docs:[info],external:new Map(),calendar:Array.from({length:56},(_,i)=>reviewDay_('2026-12-08',-i))};
+reviewSheet_=(ss,name,headers,rows)=>rows.forEach(row=>assert.equal(row.length,headers.length,name));
+const ranks=readSeoRankChecks_([nohit]),prio=buildSeoPriorities_(options,ranks,new Map(),new Map());
+reviewPlan_(ss,options,prio,ranks,new Map(),daily);assert.equal(prio[0][4],'Сверить источники');
+metrikaApiGet_=(t,p,params)=>({contains_sensitive_data:params.metrics.includes('goal'),data:[{dimensions:[{name:'/blog/test/'}],metrics:params.metrics.split(',').map(()=>2)}]});
+const m=metrikaFetchLandingReport_('test',1,'2026-11-01','2026-11-28');assert(m.partial);assert.equal(Object.values(m.byPath)[0].visits,2);
+metrikaApiGet_=()=>({contains_sensitive_data:true,data:[],total_rows:0});
+const limited=metrikaFetchLandingReport_('test',1,'2026-11-01','2026-11-28');
+assert(limited.limited && limited.onlyVisits && !Object.keys(limited.byPath).length);
+const late=buildSeoChangeEffect_([{url,publicationDate:'2026-12-10'}],{[path]:reg},new Map(),daily,'2026-12-08',new Map(),new Set());
+assert.equal(late[0][10],'Правка позже данных Вебмастера');assert.equal(late[0][21],'');
+const far=readSeoRankChecks_([hit.slice(0,6).concat([99,100])]);
+const farRows=buildSeoPriorities_(options,far,new Map(),new Map());
+reviewPlan_(ss,options,farRows,far,new Map(),daily);
+assert.equal(farRows[0][4],'Сверить источники');
+const unverified={date:'2026-12-09',liveVersion:'2026-12-09',url,localPending:false};
+assert(articleUnderObservation_(unverified,'2026-12-10'));
+assert(!articleUnderObservation_(unverified,'2027-01-10'));
+const previousVersion={url,publicationDate:'2026-10-25',recrawlDate:'2026-10-26'};
+const overlap=buildSeoChangeEffect_([previousVersion,change],{[path]:reg},new Map(),daily,'2026-12-08',new Map(),new Set());
+assert(overlap.some(r=>r[10].includes('ещё одна правка') && r[20]===''));
+const terms=reviewTokens_('Сколько стоит продвижение в Яндекс Картах');
+assert(reviewSection_({sections:[{text:'Стоимость',topic:'Стоимость',tokens:terms}]},'стоимость продвижения на яндекс картах'));
+console.log('OK: positions, segments, rotation, deduplication, effects, plan, partial metrics');
+}
