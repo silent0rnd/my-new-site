@@ -103,7 +103,13 @@
     paragraphs.forEach((value) => {
       const paragraph = getParagraphData(value);
       const className = paragraph.emphasis === "key" ? "content-key-point" : "";
-      parent.append(createElement("p", className, paragraph.text));
+      const element = createElement("p", className, paragraph.text);
+      if (value?.blogSlug) {
+        const link = createElement("a", "", value.linkText);
+        link.href = "/blog/" + value.blogSlug + "/";
+        element.append(link, ".");
+      }
+      parent.append(element);
     });
   }
 
@@ -149,7 +155,7 @@
   }
 
   function getRelatedCases() {
-    return cases.filter((caseItem) => caseItem.category === currentCase.category && caseItem.slug !== currentCase.slug);
+    return cases.filter((caseItem) => caseItem.category === (currentCase.relatedCategory || currentCase.category) && caseItem.slug !== currentCase.slug);
   }
 
   function hasImages(images) {
@@ -542,7 +548,18 @@
       img.loading = "lazy";
       img.decoding = "async";
 
-      button.append(img);
+      const widths = images[galleryItem.index].responsiveWidths;
+      if (widths?.length) {
+        const picture = document.createElement("picture");
+        const source = document.createElement("source");
+        source.type = "image/webp";
+        source.srcset = widths.map((w) => galleryItem.image.replace(/\.[^.]+$/, "-" + w + ".webp") + " " + w + "w").join(", ");
+        source.sizes = "(max-width: 720px) calc(100vw - 36px), 860px";
+        picture.append(source, img);
+        button.append(picture);
+      } else {
+        button.append(img);
+      }
       figure.append(button);
       stage.append(figure);
 

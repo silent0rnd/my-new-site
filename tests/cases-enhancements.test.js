@@ -9,7 +9,7 @@ vm.createContext(sandbox);
 vm.runInContext(fs.readFileSync(path.join(root, "cases-data.js"), "utf8"), sandbox);
 
 const cases = sandbox.window.siteCases;
-assert.strictEqual(cases.length, 44, "Expected all 44 cases");
+assert.strictEqual(cases.length, 45, "Expected all 45 cases");
 const casePageScript = fs.readFileSync(path.join(root, "case-page.js"), "utf8");
 const styles = fs.readFileSync(path.join(root, "styles.css"), "utf8");
 assert.match(casePageScript, /aside\.dataset\.authorCard = "interactive"/, "Case runtime author must use the interactive card");
@@ -27,8 +27,18 @@ function sectionIllustrations(section) {
 }
 
 for (const caseItem of cases) {
-  assert.ok(caseItem.h1Title.startsWith("Продвижение") || caseItem.h1Title.startsWith("Кейс продвижения"), `${caseItem.slug}: H1 must describe promotion or identify the case`);
-  assert.ok(caseItem.intro.includes("Результат -"), `${caseItem.slug}: intro must contain the result`);
+  if (caseItem.slug === "max-podpischiki-onlayn-shkola-yandex-direct") {
+    assert.strictEqual(caseItem.category, "max");
+    assert.strictEqual(caseItem.categoryLabel, "MAX");
+    assert.strictEqual(caseItem.h1Title, "Как привлекли 3083 подписчика в MAX для онлайн-школы по лозоплетению");
+    assert.ok(caseItem.intro.includes("без лид-магнита, лендинга и приветственного поста"));
+    assert.strictEqual(caseItem.shortResult, "3083 подписчика по 90,93₽");
+    assert.strictEqual(caseItem.images.length, 4);
+    assert.strictEqual(caseItem.sections.flatMap(section => section.paragraphs).filter(p => p.blogSlug).length, 2);
+  } else {
+    assert.ok(caseItem.h1Title.startsWith("Продвижение") || caseItem.h1Title.startsWith("Кейс продвижения"), `${caseItem.slug}: H1 must describe promotion or identify the case`);
+    assert.ok(caseItem.intro.includes("Результат -"), `${caseItem.slug}: intro must contain the result`);
+  }
 
   const pagePath = path.join(root, "cases", caseItem.slug, "index.html");
   const html = fs.readFileSync(pagePath, "utf8");
@@ -39,7 +49,7 @@ for (const caseItem of cases) {
   assert.strictEqual((html.match(/data-author-card="interactive"/g) || []).length, 1, `${caseItem.slug}: case author must have one interactive card`);
   assert.ok(html.includes('class="article-author__label">Автор кейса</p>'), `${caseItem.slug}: case author label is missing`);
   assert.ok(html.includes('class="article-author__toggle article-author__fabric-tab"'), `${caseItem.slug}: case author contact toggle is missing`);
-  assert.ok(html.includes("case-page.js?v=20261125-interactive-case-author"), `${caseItem.slug}: case runtime asset version is stale`);
+  assert.ok(/case-page\.js\?v=(?:20261125-interactive-case-author|20261214-max-category)"/.test(html), `${caseItem.slug}: case runtime asset version is stale`);
   assert.ok(html.includes("styles.css?v=20261125-case-author-exact"), `${caseItem.slug}: case styles asset version is stale`);
   assert.ok(!html.includes('<section class="case-cta">'), `${caseItem.slug}: CTA block must be absent`);
   assert.ok(html.includes('class="case-gallery__caption"'), `${caseItem.slug}: visible gallery caption is missing`);
@@ -49,13 +59,13 @@ for (const caseItem of cases) {
     for (const illustration of sectionIllustrations(section)) {
       const sourcePath = path.join(root, ...illustration.src.split("/"));
       assert.ok(fs.existsSync(sourcePath), `${caseItem.slug}: illustration source is missing in section ${sectionIndex + 1}: ${illustration.src}`);
-      assert.ok(html.includes(`../../${illustration.src}`), `${caseItem.slug}: generated page does not reference illustration source in section ${sectionIndex + 1}: ${illustration.src}`);
+      assert.ok(html.includes(`src="${illustration.src.startsWith("/") ? "" : "../../"}${illustration.src}"`), `${caseItem.slug}: generated page does not reference illustration source in section ${sectionIndex + 1}: ${illustration.src}`);
 
       for (const width of illustration.responsiveWidths || []) {
         const responsiveSrc = illustration.src.replace(/\.[^.]+$/, `-${width}.webp`);
         const responsivePath = path.join(root, ...responsiveSrc.split("/"));
         assert.ok(fs.existsSync(responsivePath), `${caseItem.slug}: responsive illustration is missing in section ${sectionIndex + 1}: ${responsiveSrc}`);
-        assert.ok(html.includes(`../../${responsiveSrc} ${width}w`), `${caseItem.slug}: generated page does not reference responsive illustration in section ${sectionIndex + 1}: ${responsiveSrc}`);
+        assert.ok(html.includes(`${responsiveSrc.startsWith("/") ? "" : "../../"}${responsiveSrc} ${width}w`), `${caseItem.slug}: generated page does not reference responsive illustration in section ${sectionIndex + 1}: ${responsiveSrc}`);
       }
     }
   }

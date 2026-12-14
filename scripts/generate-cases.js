@@ -182,7 +182,8 @@ function getParagraphData(value, defaultEmphasis = "") {
 function paragraphHtml(value, defaultEmphasis = "") {
   const paragraph = getParagraphData(value, defaultEmphasis);
   const className = paragraph.emphasis === "key" ? ' class="content-key-point"' : "";
-  return `<p${className}>${esc(paragraph.text)}</p>`;
+  const link = value?.blogSlug ? `<a href="/blog/${attr(value.blogSlug)}/">${esc(value.linkText)}</a>.` : "";
+  return `<p${className}>${esc(paragraph.text)}${link}</p>`;
 }
 
 function sectionsHtml(sections = [], headingTag = "h2", decorations = {}) {
@@ -388,7 +389,7 @@ function authorHtml() {
 }
 
 function relatedHtml(caseItem, cases) {
-  const related = cases.filter((item) => item.category === caseItem.category && item.slug !== caseItem.slug);
+  const related = cases.filter((item) => item.category === (caseItem.relatedCategory || caseItem.category) && item.slug !== caseItem.slug);
   const cards = related
     .map((item) => [
       `<a class="related-card" href="../${attr(item.slug)}/" target="_blank" rel="noopener noreferrer">`,
@@ -551,8 +552,8 @@ function pageHtml(caseItem, cases) {
     <link rel="canonical" href="${pageUrl}" />
     <link rel="preload" href="../../assets/fonts/TTMasters-Regular.ttf" as="font" type="font/ttf" crossorigin />
     <link rel="stylesheet" href="../../styles.css?v=20261125-case-author-exact" />
-    <script src="../../cases-data.js?v=20261023-advokat-case" defer></script>
-    <script src="../../case-page.js?v=20261125-interactive-case-author" defer></script>
+    <script src="../../cases-data.js?v=20261214-max-category" defer></script>
+    <script src="../../case-page.js?v=20261214-max-category" defer></script>
     <script src="../../script.js?v=20260810-mobile-layout" defer></script>
     <meta property="og:type" content="article" />
 ${caseItem.dateModified ? `    <meta property="article:modified_time" content="${attr(caseItem.dateModified)}" />\n` : ""}    <meta property="og:site_name" content="${attr(author)}" />
