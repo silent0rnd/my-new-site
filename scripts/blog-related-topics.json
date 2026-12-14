@@ -2,6 +2,101 @@
   "version": 1,
   "articles": [
     {
+      "slug": "lidogeneraciya-dlya-b2b",
+      "topic": "production",
+      "topicLabel": "Производство и B2B",
+      "tags": [
+        "b2b",
+        "economics",
+        "lead-generation"
+      ],
+      "intent": "instruction"
+    },
+    {
+      "slug": "marketing-dlya-zastroyshchikov",
+      "topic": "real-estate",
+      "topicLabel": "Недвижимость",
+      "tags": [
+        "residential-real-estate",
+        "economics",
+        "automation",
+        "lead-generation"
+      ],
+      "intent": "instruction"
+    },
+    {
+      "slug": "prodvizhenie-konsaltingovyh-uslug",
+      "topic": "production",
+      "topicLabel": "Производство и B2B",
+      "tags": [
+        "b2b",
+        "economics",
+        "specialist",
+        "lead-generation"
+      ],
+      "intent": "instruction"
+    },
+    {
+      "slug": "prodvizhenie-fermerskih-produktov",
+      "topic": "marketing",
+      "topicLabel": "Маркетинг",
+      "tags": [
+        "economics",
+        "seo",
+        "lead-generation"
+      ],
+      "intent": "instruction"
+    },
+    {
+      "slug": "prodvizhenie-likvidacii-ooo",
+      "topic": "marketing",
+      "topicLabel": "Маркетинг",
+      "tags": [
+        "economics",
+        "specialist",
+        "avito",
+        "seo",
+        "lead-generation"
+      ],
+      "intent": "instruction"
+    },
+    {
+      "slug": "celevaya-auditoriya-agentstva-nedvizhimosti",
+      "topic": "real-estate",
+      "topicLabel": "Недвижимость",
+      "tags": [
+        "real-estate-agency",
+        "economics",
+        "specialist",
+        "lead-generation"
+      ],
+      "intent": "instruction"
+    },
+    {
+      "slug": "prodvizhenie-fintech-proektov",
+      "topic": "marketing",
+      "topicLabel": "Маркетинг",
+      "tags": [
+        "b2b",
+        "economics",
+        "seo",
+        "lead-generation"
+      ],
+      "intent": "instruction"
+    },
+    {
+      "slug": "prodvizhenie-digital-agentstva",
+      "topic": "marketing",
+      "topicLabel": "Маркетинг",
+      "tags": [
+        "economics",
+        "specialist",
+        "seo",
+        "lead-generation"
+      ],
+      "intent": "instruction"
+    },
+    {
       "slug": "prodvizhenie-landshaftnogo-dizayna",
       "topic": "marketing",
       "topicLabel": "Маркетинг",
