@@ -2,6 +2,29 @@
   "version": 1,
   "articles": [
     {
+      "slug": "kak-nayti-klientov-na-gruzoperevozki",
+      "topic": "budget",
+      "topicLabel": "Бюджет и стоимость",
+      "tags": [
+        "economics",
+        "search",
+        "avito",
+        "lead-generation"
+      ],
+      "intent": "instruction"
+    },
+    {
+      "slug": "prodvizhenie-platezhnyh-sistem",
+      "topic": "marketing",
+      "topicLabel": "Маркетинг",
+      "tags": [
+        "economics",
+        "campaign-setup",
+        "lead-generation"
+      ],
+      "intent": "instruction"
+    },
+    {
       "slug": "zapret-reklamy-telegram-youtube",
       "topic": "marketing",
       "topicLabel": "Маркетинг",

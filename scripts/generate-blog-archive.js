@@ -293,6 +293,7 @@ function relatedArticlesFor(article, articles) {
   }
 
   const selectedSlugs = {
+    "prodvizhenie-platezhnyh-sistem": ["prodvizhenie-fintech-proektov", "reklama-strahovyh-finansovykh-uslug", "kvalifikaciya-lidov-v-prodazhah"],
     "prodvizhenie-keyteringa": ["prodvizhenie-event-agentstva-yandex-direct", "prodvizhenie-restorana-i-dostavki-edy-v-2026-godu", "kvalifikaciya-lidov-v-prodazhah"],
     "prodvizhenie-edtech": ["kontekstnaya-reklama-dlya-onlayn-shkoly", "yandex-direct-dlya-online-shkoly", "prodvizhenie-it-kompanii-saas"],
     "prodvizhenie-krovelnyh-rabot-2027": ["reklama-stroitelnoy-kompanii", "kvalifikaciya-lidov-v-prodazhah", "kolltreking-dlya-yandeks-direkt"],

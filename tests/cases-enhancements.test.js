@@ -30,18 +30,19 @@ for (const caseItem of cases) {
   if (caseItem.slug === "max-podpischiki-onlayn-shkola-yandex-direct") {
     assert.strictEqual(caseItem.category, "max");
     assert.strictEqual(caseItem.categoryLabel, "MAX");
-    assert.strictEqual(caseItem.h1Title, "Как привлекли 3083 подписчика в MAX для онлайн-школы по лозоплетению");
+    assert.strictEqual(caseItem.h1Title, "Кейс по продвижению онлайн-школы по лозоплетению в MAX");
     assert.ok(caseItem.intro.includes("без лид-магнита, лендинга и приветственного поста"));
     assert.strictEqual(caseItem.shortResult, "3083 подписчика по 90,93₽");
     assert.strictEqual(caseItem.images.length, 4);
     assert.strictEqual(caseItem.sections.flatMap(section => section.paragraphs).filter(p => p.blogSlug).length, 2);
-  } else {
-    assert.ok(caseItem.h1Title.startsWith("Продвижение") || caseItem.h1Title.startsWith("Кейс продвижения"), `${caseItem.slug}: H1 must describe promotion or identify the case`);
-    assert.ok(caseItem.intro.includes("Результат -"), `${caseItem.slug}: intro must contain the result`);
   }
+  const prefix = caseItem.slug === "geoservices-promotion" ? "Кейсы по продвижению " : "Кейс по продвижению ";
+  assert.ok(caseItem.h1Title.startsWith(prefix), caseItem.slug);
+  assert.ok(caseItem.intro && !caseItem.intro.startsWith("Кейс") && !caseItem.intro.includes("Результат -"), caseItem.slug);
 
   const pagePath = path.join(root, "cases", caseItem.slug, "index.html");
   const html = fs.readFileSync(pagePath, "utf8");
+  assert.ok(html.includes('<p class="case-hero__lead">' + caseItem.intro + '</p>'), caseItem.slug);
   const h1 = html.match(/<h1>([^<]+)<\/h1>/)?.[1];
   assert.strictEqual(h1, caseItem.h1Title, `${caseItem.slug}: generated H1 differs from h1Title`);
   assert.ok(html.includes(`<span aria-current="page">${caseItem.title}</span>`), `${caseItem.slug}: breadcrumb must keep card title`);
@@ -97,7 +98,8 @@ for (const caseItem of cases) {
   assert.strictEqual(breadcrumbs.itemListElement[2].name, caseItem.title, `${caseItem.slug}: schema breadcrumb must keep card title`);
 }
 
-const undated = fs.readFileSync(path.join(root, "cases", "business-setup-uae-yandex-direct", "index.html"), "utf8");
-assert.ok(!undated.includes('class="case-dates"'), "Case without known dates must not invent them");
+const uae = fs.readFileSync(path.join(root, "cases", "business-setup-uae-yandex-direct", "index.html"), "utf8");
+assert.ok(uae.includes("<dt>Обновлено</dt>"), "Show the known modification date");
+assert.ok(!uae.includes("<dt>Опубликовано</dt>") && !uae.includes('"datePublished"'), "Do not invent a publication date");
 
 console.log("case SEO enhancement checks passed");

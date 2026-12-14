@@ -118,8 +118,7 @@ Assert-Match $homeJs 'function addCaseControlRays' "Case control ray decoration 
 Assert-Match $homeJs 'index < 3' "Case controls must receive three decorative rays"
 Assert-Match $css '\.case-filter:focus-visible::before,\s*\.cases-load-more:focus-visible::before \{[\s\S]*?filter:\s*drop-shadow\(0 0 1\.5px rgb\(32 32 32 / 0\.8\)\);' "Case controls must retain a visible keyboard focus state"
 Assert-Match $css '@media \(max-width: 560px\)[\s\S]*?\.case-filters \{[\s\S]*?flex-wrap:\s*wrap;[\s\S]*?overflow-x:\s*visible;' "Mobile case filters must wrap without horizontal scrolling"
-$promotionWord = -join ([char[]](0x041F, 0x0440, 0x043E, 0x0434, 0x0432, 0x0438, 0x0436, 0x0435, 0x043D, 0x0438, 0x0435))
-$casePromotionWord = -join ([char[]](0x041A, 0x0435, 0x0439, 0x0441, 0x0020, 0x043F, 0x0440, 0x043E, 0x0434, 0x0432, 0x0438, 0x0436, 0x0435, 0x043D, 0x0438, 0x044F))
+$casePromotionWord = "\u041a\u0435\u0439\u0441\u044B? \u043f\u043e\u0020\u043f\u0440\u043e\u0434\u0432\u0438\u0436\u0435\u043d\u0438\u044e "
 if ($index.IndexOf('<section class="about"') -gt $index.IndexOf('<section class="cases-showcase"')) {
   throw "About block must be above cases block"
 }
@@ -134,7 +133,7 @@ foreach ($slug in $slugs) {
   Assert-Match $page 'href="\.\./"' "Breadcrumb link to /cases/ missing $slug"
   Assert-Match $page "../../cases-data\.js" "Case data script missing $slug"
   Assert-Match $page "../../case-page\.js" "Case page script missing $slug"
-  Assert-Match $page ("<h1>(" + $promotionWord + "|" + $casePromotionWord + ")") "Case page H1 must describe the promotion or identify the case $slug"
+  Assert-Match $page ("<h1>" + $casePromotionWord) "Case H1 must start with the case prefix $slug"
   Assert-Match $page 'class="article-author case-author"' "Visible case author is missing $slug"
   Assert-NotMatch $page 'class="case-cta"' "Case CTA block must be absent $slug"
   Assert-Match $page 'https://naklikay\.ru/#maxim-miroshnikov' "Article schema must link the author entity $slug"
