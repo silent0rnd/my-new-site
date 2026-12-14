@@ -2,6 +2,28 @@
   "version": 1,
   "articles": [
     {
+      "slug": "zapret-reklamy-telegram-youtube",
+      "topic": "marketing",
+      "topicLabel": "Маркетинг",
+      "tags": [
+        "economics",
+        "telegram",
+        "lead-generation"
+      ],
+      "intent": "strategy"
+    },
+    {
+      "slug": "kak-privlech-klientov-v-salon-krasoty",
+      "topic": "local-promotion",
+      "topicLabel": "Локальное продвижение",
+      "tags": [
+        "economics",
+        "local",
+        "lead-generation"
+      ],
+      "intent": "instruction"
+    },
+    {
       "slug": "lidogeneraciya-dlya-b2b",
       "topic": "production",
       "topicLabel": "Производство и B2B",
