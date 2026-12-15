@@ -2,6 +2,77 @@
   "version": 1,
   "articles": [
     {
+      "slug": "sposoby-prodvizheniya-v-max",
+      "topic": "social-ads",
+      "topicLabel": "Реклама в соцсетях",
+      "tags": [
+        "economics",
+        "traffic-quality",
+        "lead-generation"
+      ],
+      "intent": "instruction"
+    },
+    {
+      "slug": "prodvizhenie-sluzhby-dezinfekcii",
+      "topic": "marketing",
+      "topicLabel": "Маркетинг",
+      "tags": [
+        "economics",
+        "campaign-setup",
+        "specialist",
+        "avito",
+        "seo",
+        "lead-generation"
+      ],
+      "intent": "service"
+    },
+    {
+      "slug": "reklama-kurortnoy-nedvizhimosti",
+      "topic": "real-estate",
+      "topicLabel": "Недвижимость",
+      "tags": [
+        "economics",
+        "avito",
+        "lead-generation"
+      ],
+      "intent": "strategy"
+    },
+    {
+      "slug": "prodvizhenie-shkoly-vokala",
+      "topic": "marketing",
+      "topicLabel": "Маркетинг",
+      "tags": [
+        "economics"
+      ],
+      "intent": "instruction"
+    },
+    {
+      "slug": "marketing-v-stomatologii",
+      "topic": "healthcare",
+      "topicLabel": "Медицина и здоровье",
+      "tags": [
+        "healthcare",
+        "economics",
+        "automation",
+        "seo",
+        "lead-generation"
+      ],
+      "intent": "instruction"
+    },
+    {
+      "slug": "gde-buhgalteru-iskat-klientov-na-udalenke",
+      "topic": "accounting",
+      "topicLabel": "Бухгалтерские услуги",
+      "tags": [
+        "economics",
+        "search",
+        "specialist",
+        "avito",
+        "lead-generation"
+      ],
+      "intent": "instruction"
+    },
+    {
       "slug": "kak-nayti-klientov-na-gruzoperevozki",
       "topic": "budget",
       "topicLabel": "Бюджет и стоимость",

@@ -181,7 +181,8 @@ function classifyArticle(article, articleHtml) {
   const searchText = normalizeText(`${article.title} ${article.title} ${article.description} ${articleHeadings(articleHtml)}`);
   const tagText = normalizeText(`${article.title} ${article.description}`);
   const isMedicalClinicArticle = article.slug === "prodvizhenie-medicinskoy-kliniki-2026";
-  const topic = (article.slug === "kak-povysit-doverie-k-saytu" && { id: "direct-management", label: "Настройка Яндекс Директа" })
+  const topic = (article.slug === "gde-buhgalteru-iskat-klientov-na-udalenke" && { id: "accounting", label: "Бухгалтерские услуги" })
+    || (article.slug === "kak-povysit-doverie-k-saytu" && { id: "direct-management", label: "Настройка Яндекс Директа" })
     || (isMedicalClinicArticle && { id: "healthcare", label: "Медицина и здоровье" })
     || (article.slug === "reklama-betonnogo-zavoda" && { id: "production", label: "Производство и B2B" })
     || (article.slug === "reklama-remonta-ofisov" && { id: "construction", label: "Строительство" })
@@ -293,6 +294,8 @@ function relatedArticlesFor(article, articles) {
   }
 
   const selectedSlugs = {
+    "gde-buhgalteru-iskat-klientov-na-udalenke": ["prodvizhenie-buhgalterskih-uslug", "avito-ili-yandex-direct", "stoimost-privlecheniya-klienta-cac"],
+    "prodvizhenie-buhgalterskih-uslug": ["gde-buhgalteru-iskat-klientov-na-udalenke", "reklama-mebeli-na-zakaz-yandex-direct", "prodvizhenie-avtomatizatsii-biznesa-v-2027-godu"],
     "prodvizhenie-platezhnyh-sistem": ["prodvizhenie-fintech-proektov", "reklama-strahovyh-finansovykh-uslug", "kvalifikaciya-lidov-v-prodazhah"],
     "prodvizhenie-keyteringa": ["prodvizhenie-event-agentstva-yandex-direct", "prodvizhenie-restorana-i-dostavki-edy-v-2026-godu", "kvalifikaciya-lidov-v-prodazhah"],
     "prodvizhenie-edtech": ["kontekstnaya-reklama-dlya-onlayn-shkoly", "yandex-direct-dlya-online-shkoly", "prodvizhenie-it-kompanii-saas"],
@@ -309,6 +312,7 @@ function relatedArticlesFor(article, articles) {
     "reklama-betonnogo-zavoda": ["nastroyka-yandex-direct-dlya-proizvodstva", "reklama-optovoy-kompanii", "reklama-proizvodstvennoy-kompanii"],
     "reklama-remonta-ofisov": ["yandex-direct-dlya-stroitelnoy-kompanii", "reklama-stroitelstva-basseynov", "reklama-stroitelnogo-magazina"],
     "prodvizhenie-studii-tancev": ["prodvizhenie-detskih-centrov-kruzhkov-sekcij", "reklama-v-yandex-kartah", "kvalifikaciya-lidov-v-prodazhah"],
+    "prodvizhenie-shkoly-vokala": ["prodvizhenie-studii-rastyazhki", "prodvizhenie-goncharnoy-masterskoy", "kross-marketing-dlya-malogo-biznesa"],
     "prodvizhenie-promyshlennogo-alpinizma-2027": ["prodvizhenie-arendy-spectehniki", "propushchennye-zvonki-klientov", "skvoznaya-analitika-yandex-direkt"],
     "prodvizhenie-parfyumerii": ["prodvizhenie-magazina-postelnogo-belya", "yunit-ekonomika", "ecommerce-yandex-metrika"],
     "prodvizhenie-ban-bochek": ["kak-nastroit-avito-reklamu", "ceny-na-sayte-pokazyvat-ili-net", "reklama-stroitelnogo-magazina"],
