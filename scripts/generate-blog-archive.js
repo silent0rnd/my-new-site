@@ -7,6 +7,7 @@
 const fs = require("fs");
 const path = require("path");
 const { assertArticleFigureCaptions } = require("./blog-figure-captions");
+const { partnerPromoAssetVersion, renderPartnerPromo, removePartnerPromo } = require("./partner-promo");
 
 const root = path.resolve(__dirname, "..");
 const blogDir = path.join(root, "blog");
@@ -14,6 +15,7 @@ const relatedTopicsPath = path.join(__dirname, "blog-related-topics.json");
 const pageSize = 15;
 const siteUrl = "https://naklikay.ru";
 const blogAssetVersion = "20261126-related-binder";
+const articleAuthorPattern = /<aside class="article-author[^"]*"[\s\S]*?<\/aside>/;
 const articleArgumentIndex = process.argv.indexOf("--article");
 const targetArticleSlug = articleArgumentIndex >= 0 ? process.argv[articleArgumentIndex + 1] : "";
 if (articleArgumentIndex >= 0 && !targetArticleSlug) throw new Error("Use --article <slug>.");
@@ -25,6 +27,10 @@ function read(file) {
 function write(file, content) {
   fs.mkdirSync(path.dirname(file), { recursive: true });
   fs.writeFileSync(file, content, "utf8");
+}
+
+function updateArticleAssetVersion(html) {
+  return html.replace(/(\.\.\/\.\.\/(?:styles\.css|script\.js))(?:\?v=[^"]*)?/g, `$1?v=${partnerPromoAssetVersion}`);
 }
 
 function archiveFiles() {
@@ -184,6 +190,7 @@ function classifyArticle(article, articleHtml) {
   const topic = (article.slug === "gde-buhgalteru-iskat-klientov-na-udalenke" && { id: "accounting", label: "Бухгалтерские услуги" })
     || (article.slug === "kak-povysit-doverie-k-saytu" && { id: "direct-management", label: "Настройка Яндекс Директа" })
     || (isMedicalClinicArticle && { id: "healthcare", label: "Медицина и здоровье" })
+    || (article.slug === "prodvizhenie-medicinskogo-oborudovaniya" && { id: "production", label: "Производство и B2B" })
     || (article.slug === "reklama-betonnogo-zavoda" && { id: "production", label: "Производство и B2B" })
     || (article.slug === "reklama-remonta-ofisov" && { id: "construction", label: "Строительство" })
     || (article.slug === "prodvizhenie-studii-rastyazhki" && { id: "marketing", label: "Маркетинг" })
@@ -294,10 +301,13 @@ function relatedArticlesFor(article, articles) {
   }
 
   const selectedSlugs = {
+    "prodvizhenie-medicinskogo-oborudovaniya": ["prodvizhenie-oborudovaniya", "reklama-promyshlennogo-oborudovaniya", "prodvizhenie-b2b-kompanii"],
+    "prodvizhenie-oborudovaniya": ["prodvizhenie-medicinskogo-oborudovaniya", "kontekstnaya-reklama-dlya-proizvodstva", "yandex-direct-dlya-proizvodstva"],
     "gde-buhgalteru-iskat-klientov-na-udalenke": ["prodvizhenie-buhgalterskih-uslug", "avito-ili-yandex-direct", "stoimost-privlecheniya-klienta-cac"],
     "prodvizhenie-buhgalterskih-uslug": ["gde-buhgalteru-iskat-klientov-na-udalenke", "reklama-mebeli-na-zakaz-yandex-direct", "prodvizhenie-avtomatizatsii-biznesa-v-2027-godu"],
     "prodvizhenie-platezhnyh-sistem": ["prodvizhenie-fintech-proektov", "reklama-strahovyh-finansovykh-uslug", "kvalifikaciya-lidov-v-prodazhah"],
     "prodvizhenie-keyteringa": ["prodvizhenie-event-agentstva-yandex-direct", "prodvizhenie-restorana-i-dostavki-edy-v-2026-godu", "kvalifikaciya-lidov-v-prodazhah"],
+    "prodvizhenie-horeca": ["prodvizhenie-restorana-i-dostavki-edy-v-2026-godu", "prodvizhenie-keyteringa", "kvalifikaciya-lidov-v-prodazhah"],
     "prodvizhenie-edtech": ["kontekstnaya-reklama-dlya-onlayn-shkoly", "yandex-direct-dlya-online-shkoly", "prodvizhenie-it-kompanii-saas"],
     "prodvizhenie-krovelnyh-rabot-2027": ["reklama-stroitelnoy-kompanii", "kvalifikaciya-lidov-v-prodazhah", "kolltreking-dlya-yandeks-direkt"],
     "prodvizhenie-brenda-odezhdy": ["reklama-wildberries-ozon-yandex-direct", "yunit-ekonomika", "ecommerce-yandex-metrika"],
@@ -476,6 +486,7 @@ function relatedArticlesFor(article, articles) {
 
   const rankedCandidates = articles
     .filter((candidate) => candidate.slug !== article.slug)
+    .filter((candidate) => article.slug !== "zapret-reklamy-telegram-youtube" || candidate.slug !== "prodvizhenie-horeca")
     .map((candidate) => ({ candidate, score: relatedScore(article, candidate) }))
     .sort((a, b) => b.score - a.score
       || b.candidate.date.localeCompare(a.candidate.date)
@@ -546,9 +557,7 @@ function refreshRelatedArticleLayouts() {
       return { slug: card[1], topicLabel: field("topic"), title: field("title"), description: field("description") };
     });
     const nextBlock = html.includes("\r\n") ? relatedArticlesHtml(candidates).replace(/\n/g, "\r\n") : relatedArticlesHtml(candidates);
-    const nextHtml = html.replace(block, function () { return nextBlock; })
-      .replace(/\.\.\/\.\.\/styles\.css(?:\?v=[^"]*)?/g, `../../styles.css?v=${blogAssetVersion}`)
-      .replace(/\.\.\/\.\.\/script\.js(?:\?v=[^"]*)?/g, `../../script.js?v=${blogAssetVersion}`);
+    const nextHtml = updateArticleAssetVersion(html.replace(block, function () { return nextBlock; }));
     if (nextHtml !== html) updates.push({ file, html: nextHtml });
   }
 
@@ -732,7 +741,7 @@ function articleAuthorHtml() {
 </aside>`;
 }
 
-function updateAllArticleAuthorBlocks() {
+function updateAllArticleAuthorBlocks({ promoOnly = false } = {}) {
   let found = 0;
   let updated = 0;
   const articleDirectories = fs.readdirSync(blogDir, { withFileTypes: true })
@@ -743,14 +752,15 @@ function updateAllArticleAuthorBlocks() {
     if (!fs.existsSync(articlePath)) continue;
 
     const currentHtml = read(articlePath);
-    const authorMatch = currentHtml.match(/<aside class="article-author[^"]*"[\s\S]*?<\/aside>/);
+    const authorMatch = currentHtml.match(articleAuthorPattern);
     if (!authorMatch) continue;
 
     found += 1;
-    const nextHtml = currentHtml
-      .replace(authorMatch[0], articleAuthorHtml())
-      .replace(/\.\.\/\.\.\/styles\.css(?:\?v=[^"]*)?/g, `../../styles.css?v=${blogAssetVersion}`)
-      .replace(/\.\.\/\.\.\/script\.js(?:\?v=[^"]*)?/g, `../../script.js?v=${blogAssetVersion}`);
+    const author = promoOnly ? authorMatch[0] : articleAuthorHtml();
+    const promo = renderPartnerPromo(currentHtml.includes("\r\n") ? "\r\n" : "\n");
+    const nextHtml = updateArticleAssetVersion(
+      removePartnerPromo(currentHtml).replace(articleAuthorPattern, () => author + promo)
+    );
     if (nextHtml === currentHtml) continue;
 
     write(articlePath, nextHtml);
@@ -765,16 +775,16 @@ function updateRelatedArticles(article, articles) {
   if (!fs.existsSync(articlePath)) throw new Error(`Article page is missing: ${article.slug}`);
 
   const currentHtml = read(articlePath);
-  const withoutExistingBlock = currentHtml
-    .replace(/\s*<!-- related-articles:start -->[\s\S]*?<!-- related-articles:end -->/g, "")
-    .replace(/\.\.\/\.\.\/styles\.css(?:\?v=[^"]*)?/g, `../../styles.css?v=${blogAssetVersion}`)
-    .replace(/\.\.\/\.\.\/script\.js(?:\?v=[^"]*)?/g, `../../script.js?v=${blogAssetVersion}`);
+  const withoutExistingBlock = removePartnerPromo(currentHtml)
+    .replace(/\s*<!-- related-articles:start -->[\s\S]*?<!-- related-articles:end -->/g, "");
   const withTableOfContents = updateArticleTableOfContents(withoutExistingBlock, article.slug);
-  const authorMatch = withTableOfContents.match(/<aside class="article-author[^"]*"[\s\S]*?<\/aside>/);
-  if (!authorMatch) throw new Error(`Article author block is missing: ${article.slug}`);
+  if (!articleAuthorPattern.test(withTableOfContents)) throw new Error(`Article author block is missing: ${article.slug}`);
 
   const candidates = relatedArticlesFor(article, articles);
-  const nextHtml = withTableOfContents.replace(authorMatch[0], `${articleAuthorHtml()}${relatedArticlesHtml(candidates)}`);
+  const promo = renderPartnerPromo(currentHtml.includes("\r\n") ? "\r\n" : "\n");
+  const nextHtml = updateArticleAssetVersion(
+    withTableOfContents.replace(articleAuthorPattern, () => articleAuthorHtml() + promo + relatedArticlesHtml(candidates))
+  );
   if (nextHtml !== currentHtml) write(articlePath, nextHtml);
 }
 
@@ -878,6 +888,12 @@ ${cardsHtml}
   </body>
 </html>
 `;
+}
+
+if (process.argv.includes("--partner-promo-only")) {
+  const { found, updated } = updateAllArticleAuthorBlocks({ promoOnly: true });
+  console.log(`Partner promo synced on ${found} article page(s), ${updated} changed.`);
+  process.exit(0);
 }
 
 if (process.argv.includes("--related-only")) {

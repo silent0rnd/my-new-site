@@ -112,7 +112,7 @@
 
     const prepareLink = (link) => {
       if (link.hasAttribute("data-article-anchor")) return;
-      if (link.matches('a[href^="mailto:"]')) return;
+      if (link.matches('.partner-promo__button, a[href^="mailto:"]')) return;
 
       link.target = "_blank";
       link.relList.add("noopener", "noreferrer");
@@ -165,6 +165,60 @@
     }
   }
 
+  function initPartnerPromoTracking() {
+    const promo = document.querySelector("[data-partner-promo]");
+    if (!promo) return;
+
+    promo.querySelector(".partner-promo__button").addEventListener("click", () => {
+      window.ym(YANDEX_METRIKA_ID, "reachGoal", "partner_promo_click");
+    });
+
+    if (!window.IntersectionObserver) return;
+
+    let viewTimer = null;
+    let reported = false;
+
+    function clearViewTimer() {
+      window.clearTimeout(viewTimer);
+      viewTimer = null;
+    }
+
+    function trackVisibility(entries) {
+      for (const entry of entries) {
+        if (document.hidden || !entry.isIntersecting || entry.intersectionRatio < 0.5) {
+          clearViewTimer();
+          continue;
+        }
+        if (reported || viewTimer !== null) continue;
+
+        const remaining = Math.max(0, 1000 - (performance.now() - entry.time));
+        const pending = window.setTimeout(() => {
+          trackVisibility(observer.takeRecords());
+          if (viewTimer !== pending || document.hidden || !promo.isConnected) return;
+
+          reported = true;
+          clearViewTimer();
+          observer.disconnect();
+          document.removeEventListener("visibilitychange", resetObserver);
+          window.ym(YANDEX_METRIKA_ID, "reachGoal", "partner_promo_view");
+        }, remaining);
+        viewTimer = pending;
+      }
+    }
+
+    const observer = new IntersectionObserver(trackVisibility, { threshold: 0.5 });
+
+    function resetObserver() {
+      clearViewTimer();
+      observer.disconnect();
+      observer.takeRecords();
+      if (!document.hidden) observer.observe(promo);
+    }
+
+    document.addEventListener("visibilitychange", resetObserver);
+    resetObserver();
+  }
+
   window.loadYandexMetrika = function loadYandexMetrika() {
     const counterId = YANDEX_METRIKA_ID;
 
@@ -196,6 +250,7 @@
       trackLinks: true,
     });
 
+    initPartnerPromoTracking();
     return true;
   };
 

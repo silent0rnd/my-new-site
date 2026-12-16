@@ -9164,3 +9164,108 @@ html.is-hero-video-played .portrait-video {
   .article-author[data-author-card="interactive"]:not(.is-contact) .article-author__page--contact { transform: translateY(14px); }
   .article-author[data-author-card="interactive"].is-contact .article-author__page--profile { transform: translateY(-14px); }
 }
+
+/* Partner promo */
+.partner-promo {
+  margin-block-start: 16px;
+  padding: clamp(16px, 2.4vw, 26px);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: #fafaf7;
+  color: var(--ink);
+  font-family: var(--text-font);
+}
+
+.partner-promo__offer {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 12px 24px;
+}
+
+.partner-promo p {
+  max-width: none;
+  margin: 0;
+}
+
+.partner-promo .partner-promo__title {
+  font-size: clamp(22px, 3vw, 28px);
+  line-height: 1.12;
+  font-weight: 500;
+}
+
+.partner-promo .partner-promo__description {
+  margin-block-start: 7px;
+  font-size: 17px;
+  line-height: 1.4;
+}
+
+.partner-promo .partner-promo__button {
+  position: relative;
+  inset: auto;
+  z-index: auto;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  align-self: center;
+  order: 0;
+  min-inline-size: 139px;
+  height: 46px;
+  margin: 0;
+  padding: 0 12px;
+  border: 1px solid #cb7500;
+  border-radius: 5px;
+  background: #ff9800;
+  color: var(--ink);
+  font: 19px / 1.1 var(--text-font);
+  text-align: center;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.article-page .partner-promo .partner-promo__button {
+  min-inline-size: 133px;
+  height: 44px;
+  font-size: 18px;
+}
+
+.partner-promo__button {
+  box-shadow: 0 2px 0 #b56600, 0 4px 7px rgb(102 65 16 / 13%);
+}
+
+.partner-promo__button::before {
+  display: none;
+}
+
+.partner-promo__button .article-author__toggle-text::after {
+  background: currentColor;
+}
+
+.partner-promo .partner-promo__terms {
+  margin-block-start: 10px;
+  color: #55554f;
+  font-size: 15px;
+  line-height: 1.35;
+}
+
+.partner-promo .partner-promo__disclosure {
+  margin-block-start: 12px;
+  padding-block-start: 9px;
+  border-block-start: 1px solid var(--line);
+  color: #4d4d47;
+  font-size: 15px;
+  line-height: 1.4;
+  overflow-wrap: anywhere;
+}
+
+.partner-promo__disclosure span {
+  display: inline-block;
+  max-width: 100%;
+}
+
+@media (max-width: 600px) {
+  .partner-promo__offer {
+    grid-template-columns: minmax(0, 1fr);
+    justify-items: start;
+  }
+}

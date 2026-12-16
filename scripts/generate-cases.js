@@ -7,6 +7,7 @@
 const fs = require("fs");
 const path = require("path");
 const vm = require("vm");
+const { partnerPromoAssetVersion, renderPartnerPromo } = require("./partner-promo");
 
 const root = path.resolve(__dirname, "..");
 const casesDir = path.join(root, "cases");
@@ -426,6 +427,7 @@ function projectHtml(project, index, variant) {
 }
 
 function bodyHtml(caseItem, cases) {
+  const authorAndPromo = authorHtml() + renderPartnerPromo();
   if (caseItem.caseType === "collection") {
     const projects = caseItem.projects || [];
     const middle = Math.floor(projects.length / 2);
@@ -434,7 +436,7 @@ function bodyHtml(caseItem, cases) {
       const variant = index === 0 ? "upper" : index === middle ? "middle" : index === lower ? "lower" : "";
       return projectHtml(project, index, variant);
     });
-    return heroHtml(caseItem) + datesHtml(caseItem) + blocks.join("") + faqHtml(caseItem.faq) + authorHtml() + relatedHtml(caseItem, cases) + lightboxHtml();
+    return heroHtml(caseItem) + datesHtml(caseItem) + blocks.join("") + faqHtml(caseItem.faq) + authorAndPromo + relatedHtml(caseItem, cases) + lightboxHtml();
   }
 
   const sections = caseItem.sections || [];
@@ -450,7 +452,7 @@ function bodyHtml(caseItem, cases) {
     hasImages ? galleryHtml(caseItem.images) : "",
     faqHtml(caseItem.faq),
     conclusionHtml(caseItem),
-    authorHtml(),
+    authorAndPromo,
     relatedHtml(caseItem, cases),
     hasImages ? lightboxHtml() : "",
   ].join("");
@@ -551,10 +553,10 @@ function pageHtml(caseItem, cases) {
     <meta name="robots" content="index,follow" />
     <link rel="canonical" href="${pageUrl}" />
     <link rel="preload" href="../../assets/fonts/TTMasters-Regular.ttf" as="font" type="font/ttf" crossorigin />
-    <link rel="stylesheet" href="../../styles.css?v=20261125-case-author-exact" />
+    <link rel="stylesheet" href="../../styles.css?v=${partnerPromoAssetVersion}" />
     <script src="../../cases-data.js?v=20261214-max-category" defer></script>
-    <script src="../../case-page.js?v=20261214-max-category" defer></script>
-    <script src="../../script.js?v=20260810-mobile-layout" defer></script>
+    <script src="../../case-page.js?v=${partnerPromoAssetVersion}" defer></script>
+    <script src="../../script.js?v=${partnerPromoAssetVersion}" defer></script>
     <meta property="og:type" content="article" />
 ${caseItem.dateModified ? `    <meta property="article:modified_time" content="${attr(caseItem.dateModified)}" />\n` : ""}    <meta property="og:site_name" content="${attr(author)}" />
     <meta property="og:locale" content="ru_RU" />

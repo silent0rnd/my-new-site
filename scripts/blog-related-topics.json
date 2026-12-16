@@ -2,6 +2,38 @@
   "version": 1,
   "articles": [
     {
+      "slug": "prodvizhenie-horeca",
+      "topic": "marketing",
+      "topicLabel": "Маркетинг",
+      "tags": [
+        "b2b",
+        "economics",
+        "lead-generation"
+      ],
+      "intent": "strategy"
+    },
+    {
+      "slug": "voronka-prodazh-v-infobiznese",
+      "topic": "analytics",
+      "topicLabel": "Аналитика",
+      "tags": [
+        "economics",
+        "lead-generation"
+      ],
+      "intent": "instruction"
+    },
+    {
+      "slug": "prodvizhenie-medicinskogo-oborudovaniya",
+      "topic": "production",
+      "topicLabel": "Производство и B2B",
+      "tags": [
+        "economics",
+        "seo",
+        "lead-generation"
+      ],
+      "intent": "strategy"
+    },
+    {
       "slug": "sposoby-prodvizheniya-v-max",
       "topic": "social-ads",
       "topicLabel": "Реклама в соцсетях",

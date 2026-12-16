@@ -851,6 +851,9 @@
 
     // Заголовок вкладки приходит из статичной сборки (scripts/generate-cases.js):
     // там он длиннее и с цифрой результата, перезаписывать его нечем.
+    const promo = root.querySelector("[data-partner-promo]");
+    const authorBlocks = [renderAuthor()];
+    if (promo) authorBlocks.push(promo);
     root.textContent = "";
 
     if (currentCase.caseType === "collection") {
@@ -881,7 +884,7 @@
         pageBlocks.splice(pageBlocks.length - 1, 0, renderFaq(currentCase.faq));
       }
 
-      pageBlocks.splice(pageBlocks.length - 1, 0, renderAuthor(), renderRelatedCases());
+      pageBlocks.splice(pageBlocks.length - 1, 0, ...authorBlocks, renderRelatedCases());
 
       root.append(...pageBlocks);
       initCaseSketchOrbs();
@@ -910,7 +913,7 @@
       pageBlocks.push(renderFaq(currentCase.faq));
     }
 
-    pageBlocks.push(renderConclusion(), renderAuthor(), renderRelatedCases());
+    pageBlocks.push(renderConclusion(), ...authorBlocks, renderRelatedCases());
 
     if (hasImages(currentCase.images)) {
       pageBlocks.push(renderLightbox());
