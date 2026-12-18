@@ -1,0 +1,15 @@
+const fs = require('fs');
+const path = require('path');
+const root = process.cwd();
+let code = fs.readFileSync(path.join(root, 'scripts/prepare-blog-package.js'), 'utf8');
+code = code.replaceAll('require("./', 'require("' + root.replaceAll('\\', '/') + '/scripts/');
+code = code.replace('const root = path.resolve(__dirname, "..");', 'const root = ' + JSON.stringify(root) + ';');
+code = code.replaceAll('/\\.jpg$/i', '/\\.(?:jpg|png)$/i');
+code = code.replace('.jpeg({ quality: 93, mozjpeg: true })', '.png()');
+code = code.replace('[plan.file, 2896, "jpeg"]', '[plan.file, 2896, "png"]');
+const Module = require('module');
+const m = new Module(path.join(root, 'scripts/temporary-fire-package.js'), module);
+m.filename = path.join(root, 'scripts/temporary-fire-package.js');
+m.paths = module.paths;
+m._compile(code, m.filename);
+m.exports.main(process.argv.slice(2)).then(console.log).catch(e => { console.error(e.message); process.exitCode = 1; });

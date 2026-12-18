@@ -9,6 +9,7 @@
   },
   "scripts": {
     "build:blog": "node scripts/generate-blog-archive.js",
+    "prepare:blog-package": "node scripts/prepare-blog-package.js",
     "optimize:blog-images": "node scripts/optimize-blog-images.js",
     "validate:blog-illustration": "node scripts/validate-blog-illustration.js",
     "update:blog-article": "node scripts/update-blog-article.js",
@@ -46,6 +47,7 @@
   "devDependencies": {
     "@playwright/test": "^1.61.1",
     "linkedom": "^0.18.12",
+    "marked": "^18.0.7",
     "sharp": "^0.35.5",
     "terser": "^5.44.0"
   },

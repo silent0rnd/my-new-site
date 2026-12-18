@@ -194,6 +194,7 @@ function classifyArticle(article, articleHtml) {
     || (article.slug === "kak-povysit-doverie-k-saytu" && { id: "direct-management", label: "Настройка Яндекс Директа" })
     || (isMedicalClinicArticle && { id: "healthcare", label: "Медицина и здоровье" })
     || (article.slug === "prodvizhenie-medicinskogo-oborudovaniya" && { id: "production", label: "Производство и B2B" })
+    || (article.slug === "prodvizhenie-fulfilmenta" && { id: "production", label: "Производство и B2B" })
     || (article.slug === "reklama-betonnogo-zavoda" && { id: "production", label: "Производство и B2B" })
     || (article.slug === "reklama-remonta-ofisov" && { id: "construction", label: "Строительство" })
     || (article.slug === "prodvizhenie-stroitelstva-fundamentov" && { id: "construction", label: "Строительство" })
@@ -308,6 +309,7 @@ function relatedArticlesFor(article, articles) {
     "prodvizhenie-sanatoriya": ["prodvizhenie-otelya-bazy-otdyha", "prodvizhenie-medicinskoy-kliniki-2026", "reklama-turov-yandex-direct"],
     "prodvizhenie-otelya-bazy-otdyha": ["prodvizhenie-detskih-centrov-kruzhkov-sekcij", "prodvizhenie-sanatoriya", "prodvizhenie-sportivnyh-sektsiy"],
     "prodvizhenie-medicinskogo-oborudovaniya": ["prodvizhenie-oborudovaniya", "reklama-promyshlennogo-oborudovaniya", "prodvizhenie-b2b-kompanii"],
+    "prodvizhenie-fulfilmenta": ["prodvizhenie-gruzoperevozok-2026", "prodvizhenie-b2b-kompanii", "stoimost-privlecheniya-klienta-cac"],
     "prodvizhenie-oborudovaniya": ["prodvizhenie-medicinskogo-oborudovaniya", "kontekstnaya-reklama-dlya-proizvodstva", "yandex-direct-dlya-proizvodstva"],
     "gde-buhgalteru-iskat-klientov-na-udalenke": ["prodvizhenie-buhgalterskih-uslug", "avito-ili-yandex-direct", "stoimost-privlecheniya-klienta-cac"],
     "prodvizhenie-buhgalterskih-uslug": ["gde-buhgalteru-iskat-klientov-na-udalenke", "reklama-mebeli-na-zakaz-yandex-direct", "prodvizhenie-avtomatizatsii-biznesa-v-2027-godu"],

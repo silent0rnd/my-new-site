@@ -2,6 +2,84 @@
   "version": 1,
   "articles": [
     {
+      "slug": "prodvizhenie-kosmetiki-sobstvennogo-proizvodstva",
+      "topic": "production",
+      "topicLabel": "Производство и B2B",
+      "tags": [
+        "manufacturing",
+        "b2b",
+        "economics",
+        "website",
+        "lead-generation"
+      ],
+      "intent": "instruction"
+    },
+    {
+      "slug": "prodvizhenie-proizvodstva-gofroupakovki",
+      "topic": "production",
+      "topicLabel": "Производство и B2B",
+      "tags": [
+        "manufacturing",
+        "b2b",
+        "economics",
+        "campaign-setup",
+        "avito",
+        "seo",
+        "lead-generation"
+      ],
+      "intent": "instruction"
+    },
+    {
+      "slug": "prodvizhenie-ustanovki-pozharnoy-signalizacii",
+      "topic": "marketing",
+      "topicLabel": "Маркетинг",
+      "tags": [
+        "economics",
+        "campaign-setup",
+        "avito",
+        "seo",
+        "lead-generation"
+      ],
+      "intent": "instruction"
+    },
+    {
+      "slug": "prodvizhenie-v-peregretoy-nishe",
+      "topic": "ecommerce",
+      "topicLabel": "Интернет-магазины",
+      "tags": [
+        "economics",
+        "lead-generation"
+      ],
+      "intent": "instruction"
+    },
+    {
+      "slug": "prodvizhenie-fulfilmenta",
+      "topic": "production",
+      "topicLabel": "Производство и B2B",
+      "tags": [
+        "ecommerce",
+        "economics",
+        "campaign-setup",
+        "avito",
+        "lead-generation"
+      ],
+      "intent": "instruction"
+    },
+    {
+      "slug": "reklama-po-konkurentam",
+      "topic": "marketing",
+      "topicLabel": "Маркетинг",
+      "tags": [
+        "analytics",
+        "economics",
+        "automation",
+        "campaign-setup",
+        "website",
+        "lead-generation"
+      ],
+      "intent": "instruction"
+    },
+    {
       "slug": "yandex-direct-v-uzkoy-nishe",
       "topic": "direct-management",
       "topicLabel": "Настройка Яндекс Директа",
@@ -3561,8 +3639,8 @@
       "tags": [
         "analytics",
         "economics",
+        "search",
         "automation",
-        "campaign-setup",
         "telegram"
       ],
       "intent": "strategy"
