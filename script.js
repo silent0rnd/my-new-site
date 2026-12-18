@@ -356,7 +356,7 @@
               <div class="site-footer__channels-group" aria-labelledby="footer-channels-title">
                 <h4 class="site-footer__channels-subtitle" id="footer-channels-title">Каналы</h4>
                 <div class="site-footer__channels-grid">
-                <a class="site-footer__channel-link" href="https://max.ru/id616509115086_biz" target="_blank" rel="noopener noreferrer">
+                <a class="site-footer__channel-link" href="https://max.ru/channel_miroshnikov_maxim" target="_blank" rel="noopener noreferrer">
                   <svg class="site-footer__channel-icon" viewBox="0 0 32 32" fill="none" aria-hidden="true" focusable="false">
                     <rect x="3.5" y="3.5" width="25" height="25" rx="7" stroke="currentColor" stroke-width="2.25" />
                     <path d="M10 21.5V16a6 6 0 0 1 12 0v.15a6.35 6.35 0 0 1-8.8 5.86l-3.2 1.9v-2.4Z" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" />

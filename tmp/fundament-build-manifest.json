@@ -1,0 +1,31 @@
+{
+  "changed": [
+    "scripts/blog-related-topics.json",
+    "blog/prodvizhenie-stroitelstva-fundamentov/index.html",
+    "blog/index.html",
+    "blog/page/2/index.html",
+    "blog/page/3/index.html",
+    "blog/page/4/index.html",
+    "blog/page/5/index.html",
+    "blog/page/6/index.html",
+    "blog/page/7/index.html",
+    "blog/page/8/index.html",
+    "blog/page/9/index.html",
+    "blog/page/10/index.html",
+    "blog/page/11/index.html",
+    "blog/page/12/index.html",
+    "blog/page/13/index.html",
+    "blog/page/14/index.html",
+    "blog/page/15/index.html",
+    "blog/page/16/index.html",
+    "blog/page/17/index.html",
+    "blog/page/18/index.html",
+    "blog/page/19/index.html",
+    "blog/page/20/index.html",
+    "blog/page/21/index.html",
+    "blog/page/22/index.html",
+    "blog/page/23/index.html",
+    "sitemap.xml"
+  ],
+  "skippedUnrelated": []
+}

@@ -183,6 +183,9 @@ function intentFor(title) {
 }
 
 function classifyArticle(article, articleHtml) {
+  if (article.slug === "prodvizhenie-sanatoriya") {
+    return { ...article, topic: "sanatorium", topicLabel: "Санатории", tags: ["sanatorium"], intent: "strategy" };
+  }
   const titleText = normalizeText(article.title);
   const searchText = normalizeText(`${article.title} ${article.title} ${article.description} ${articleHeadings(articleHtml)}`);
   const tagText = normalizeText(`${article.title} ${article.description}`);
@@ -193,6 +196,7 @@ function classifyArticle(article, articleHtml) {
     || (article.slug === "prodvizhenie-medicinskogo-oborudovaniya" && { id: "production", label: "Производство и B2B" })
     || (article.slug === "reklama-betonnogo-zavoda" && { id: "production", label: "Производство и B2B" })
     || (article.slug === "reklama-remonta-ofisov" && { id: "construction", label: "Строительство" })
+    || (article.slug === "prodvizhenie-stroitelstva-fundamentov" && { id: "construction", label: "Строительство" })
     || (article.slug === "prodvizhenie-studii-rastyazhki" && { id: "marketing", label: "Маркетинг" })
     || (article.slug === "prodvizhenie-keyteringa" && { id: "marketing", label: "Маркетинг" })
     || topicDefinitions.find((item) => item.patterns.some((pattern) => pattern.test(titleText)))
@@ -301,6 +305,8 @@ function relatedArticlesFor(article, articles) {
   }
 
   const selectedSlugs = {
+    "prodvizhenie-sanatoriya": ["prodvizhenie-otelya-bazy-otdyha", "prodvizhenie-medicinskoy-kliniki-2026", "reklama-turov-yandex-direct"],
+    "prodvizhenie-otelya-bazy-otdyha": ["prodvizhenie-detskih-centrov-kruzhkov-sekcij", "prodvizhenie-sanatoriya", "prodvizhenie-sportivnyh-sektsiy"],
     "prodvizhenie-medicinskogo-oborudovaniya": ["prodvizhenie-oborudovaniya", "reklama-promyshlennogo-oborudovaniya", "prodvizhenie-b2b-kompanii"],
     "prodvizhenie-oborudovaniya": ["prodvizhenie-medicinskogo-oborudovaniya", "kontekstnaya-reklama-dlya-proizvodstva", "yandex-direct-dlya-proizvodstva"],
     "gde-buhgalteru-iskat-klientov-na-udalenke": ["prodvizhenie-buhgalterskih-uslug", "avito-ili-yandex-direct", "stoimost-privlecheniya-klienta-cac"],
@@ -310,6 +316,7 @@ function relatedArticlesFor(article, articles) {
     "prodvizhenie-horeca": ["prodvizhenie-restorana-i-dostavki-edy-v-2026-godu", "prodvizhenie-keyteringa", "kvalifikaciya-lidov-v-prodazhah"],
     "prodvizhenie-edtech": ["kontekstnaya-reklama-dlya-onlayn-shkoly", "yandex-direct-dlya-online-shkoly", "prodvizhenie-it-kompanii-saas"],
     "prodvizhenie-krovelnyh-rabot-2027": ["reklama-stroitelnoy-kompanii", "kvalifikaciya-lidov-v-prodazhah", "kolltreking-dlya-yandeks-direkt"],
+    "prodvizhenie-stroitelstva-fundamentov": ["reklama-stroitelnoy-kompanii", "yandex-direct-dlya-stroitelnoy-kompanii", "reklama-domov-pod-klyuch"],
     "prodvizhenie-brenda-odezhdy": ["reklama-wildberries-ozon-yandex-direct", "yunit-ekonomika", "ecommerce-yandex-metrika"],
     "prodvizhenie-bara": ["prodvizhenie-restorana-i-dostavki-edy-v-2026-godu", "reklama-v-yandex-kartah", "kvalifikaciya-lidov-v-prodazhah"],
     "prodvizhenie-arendy-bani-sauny": ["reklama-v-yandex-kartah", "kolltreking-dlya-yandeks-direkt", "yunit-ekonomika"],
@@ -706,7 +713,10 @@ function updateArticleTableOfContents(html, slug) {
 function articleAuthorHtml() {
   return `<aside class="article-author" data-author-card="interactive" aria-label="Об авторе">
   <span class="article-author__stud" aria-hidden="true"></span><span class="article-author__stud" aria-hidden="true"></span>
-  <button class="article-author__toggle article-author__fabric-tab" type="button" aria-expanded="false" aria-controls="article-author-pages" aria-label="Показать контакты Максима Мирошникова"><span class="article-author__toggle-text">Задать вопрос</span></button>
+  <div class="article-author__actions">
+    <button class="article-author__toggle article-author__fabric-tab" type="button" aria-expanded="false" aria-controls="article-author-pages" aria-label="Показать контакты Максима Мирошникова"><span class="article-author__toggle-text">Задать вопрос</span></button>
+    <a class="article-author__channel article-author__fabric-tab" href="https://max.ru/channel_miroshnikov_maxim" target="_blank" rel="noopener noreferrer"><span class="article-author__toggle-text">Подписаться на канал в MAX</span></a>
+  </div>
   <div class="article-author__pages" id="article-author-pages">
     <div class="article-author__page article-author__page--profile" aria-hidden="false">
       <div class="article-author__portrait"><img class="article-author__photo" src="../../assets/author-avatar.jpg" alt="Максим Мирошников" width="192" height="192" loading="lazy" decoding="async" /></div>

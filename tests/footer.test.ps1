@@ -43,7 +43,7 @@ Assert-Contains $index 'https://max.ru/u/f9LHodD0cOIgA7Bv0YjmbdPunU2SNMxoBHXbc-v
 Assert-Contains $index '>MAX:' "Footer Max link text is wrong"
 Assert-NotContains $index '>max:' "Footer old Max link text must be removed"
 Assert-Contains $index 'site-footer__channels' "Footer missing channels section"
-Assert-Contains $index 'https://max.ru/id616509115086_biz' "Footer missing MAX channel link"
+Assert-Contains $index 'https://max.ru/channel_miroshnikov_maxim' "Footer missing MAX channel link"
 Assert-Contains $index 'https://t.me/kot_baun_pro' "Footer missing Telegram channel link"
 Assert-Contains $index 'https://www.youtube.com/channel/UC50PdHuEt3ttl-0f5VoJfdg' "Footer missing YouTube channel link"
 Assert-Contains $index 'https://rutube.ru/channel/30401918' "Footer missing RuTube channel link"

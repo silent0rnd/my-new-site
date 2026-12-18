@@ -695,7 +695,10 @@
     aside.setAttribute("aria-label", "Об авторе кейса");
     aside.innerHTML = `
       <span class="article-author__stud" aria-hidden="true"></span><span class="article-author__stud" aria-hidden="true"></span>
-      <button class="article-author__toggle article-author__fabric-tab" type="button" aria-expanded="false" aria-controls="article-author-pages" aria-label="Показать контакты Максима Мирошникова"><span class="article-author__toggle-text">Задать вопрос</span></button>
+      <div class="article-author__actions">
+        <button class="article-author__toggle article-author__fabric-tab" type="button" aria-expanded="false" aria-controls="article-author-pages" aria-label="Показать контакты Максима Мирошникова"><span class="article-author__toggle-text">Задать вопрос</span></button>
+        <a class="article-author__channel article-author__fabric-tab" href="https://max.ru/channel_miroshnikov_maxim" target="_blank" rel="noopener noreferrer"><span class="article-author__toggle-text">Подписаться на канал в MAX</span></a>
+      </div>
       <div class="article-author__pages" id="article-author-pages">
         <div class="article-author__page article-author__page--profile" aria-hidden="false">
           <div class="article-author__portrait"><img class="article-author__photo" src="../../assets/author-avatar.jpg" alt="Максим Мирошников" width="192" height="192" loading="lazy" decoding="async"></div>

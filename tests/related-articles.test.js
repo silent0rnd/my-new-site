@@ -186,6 +186,12 @@ test(requestedSlug ? "target article has three valid related links after the aut
       ]);
     } else if (slug === "prodvizhenie-studii-tancev") {
       assert.deepEqual(relatedSlugs, ["prodvizhenie-detskih-centrov-kruzhkov-sekcij", "reklama-v-yandex-kartah", "kvalifikaciya-lidov-v-prodazhah"]);
+    } else if (slug === "prodvizhenie-otelya-bazy-otdyha") {
+      assert.deepEqual(relatedSlugs, [
+        "prodvizhenie-detskih-centrov-kruzhkov-sekcij",
+        "prodvizhenie-sanatoriya",
+        "prodvizhenie-sportivnyh-sektsiy",
+      ]);
     } else if (archiveSlugs.has(slug)) {
       const topicRecord = topicsBySlug.get(slug);
       assert.ok(topicRecord, `${slug} is missing from the service topic index`);

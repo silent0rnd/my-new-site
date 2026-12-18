@@ -2,6 +2,68 @@
   "version": 1,
   "articles": [
     {
+      "slug": "yandex-direct-v-uzkoy-nishe",
+      "topic": "direct-management",
+      "topicLabel": "Настройка Яндекс Директа",
+      "tags": [
+        "economics",
+        "search",
+        "automation",
+        "campaign-setup",
+        "lead-generation"
+      ],
+      "intent": "instruction"
+    },
+    {
+      "slug": "prodvizhenie-stroitelstva-fundamentov",
+      "topic": "construction",
+      "topicLabel": "Строительство",
+      "tags": [
+        "economics",
+        "traffic-quality",
+        "avito",
+        "seo",
+        "lead-generation"
+      ],
+      "intent": "problem"
+    },
+    {
+      "slug": "prodvizhenie-sanatoriya",
+      "topic": "sanatorium",
+      "topicLabel": "Санатории",
+      "tags": [
+        "sanatorium"
+      ],
+      "intent": "strategy"
+    },
+    {
+      "slug": "prodvizhenie-banketnogo-zala",
+      "topic": "local-promotion",
+      "topicLabel": "Локальное продвижение",
+      "tags": [
+        "economics",
+        "avito",
+        "seo",
+        "lead-generation"
+      ],
+      "intent": "strategy"
+    },
+    {
+      "slug": "prodvizhenie-proizvodstva-zhbi",
+      "topic": "production",
+      "topicLabel": "Производство и B2B",
+      "tags": [
+        "manufacturing",
+        "b2b",
+        "economics",
+        "search",
+        "avito",
+        "seo",
+        "lead-generation"
+      ],
+      "intent": "instruction"
+    },
+    {
       "slug": "prodvizhenie-horeca",
       "topic": "marketing",
       "topicLabel": "Маркетинг",

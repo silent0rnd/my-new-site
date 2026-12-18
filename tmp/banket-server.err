@@ -1,0 +1,122 @@
+127.0.0.1 - - [18/Dec/2026 09:51:39] "HEAD /blog/ HTTP/1.1" 200 -
+127.0.0.1 - - [18/Dec/2026 09:53:05] "GET /blog/prodvizhenie-banketnogo-zala/ HTTP/1.1" 200 -
+127.0.0.1 - - [18/Dec/2026 09:53:05] "HEAD /blog/prodvizhenie-banketnogo-zala/01-istochniki-klientov.jpg HTTP/1.1" 200 -
+127.0.0.1 - - [18/Dec/2026 09:53:05] "HEAD /blog/prodvizhenie-banketnogo-zala/01-istochniki-klientov-640.webp HTTP/1.1" 200 -
+127.0.0.1 - - [18/Dec/2026 09:53:05] "HEAD /blog/prodvizhenie-banketnogo-zala/01-istochniki-klientov-1720.webp HTTP/1.1" 200 -
+127.0.0.1 - - [18/Dec/2026 09:53:05] "HEAD /blog/prodvizhenie-banketnogo-zala/02-yandex-direct-640.webp HTTP/1.1" 200 -
+127.0.0.1 - - [18/Dec/2026 09:53:05] "HEAD /blog/prodvizhenie-banketnogo-zala/02-yandex-direct.jpg HTTP/1.1" 200 -
+127.0.0.1 - - [18/Dec/2026 09:53:05] "HEAD /blog/prodvizhenie-banketnogo-zala/03-kvalifikatsiya-i-bron.jpg HTTP/1.1" 200 -
+127.0.0.1 - - [18/Dec/2026 09:53:05] "HEAD /blog/prodvizhenie-banketnogo-zala/02-yandex-direct-1720.webp HTTP/1.1" 200 -
+127.0.0.1 - - [18/Dec/2026 09:53:05] "HEAD /blog/prodvizhenie-banketnogo-zala/03-kvalifikatsiya-i-bron-1720.webp HTTP/1.1" 200 -
+127.0.0.1 - - [18/Dec/2026 09:53:05] "HEAD /blog/prodvizhenie-banketnogo-zala/02-yandex-direct-1080.webp HTTP/1.1" 200 -
+127.0.0.1 - - [18/Dec/2026 09:53:05] "HEAD /blog/prodvizhenie-banketnogo-zala/04-prognoz-byudzheta-1720.webp HTTP/1.1" 200 -
+127.0.0.1 - - [18/Dec/2026 09:53:05] "HEAD /blog/prodvizhenie-banketnogo-zala/01-istochniki-klientov-1080.webp HTTP/1.1" 200 -
+127.0.0.1 - - [18/Dec/2026 09:53:05] "HEAD /blog/prodvizhenie-banketnogo-zala/04-prognoz-byudzheta-640.webp HTTP/1.1" 200 -
+127.0.0.1 - - [18/Dec/2026 09:53:05] "HEAD /blog/offline-conversions-yandex-direct/ HTTP/1.1" 200 -
+127.0.0.1 - - [18/Dec/2026 09:53:05] "HEAD /blog/nastroyka-yandex-direct/ HTTP/1.1" 200 -
+127.0.0.1 - - [18/Dec/2026 09:53:05] "HEAD /blog/necelevye-lidy-yandex-direct/ HTTP/1.1" 200 -
+127.0.0.1 - - [18/Dec/2026 09:53:05] "HEAD /blog/strategiya-v-yandex-direct/ HTTP/1.1" 200 -
+127.0.0.1 - - [18/Dec/2026 09:53:05] "HEAD /blog/prodvizhenie-banketnogo-zala/03-kvalifikatsiya-i-bron-1080.webp HTTP/1.1" 200 -
+127.0.0.1 - - [18/Dec/2026 09:53:26] "GET /blog/prodvizhenie-banketnogo-zala/ HTTP/1.1" 200 -
+127.0.0.1 - - [18/Dec/2026 09:53:26] "HEAD /blog/prodvizhenie-banketnogo-zala/01-istochniki-klientov.jpg HTTP/1.1" 200 -
+127.0.0.1 - - [18/Dec/2026 09:53:26] "HEAD /blog/prodvizhenie-banketnogo-zala/01-istochniki-klientov-640.webp HTTP/1.1" 200 -
+127.0.0.1 - - [18/Dec/2026 09:53:26] "HEAD /blog/prodvizhenie-banketnogo-zala/02-yandex-direct.jpg HTTP/1.1" 200 -
+127.0.0.1 - - [18/Dec/2026 09:53:26] "HEAD /blog/prodvizhenie-banketnogo-zala/02-yandex-direct-640.webp HTTP/1.1" 200 -
+127.0.0.1 - - [18/Dec/2026 09:53:26] "HEAD /blog/prodvizhenie-banketnogo-zala/01-istochniki-klientov-1080.webp HTTP/1.1" 200 -
+127.0.0.1 - - [18/Dec/2026 09:53:26] "HEAD /blog/prodvizhenie-banketnogo-zala/01-istochniki-klientov-1720.webp HTTP/1.1" 200 -
+127.0.0.1 - - [18/Dec/2026 09:53:26] "HEAD /blog/prodvizhenie-banketnogo-zala/03-kvalifikatsiya-i-bron-1080.webp HTTP/1.1" 200 -
+127.0.0.1 - - [18/Dec/2026 09:53:26] "HEAD /blog/prodvizhenie-banketnogo-zala/02-yandex-direct-1720.webp HTTP/1.1" 200 -
+127.0.0.1 - - [18/Dec/2026 09:53:26] "HEAD /blog/prodvizhenie-banketnogo-zala/02-yandex-direct-1080.webp HTTP/1.1" 200 -
+127.0.0.1 - - [18/Dec/2026 09:53:26] "HEAD /blog/prodvizhenie-banketnogo-zala/03-kvalifikatsiya-i-bron-640.webp HTTP/1.1" 200 -
+127.0.0.1 - - [18/Dec/2026 09:53:26] "HEAD /blog/prodvizhenie-banketnogo-zala/04-prognoz-byudzheta-640.webp HTTP/1.1" 200 -
+127.0.0.1 - - [18/Dec/2026 09:53:26] "HEAD /blog/prodvizhenie-banketnogo-zala/03-kvalifikatsiya-i-bron.jpg HTTP/1.1" 200 -
+127.0.0.1 - - [18/Dec/2026 09:53:26] "HEAD /blog/strategiya-v-yandex-direct/ HTTP/1.1" 200 -
+127.0.0.1 - - [18/Dec/2026 09:53:26] "HEAD /blog/prodvizhenie-banketnogo-zala/03-kvalifikatsiya-i-bron-1720.webp HTTP/1.1" 200 -
+127.0.0.1 - - [18/Dec/2026 09:53:26] "HEAD /tools/raschet-byudzheta-reklamy/ HTTP/1.1" 200 -
+127.0.0.1 - - [18/Dec/2026 09:53:26] "HEAD /blog/kolltreking-dlya-yandeks-direkt/ HTTP/1.1" 200 -
+127.0.0.1 - - [18/Dec/2026 09:53:26] "HEAD /blog/prodvizhenie-banketnogo-zala/04-prognoz-byudzheta-1080.webp HTTP/1.1" 200 -
+127.0.0.1 - - [18/Dec/2026 09:53:26] "HEAD /blog/necelevye-lidy-yandex-direct/ HTTP/1.1" 200 -
+127.0.0.1 - - [18/Dec/2026 09:53:55] "HEAD /blog/prodvizhenie-banketnogo-zala/ HTTP/1.1" 200 -
+127.0.0.1 - - [18/Dec/2026 09:54:09] "GET /blog/prodvizhenie-banketnogo-zala/ HTTP/1.1" 200 -
+127.0.0.1 - - [18/Dec/2026 09:54:09] "HEAD /blog/prodvizhenie-banketnogo-zala/01-istochniki-klientov.jpg HTTP/1.1" 200 -
+127.0.0.1 - - [18/Dec/2026 09:54:09] "HEAD /blog/prodvizhenie-banketnogo-zala/01-istochniki-klientov-640.webp HTTP/1.1" 200 -
+127.0.0.1 - - [18/Dec/2026 09:54:09] "HEAD /blog/prodvizhenie-banketnogo-zala/01-istochniki-klientov-1080.webp HTTP/1.1" 200 -
+127.0.0.1 - - [18/Dec/2026 09:54:09] "HEAD /blog/prodvizhenie-banketnogo-zala/01-istochniki-klientov-1720.webp HTTP/1.1" 200 -
+127.0.0.1 - - [18/Dec/2026 09:54:09] "HEAD /blog/prodvizhenie-banketnogo-zala/02-yandex-direct.jpg HTTP/1.1" 200 -
+127.0.0.1 - - [18/Dec/2026 09:54:09] "HEAD /blog/prodvizhenie-banketnogo-zala/02-yandex-direct-640.webp HTTP/1.1" 200 -
+127.0.0.1 - - [18/Dec/2026 09:54:09] "HEAD /blog/prodvizhenie-banketnogo-zala/02-yandex-direct-1080.webp HTTP/1.1" 200 -
+127.0.0.1 - - [18/Dec/2026 09:54:09] "HEAD /blog/prodvizhenie-banketnogo-zala/02-yandex-direct-1720.webp HTTP/1.1" 200 -
+127.0.0.1 - - [18/Dec/2026 09:54:09] "HEAD /blog/prodvizhenie-banketnogo-zala/03-kvalifikatsiya-i-bron.jpg HTTP/1.1" 200 -
+127.0.0.1 - - [18/Dec/2026 09:54:09] "HEAD /blog/prodvizhenie-banketnogo-zala/03-kvalifikatsiya-i-bron-640.webp HTTP/1.1" 200 -
+127.0.0.1 - - [18/Dec/2026 09:54:09] "HEAD /blog/prodvizhenie-banketnogo-zala/03-kvalifikatsiya-i-bron-1080.webp HTTP/1.1" 200 -
+127.0.0.1 - - [18/Dec/2026 09:54:09] "HEAD /blog/prodvizhenie-banketnogo-zala/03-kvalifikatsiya-i-bron-1720.webp HTTP/1.1" 200 -
+127.0.0.1 - - [18/Dec/2026 09:54:09] "HEAD /blog/prodvizhenie-banketnogo-zala/04-prognoz-byudzheta.jpg HTTP/1.1" 200 -
+127.0.0.1 - - [18/Dec/2026 09:54:09] "HEAD /blog/prodvizhenie-banketnogo-zala/04-prognoz-byudzheta-640.webp HTTP/1.1" 200 -
+127.0.0.1 - - [18/Dec/2026 09:54:09] "HEAD /blog/prodvizhenie-banketnogo-zala/04-prognoz-byudzheta-1080.webp HTTP/1.1" 200 -
+127.0.0.1 - - [18/Dec/2026 09:54:09] "HEAD /blog/prodvizhenie-banketnogo-zala/04-prognoz-byudzheta-1720.webp HTTP/1.1" 200 -
+127.0.0.1 - - [18/Dec/2026 09:54:09] "HEAD /blog/strategiya-v-yandex-direct/ HTTP/1.1" 200 -
+127.0.0.1 - - [18/Dec/2026 09:54:09] "HEAD /blog/reklama-v-yandex-kartah/ HTTP/1.1" 200 -
+127.0.0.1 - - [18/Dec/2026 09:54:09] "HEAD /blog/kolltreking-dlya-yandeks-direkt/ HTTP/1.1" 200 -
+127.0.0.1 - - [18/Dec/2026 09:54:09] "HEAD /tools/raschet-byudzheta-reklamy/ HTTP/1.1" 200 -
+127.0.0.1 - - [18/Dec/2026 09:54:09] "HEAD /blog/offline-conversions-yandex-direct/ HTTP/1.1" 200 -
+127.0.0.1 - - [18/Dec/2026 09:54:09] "HEAD /blog/necelevye-lidy-yandex-direct/ HTTP/1.1" 200 -
+127.0.0.1 - - [18/Dec/2026 09:54:09] "HEAD /blog/nastroyka-yandex-direct/ HTTP/1.1" 200 -
+127.0.0.1 - - [18/Dec/2026 10:14:21] "GET /blog/prodvizhenie-banketnogo-zala/ HTTP/1.1" 200 -
+127.0.0.1 - - [18/Dec/2026 10:14:22] "GET /styles.css?v=20261216-partner-promo HTTP/1.1" 200 -
+127.0.0.1 - - [18/Dec/2026 10:14:22] "GET /script.js?v=20261216-partner-promo HTTP/1.1" 200 -
+127.0.0.1 - - [18/Dec/2026 10:14:52] "GET /blog/prodvizhenie-banketnogo-zala/01-istochniki-klientov-1080.webp HTTP/1.1" 200 -
+127.0.0.1 - - [18/Dec/2026 10:14:59] "GET /blog/prodvizhenie-banketnogo-zala/02-yandex-direct-1080.webp HTTP/1.1" 200 -
+127.0.0.1 - - [18/Dec/2026 10:15:03] "GET /blog/prodvizhenie-banketnogo-zala/03-kvalifikatsiya-i-bron-1080.webp HTTP/1.1" 200 -
+127.0.0.1 - - [18/Dec/2026 10:15:05] "GET /blog/prodvizhenie-banketnogo-zala/04-prognoz-byudzheta-1080.webp HTTP/1.1" 200 -
+127.0.0.1 - - [18/Dec/2026 10:23:26] "GET /blog/prodvizhenie-sanatoriya/ HTTP/1.1" 200 -
+127.0.0.1 - - [18/Dec/2026 14:51:35] "GET /blog/yandex-direct-v-uzkoy-nishe/ HTTP/1.1" 200 -
+127.0.0.1 - - [18/Dec/2026 14:51:56] "GET /blog/kak-proverit-spros-na-tovar-ili-uslugu/ HTTP/1.1" 200 -
+127.0.0.1 - - [18/Dec/2026 14:51:56] "GET /blog/offline-conversions-yandex-direct/ HTTP/1.1" 200 -
+127.0.0.1 - - [18/Dec/2026 14:51:56] "GET /cases/stock-buyout-high-ticket-yandex-direct/ HTTP/1.1" 200 -
+127.0.0.1 - - [18/Dec/2026 14:51:56] "GET /blog/kvalifikaciya-lidov-v-prodazhah/ HTTP/1.1" 200 -
+127.0.0.1 - - [18/Dec/2026 14:51:56] "GET /blog/paketnaya-strategiya-yandex-direct/ HTTP/1.1" 200 -
+127.0.0.1 - - [18/Dec/2026 14:51:56] "GET /blog/obuchenie-strategii-yandex-direct/ HTTP/1.1" 200 -
+----------------------------------------
+Exception occurred during processing of request from ('127.0.0.1', 61562)
+Traceback (most recent call last):
+  File "C:\Users\user\AppData\Local\Programs\Python\Python312\Lib\socketserver.py", line 697, in process_request_thread
+    self.finish_request(request, client_address)
+  File "C:\Users\user\AppData\Local\Programs\Python\Python312\Lib\http\server.py", line 1311, in finish_request
+    self.RequestHandlerClass(request, client_address, self,
+  File "C:\Users\user\AppData\Local\Programs\Python\Python312\Lib\http\server.py", line 672, in __init__
+    super().__init__(*args, **kwargs)
+  File "C:\Users\user\AppData\Local\Programs\Python\Python312\Lib\socketserver.py", line 766, in __init__
+    self.handle()
+  File "C:\Users\user\AppData\Local\Programs\Python\Python312\Lib\http\server.py", line 436, in handle
+    self.handle_one_request()
+  File "C:\Users\user\AppData\Local\Programs\Python\Python312\Lib\http\server.py", line 404, in handle_one_request
+    self.raw_requestline = self.rfile.readline(65537)
+                           ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\user\AppData\Local\Programs\Python\Python312\Lib\socket.py", line 720, in readinto
+    return self._sock.recv_into(b)
+           ^^^^^^^^^^^^^^^^^^^^^^^
+ConnectionResetError: [WinError 10054] Удаленный хост принудительно разорвал существующее подключение
+----------------------------------------
+127.0.0.1 - - [18/Dec/2026 14:52:05] "GET /blog/kak-proverit-spros-na-tovar-ili-uslugu/ HTTP/1.1" 200 -
+127.0.0.1 - - [18/Dec/2026 14:52:05] "GET /cases/stock-buyout-high-ticket-yandex-direct/ HTTP/1.1" 200 -
+127.0.0.1 - - [18/Dec/2026 14:52:05] "GET /blog/obuchenie-strategii-yandex-direct/ HTTP/1.1" 200 -
+127.0.0.1 - - [18/Dec/2026 14:52:05] "GET /blog/paketnaya-strategiya-yandex-direct/ HTTP/1.1" 200 -
+127.0.0.1 - - [18/Dec/2026 14:52:05] "GET /blog/offline-conversions-yandex-direct/ HTTP/1.1" 200 -
+127.0.0.1 - - [18/Dec/2026 14:52:05] "GET /blog/kvalifikaciya-lidov-v-prodazhah/ HTTP/1.1" 200 -
+127.0.0.1 - - [18/Dec/2026 14:52:05] "GET /tools/stoimost-lida/ HTTP/1.1" 200 -
+127.0.0.1 - - [18/Dec/2026 14:52:05] "GET /tools/raschet-byudzheta-reklamy/ HTTP/1.1" 200 -
+127.0.0.1 - - [18/Dec/2026 14:52:05] "GET /blog/audit-yandex-direct/ HTTP/1.1" 200 -
+127.0.0.1 - - [18/Dec/2026 14:52:05] "GET / HTTP/1.1" 200 -
+127.0.0.1 - - [18/Dec/2026 14:52:05] "GET /blog/yandex-direct-dlya-b2b/ HTTP/1.1" 200 -
+127.0.0.1 - - [18/Dec/2026 14:52:05] "GET /blog/obuchenie-strategii-yandex-direct/ HTTP/1.1" 200 -
+127.0.0.1 - - [18/Dec/2026 14:52:05] "GET /blog/masshtabirovanie-yandex-direct/ HTTP/1.1" 200 -
+127.0.0.1 - - [18/Dec/2026 14:58:40] "GET /blog/yandex-direct-v-uzkoy-nishe/ HTTP/1.1" 200 -
+127.0.0.1 - - [18/Dec/2026 14:58:40] "GET /styles.css?v=20261216-partner-promo HTTP/1.1" 304 -
+127.0.0.1 - - [18/Dec/2026 14:58:40] "GET /script.js?v=20261216-partner-promo HTTP/1.1" 304 -
+127.0.0.1 - - [18/Dec/2026 14:58:40] "GET /blog/yandex-direct-v-uzkoy-nishe/01-tipy-uzkih-nish-1080.webp HTTP/1.1" 200 -
+127.0.0.1 - - [18/Dec/2026 14:58:40] "GET /favicon.ico HTTP/1.1" 304 -
+127.0.0.1 - - [18/Dec/2026 14:58:40] "GET /favicon-32x32.png HTTP/1.1" 200 -
+127.0.0.1 - - [18/Dec/2026 14:58:59] "GET /blog/yandex-direct-v-uzkoy-nishe/02-semantika-i-spros-1080.webp HTTP/1.1" 200 -
+127.0.0.1 - - [18/Dec/2026 14:59:12] "GET /blog/yandex-direct-v-uzkoy-nishe/03-obuchenie-strategii-1080.webp HTTP/1.1" 200 -
+127.0.0.1 - - [18/Dec/2026 14:59:21] "GET /blog/yandex-direct-v-uzkoy-nishe/04-stoimost-kvalificirovannogo-lida-1080.webp HTTP/1.1" 200 -
+127.0.0.1 - - [18/Dec/2026 14:59:25] "GET /blog/yandex-direct-v-uzkoy-nishe/05-predel-masshtabirovaniya-1080.webp HTTP/1.1" 200 -

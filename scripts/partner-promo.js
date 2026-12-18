@@ -1,5 +1,5 @@
 const partnerPromoEnabled = true;
-const partnerPromoAssetVersion = "20261216-partner-promo";
+const partnerPromoAssetVersion = "20261218-author-max";
 const erid = "MvGzQC9JbZnS6fV7FX2kfMjb";
 const partnerUrl = "https://business.yandex.ru/distra?partnerNameRef=of_naklikayru&amp;promocodes=PERK-E2B5-4D60-BDBE&amp;erid=" + erid;
 
