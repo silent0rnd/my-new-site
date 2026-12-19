@@ -2,6 +2,55 @@
   "version": 1,
   "articles": [
     {
+      "slug": "prodvizhenie-koucha",
+      "topic": "marketing",
+      "topicLabel": "Маркетинг",
+      "tags": [
+        "economics",
+        "campaign-setup",
+        "specialist",
+        "avito",
+        "lead-generation"
+      ],
+      "intent": "instruction"
+    },
+    {
+      "slug": "prodvizhenie-proektirovaniya-domov",
+      "topic": "marketing",
+      "topicLabel": "Маркетинг",
+      "tags": [
+        "economics",
+        "avito",
+        "seo",
+        "lead-generation"
+      ],
+      "intent": "instruction"
+    },
+    {
+      "slug": "prodvizhenie-modelnoy-shkoly",
+      "topic": "marketing",
+      "topicLabel": "Маркетинг",
+      "tags": [
+        "economics",
+        "lead-generation"
+      ],
+      "intent": "instruction"
+    },
+    {
+      "slug": "prodvizhenie-proizvodstva-upakovki",
+      "topic": "production",
+      "topicLabel": "Производство и B2B",
+      "tags": [
+        "manufacturing",
+        "b2b",
+        "economics",
+        "avito",
+        "seo",
+        "lead-generation"
+      ],
+      "intent": "instruction"
+    },
+    {
       "slug": "prodvizhenie-kosmetiki-sobstvennogo-proizvodstva",
       "topic": "production",
       "topicLabel": "Производство и B2B",

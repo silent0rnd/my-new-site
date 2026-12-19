@@ -1,0 +1,25 @@
+{
+  "placements": [
+    {
+      "source": "C:/Users/user/.codex/generated_images/01a28f46-2805-7b33-bb15-4f861a2c804e/exec-060921c4-e328-4e2f-bd01-e89971ca9304.png",
+      "number": 1,
+      "before": "С чего начать продвижение коуча"
+    },
+    {
+      "source": "C:/Users/user/.codex/generated_images/01a28f46-2805-7b33-bb15-4f861a2c804e/exec-afc50257-2cd9-4d43-889f-e122ae6cef67.png",
+      "number": 2,
+      "before": "Авито и профильные площадки"
+    },
+    {
+      "source": "C:/Users/user/.codex/generated_images/01a28f46-2805-7b33-bb15-4f861a2c804e/exec-2a01b05d-0a9b-439d-859e-203740e7dd03.png",
+      "after": "Например, в расчётной воронке расход",
+      "number": 3
+    },
+    {
+      "source": "C:/Users/user/.codex/generated_images/01a28f46-2805-7b33-bb15-4f861a2c804e/exec-d20170e0-1dc0-42f2-919d-9edb2707eef5.png",
+      "after": "Другой пример: пакет из шести сессий",
+      "number": 4
+    }
+  ],
+  "cover": "01-prodvizhenie-koucha.jpg"
+}
