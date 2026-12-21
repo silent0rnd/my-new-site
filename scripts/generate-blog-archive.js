@@ -957,12 +957,33 @@ articles.forEach((article) => updateRelatedArticles(article, articles));
 const authorBlocks = updateAllArticleAuthorBlocks();
 
 const pages = Array.from({ length: Math.ceil(cards.length / pageSize) }, (_, index) => cards.slice(index * pageSize, (index + 1) * pageSize));
-const pageLastmod = (pageCards) => pageCards.reduce((latest, card) => {
-  const date = cardDate(card);
-  return date > latest ? date : latest;
-}, "0000-00-00");
-write(path.join(blogDir, "index.html"), pageHtml(pages[0], 1, pages.length, cards));
-for (let index = 1; index < pages.length; index += 1) write(path.join(blogDir, "page", String(index + 1), "index.html"), pageHtml(pages[index], index + 1, pages.length, cards));
+const sitemapPath = path.join(root, "sitemap.xml");
+const previousSitemap = read(sitemapPath);
+const archiveDate = new Date().toLocaleDateString("sv-SE");
+const archiveLastmod = new Map();
+
+function archiveCardSignature(html) {
+  return JSON.stringify(getCards(html).map((card) => [
+    cardKey(card),
+    plainText(card),
+    card.match(/<img\b[^>]*\bsrc="([^"]+)"/)?.[1]?.replace(/^(?:\.\.\/)+/, "") || "",
+    card.match(/<img\b[^>]*\balt="([^"]*)"/)?.[1] || "",
+  ]));
+}
+
+function writeArchivePage(pageCards, index) {
+  const page = index + 1;
+  const archivePath = index === 0 ? path.join(blogDir, "index.html") : path.join(blogDir, "page", String(page), "index.html");
+  const url = siteUrl + (index === 0 ? "/blog/" : "/blog/page/" + page + "/");
+  const html = pageHtml(pageCards, page, pages.length, cards);
+  const previousEntry = previousSitemap.match(new RegExp("<url>\\s*<loc>" + escapeRegExp(url) + "<\\/loc>[\\s\\S]*?<\\/url>"))?.[0];
+  const previousDate = previousEntry?.match(/<lastmod>(\d{4}-\d{2}-\d{2})<\/lastmod>/)?.[1];
+  const unchanged = fs.existsSync(archivePath) && archiveCardSignature(read(archivePath)) === archiveCardSignature(html);
+  archiveLastmod.set(url, unchanged && previousDate ? previousDate : archiveDate);
+  write(archivePath, html);
+}
+
+pages.forEach(writeArchivePage);
 
 const pageRoot = path.join(blogDir, "page");
 if (fs.existsSync(pageRoot)) {
@@ -972,8 +993,9 @@ if (fs.existsSync(pageRoot)) {
   }
 }
 
-const sitemapPath = path.join(root, "sitemap.xml");
-let sitemap = read(sitemapPath).replace(/\s*<url>\s*<loc>https:\/\/naklikay\.ru\/blog\/page\/\d+\/<\/loc>[\s\S]*?<\/url>/g, "");
+let sitemap = previousSitemap.replace(/\s*<url>\s*<loc>https:\/\/naklikay\.ru\/blog\/page\/\d+\/<\/loc>[\s\S]*?<\/url>/g, "");
+const blogEntryPattern = new RegExp("<url>\\s*<loc>" + escapeRegExp(siteUrl + "/blog/") + "<\\/loc>[\\s\\S]*?<\\/url>");
+sitemap = sitemap.replace(blogEntryPattern, (entry) => entry.replace(/<lastmod>\d{4}-\d{2}-\d{2}<\/lastmod>/, "<lastmod>" + archiveLastmod.get(siteUrl + "/blog/") + "</lastmod>"));
 let targetArticleEntry = "";
 let updatedArticleLastmod = 0;
 if (targetArticleSlug) {
@@ -995,7 +1017,7 @@ if (targetArticleSlug) {
     targetArticleEntry = `  <url><loc>${articleUrl}</loc><lastmod>${modifiedDate}</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>`;
   }
 }
-const generatedPages = pages.slice(1).map((pageCards, index) => `  <url>\n    <loc>${siteUrl}/blog/page/${index + 2}/</loc>\n    <lastmod>${pageLastmod(pageCards)}</lastmod>\n    <changefreq>weekly</changefreq>\n    <priority>0.6</priority>\n  </url>`).join("\n");
+const generatedPages = pages.slice(1).map((pageCards, index) => `  <url>\n    <loc>${siteUrl}/blog/page/${index + 2}/</loc>\n    <lastmod>${archiveLastmod.get(siteUrl + "/blog/page/" + (index + 2) + "/")}</lastmod>\n    <changefreq>weekly</changefreq>\n    <priority>0.6</priority>\n  </url>`).join("\n");
 const generatedSitemapEntries = [targetArticleEntry, generatedPages].filter(Boolean).join("\n");
 if (generatedSitemapEntries) sitemap = sitemap.replace("</urlset>", `${generatedSitemapEntries}\n</urlset>`);
 write(sitemapPath, sitemap);
