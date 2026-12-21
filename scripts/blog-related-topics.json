@@ -2,6 +2,42 @@
   "version": 1,
   "articles": [
     {
+      "slug": "prodvizhenie-tatu-salona",
+      "topic": "local-promotion",
+      "topicLabel": "Локальное продвижение",
+      "tags": [
+        "economics",
+        "avito",
+        "lead-generation"
+      ],
+      "intent": "instruction"
+    },
+    {
+      "slug": "prodvizhenie-fasadnyh-rabot",
+      "topic": "marketing",
+      "topicLabel": "Маркетинг",
+      "tags": [
+        "economics",
+        "ad-formats",
+        "traffic-quality",
+        "avito",
+        "lead-generation"
+      ],
+      "intent": "problem"
+    },
+    {
+      "slug": "tsifrovaya-naruzhnaya-reklama-yandex-direct",
+      "topic": "metrics",
+      "topicLabel": "Показатели рекламы",
+      "tags": [
+        "analytics",
+        "economics",
+        "campaign-setup",
+        "lead-generation"
+      ],
+      "intent": "instruction"
+    },
+    {
       "slug": "prodvizhenie-koucha",
       "topic": "marketing",
       "topicLabel": "Маркетинг",

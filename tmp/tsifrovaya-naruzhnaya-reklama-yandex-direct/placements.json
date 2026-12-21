@@ -1,0 +1,10 @@
+{
+  "cover": "01-formaty-dooh.jpg",
+  "placements": [
+    { "number": 1, "before": "Как расширялась сеть Яндекса", "source": "C:/Users/user/.codex/generated_images/01a2985a-59eb-7922-b0d0-ae030e2421c2/exec-ae2ebd35-3d48-4070-be23-ef8dbc8f45eb.png" },
+    { "number": 2, "after": "В отличие от поисковой рекламы, экран не имеет обычной кликабельной ссылки.", "source": "C:/Users/user/.codex/generated_images/01a2985a-59eb-7922-b0d0-ae030e2421c2/exec-de95e22f-9fa5-4d0f-97a4-401557ad882c.png" },
+    { "number": 3, "after": "Если формат позволяет, используйте категории витрин партнёров.", "source": "C:/Users/user/.codex/generated_images/01a2985a-59eb-7922-b0d0-ae030e2421c2/exec-544a00b0-fa0b-4796-887d-3a07f471c4e9.png" },
+    { "number": 4, "after": "В результате клиника получает отдельно число звонков, квалифицированных лидов, записей и новых платящих клиентов, связанных со статическим номером.", "source": "C:/Users/user/.codex/generated_images/01a2985a-59eb-7922-b0d0-ae030e2421c2/exec-b7c4023d-9402-47fa-afc5-13c15ed373bb.png" },
+    { "number": 5, "after": "Дробное значение 8,25 - математическое ожидание сценария, а не фактическое количество клиентов.", "source": "C:/Users/user/.codex/generated_images/01a2985a-59eb-7922-b0d0-ae030e2421c2/exec-6f993484-7a1d-490a-a827-cb3f320df48c.png" }
+  ]
+}

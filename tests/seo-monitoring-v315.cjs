@@ -14,8 +14,8 @@ assert.equal(reviewBand_(101),'100+');assert.equal(reviewBand_(null),'Нет п�
 assert.equal(queryDailyKey_('2026-12-01',query,'/a'),queryDailyKey_('2026-12-01',query,'/b'));
 assert.equal(querySimilarity_('как настроить директ','как отключить директ'),0);
 let cards=[1,1,1,1,2,2,3,4,5,5].map((group,i)=>({available:true,url:String(i),row:[],info:{saved:[]},group,reviewed:'',score:i}));
-const week=reviewRotate_(cards,'2026-12-07');assert.equal(week.length,7);assert.equal(week.map(c=>c.group).join(''),'1122345');
-week.forEach(c=>c.reviewed='2026-12-07');assert(reviewRotate_(cards,'2026-12-14').some(c=>!week.includes(c)));
+const month=reviewRotate_(cards,'2026-12-01');assert.equal(month.length,10);assert.equal(month.map(c=>c.group).join(''),'1111223455');
+assert.equal(month[0].score,3);
 const change={date:'2026-11-01',url,publicationDate:'2026-11-01',recrawlDate:'2026-11-03'};
 const daily=Array.from({length:64},(_,i)=>[reviewDay_('2026-10-04',i),'','','',url,10,1]);
 let effect=buildSeoChangeEffect_([change],{[path]:reg},new Map(),daily,'2026-12-08',new Map(),new Set());
@@ -28,7 +28,7 @@ let saved=[],meta=['2026-08-01','2026-12-01','','','','HTML проверен'],i
 options.review={sh:{getRange:()=>({setValues(){}})},extra:[saved],today:moscowDate_(),week:'2026-12-07',byPath:new Map([[path,info]]),docs:[info],external:new Map(),calendar:Array.from({length:56},(_,i)=>reviewDay_('2026-12-08',-i))};
 reviewSheet_=(ss,name,headers,rows)=>rows.forEach(row=>assert.equal(row.length,headers.length,name));
 const ranks=readSeoRankChecks_([nohit]),prio=buildSeoPriorities_(options,ranks,new Map(),new Map());
-reviewPlan_(ss,options,prio,ranks,new Map(),daily);assert.equal(prio[0][4],'Сверить источники');
+reviewPlan_(ss,options,prio,ranks,new Map(),daily);assert.equal(prio[0][4],'Проверить причину');
 metrikaApiGet_=(t,p,params)=>({contains_sensitive_data:params.metrics.includes('goal'),data:[{dimensions:[{name:'/blog/test/'}],metrics:params.metrics.split(',').map(()=>2)}]});
 const m=metrikaFetchLandingReport_('test',1,'2026-11-01','2026-11-28');assert(m.partial);assert.equal(Object.values(m.byPath)[0].visits,2);
 metrikaApiGet_=()=>({contains_sensitive_data:true,data:[],total_rows:0});
@@ -39,7 +39,7 @@ assert.equal(late[0][10],'Правка позже данных Вебмасте�
 const far=readSeoRankChecks_([hit.slice(0,6).concat([99,100])]);
 const farRows=buildSeoPriorities_(options,far,new Map(),new Map());
 reviewPlan_(ss,options,farRows,far,new Map(),daily);
-assert.equal(farRows[0][4],'Сверить источники');
+assert.equal(farRows[0][4],'Проверить причину');
 const unverified={date:'2026-12-09',liveVersion:'2026-12-09',url,localPending:false};
 assert(articleUnderObservation_(unverified,'2026-12-10'));
 assert(!articleUnderObservation_(unverified,'2027-01-10'));

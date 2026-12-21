@@ -306,6 +306,9 @@ function relatedArticlesFor(article, articles) {
   }
 
   const selectedSlugs = {
+    "prodvizhenie-tatu-salona": ["prodvizhenie-manikyurnogo-salona", "reklama-salona-krasoty-kosmetologii-yandex-direct", "kvalifikaciya-lidov-v-prodazhah"],
+    "prodvizhenie-fasadnyh-rabot": ["prodvizhenie-krovelnyh-rabot-2027", "prodvizhenie-stroitelstva-fundamentov", "prodvizhenie-stroitelnoy-kompanii-v-2026-godu"],
+    "tsifrovaya-naruzhnaya-reklama-yandex-direct": ["mediynaya-reklama-dlya-biznesa", "kolltreking-dlya-yandeks-direkt", "atributsiya-v-yandex-metrike"],
     "prodvizhenie-koucha": ["kvalifikaciya-lidov-v-prodazhah", "konversiya-lida-v-prodazhu", "stoimost-privlecheniya-klienta-cac"],
     "prodvizhenie-proektirovaniya-domov": ["yandex-direct-stroitelstvo-domov", "prodvizhenie-landshaftnogo-dizayna", "kvalifikaciya-lidov-v-prodazhah"],
     "prodvizhenie-modelnoy-shkoly": ["prodvizhenie-detskih-centrov-kruzhkov-sekcij", "prodvizhenie-studii-tancev", "prodvizhenie-shkoly-vokala"],
