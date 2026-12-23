@@ -306,6 +306,7 @@ function relatedArticlesFor(article, articles) {
   }
 
   const selectedSlugs = {
+    "konsultatsiya-marketologa-online": ["uslugi-direktologa", "audit-yandex-direct", "prognoz-byudzheta-yandex-direct"],
     "prodvizhenie-tatu-salona": ["prodvizhenie-manikyurnogo-salona", "reklama-salona-krasoty-kosmetologii-yandex-direct", "kvalifikaciya-lidov-v-prodazhah"],
     "prodvizhenie-fasadnyh-rabot": ["prodvizhenie-krovelnyh-rabot-2027", "prodvizhenie-stroitelstva-fundamentov", "prodvizhenie-stroitelnoy-kompanii-v-2026-godu"],
     "tsifrovaya-naruzhnaya-reklama-yandex-direct": ["mediynaya-reklama-dlya-biznesa", "kolltreking-dlya-yandeks-direkt", "atributsiya-v-yandex-metrike"],
@@ -718,7 +719,7 @@ function updateArticleTableOfContents(html, slug) {
   return `${withoutExistingToc.slice(0, contentStart)}${contentWithToc}${withoutExistingToc.slice(authorIndex)}`;
 }
 
-function articleAuthorHtml() {
+function articleAuthorHtml(slug) {
   return `<aside class="article-author" data-author-card="interactive" aria-label="Об авторе">
   <span class="article-author__stud" aria-hidden="true"></span><span class="article-author__stud" aria-hidden="true"></span>
   <div class="article-author__actions">
@@ -739,7 +740,7 @@ function articleAuthorHtml() {
             <div class="article-author__proof"><strong>40+</strong><span>кейсов</span></div>
             <div class="article-author__proof"><strong>200+ млн</strong><span>бюджета освоено</span></div>
           </div>
-          <p class="article-author__offer"><span>Ведение вашего проекта</span><strong>от 30&nbsp;000&nbsp;₽</strong><span>в месяц</span></p>
+          ${slug === "konsultatsiya-marketologa-online" ? "" : '<p class="article-author__offer"><span>Ведение вашего проекта</span><strong>от 30&nbsp;000&nbsp;₽</strong><span>в месяц</span></p>'}
         </div>
       </div>
     </div>
@@ -774,7 +775,7 @@ function updateAllArticleAuthorBlocks({ promoOnly = false } = {}) {
     if (!authorMatch) continue;
 
     found += 1;
-    const author = promoOnly ? authorMatch[0] : articleAuthorHtml();
+    const author = promoOnly ? authorMatch[0] : articleAuthorHtml(item.name);
     const promo = renderPartnerPromo(currentHtml.includes("\r\n") ? "\r\n" : "\n");
     const nextHtml = updateArticleAssetVersion(
       removePartnerPromo(currentHtml).replace(articleAuthorPattern, () => author + promo)
@@ -801,7 +802,7 @@ function updateRelatedArticles(article, articles) {
   const candidates = relatedArticlesFor(article, articles);
   const promo = renderPartnerPromo(currentHtml.includes("\r\n") ? "\r\n" : "\n");
   const nextHtml = updateArticleAssetVersion(
-    withTableOfContents.replace(articleAuthorPattern, () => articleAuthorHtml() + promo + relatedArticlesHtml(candidates))
+    withTableOfContents.replace(articleAuthorPattern, () => articleAuthorHtml(article.slug) + promo + relatedArticlesHtml(candidates))
   );
   if (nextHtml !== currentHtml) write(articlePath, nextHtml);
 }

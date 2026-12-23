@@ -2,6 +2,17 @@
   "version": 1,
   "articles": [
     {
+      "slug": "konsultatsiya-marketologa-online",
+      "topic": "education",
+      "topicLabel": "Онлайн-образование",
+      "tags": [
+        "analytics",
+        "economics",
+        "website"
+      ],
+      "intent": "strategy"
+    },
+    {
       "slug": "prodvizhenie-tatu-salona",
       "topic": "local-promotion",
       "topicLabel": "Локальное продвижение",

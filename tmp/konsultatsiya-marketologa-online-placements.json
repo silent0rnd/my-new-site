@@ -1,0 +1,25 @@
+{
+  "placements": [
+    {
+      "number": 1,
+      "before": "Обсудить консультацию",
+      "source": "C:\\Users\\user\\.codex\\generated_images\\01a29d11-8ce6-73f1-ae5d-d63077ef88f2\\exec-b517a973-8a45-468f-9fae-fe960a9bd89b.png"
+    },
+    {
+      "number": 2,
+      "before": "Консультация по Яндекс Директу",
+      "source": "C:\\Users\\user\\.codex\\generated_images\\01a29d11-8ce6-73f1-ae5d-d63077ef88f2\\exec-37abe3b5-712f-4f19-876c-aefdb4a8a41d.png"
+    },
+    {
+      "number": 3,
+      "source": "C:\\Users\\user\\.codex\\generated_images\\01a29d11-8ce6-73f1-ae5d-d63077ef88f2\\exec-aa6c9ce1-4989-4906-808c-004b6250432d.png",
+      "after": "Во втором сценарии стоимость обычной заявки"
+    },
+    {
+      "number": 4,
+      "before": "Какие материалы подготовить",
+      "source": "C:\\Users\\user\\.codex\\generated_images\\01a29d11-8ce6-73f1-ae5d-d63077ef88f2\\exec-880b7f06-8c1e-4a4d-b7ac-62fc12caf155.png"
+    }
+  ],
+  "cover": "01-konsultatsiya-marketologa.jpg"
+}
