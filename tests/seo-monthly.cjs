@@ -30,12 +30,88 @@ function setupTest(){
   console.log('OK: setup, repeat without duplicates, no paid requests');
 }
 vm.runInNewContext(js+'\n'+setupTest.toString()+'\nsetupTest()', {assert,console});
+function coverageTest(){
+  const blog='https://naklikay.ru/blog/one/',newBlog='https://naklikay.ru/blog/two/',newCase='https://naklikay.ru/cases/three/';
+  const row=[blog,'Статья',225,'реклама','реклама бизнеса','реклама услуг'];
+  const incomplete=[newBlog,'Статья',225,'настройка'];
+  const coverage=tvTargets_([row,incomplete],[blog,newBlog,newCase]);
+  assert.equal(coverage.covered,1);
+  assert.equal(coverage.pending.length,2);
+  assert.equal(coverage.expected,6);
+  assert.equal(tvTargets_([], [blog]).covered,0);
+  assert.throws(()=>tvTargets_([row,row],[blog]));
+  assert.throws(()=>tvTargets_([row],[newBlog]));
+  let sheetRows=[['URL к подбору запросов','Задание'],[newBlog,'Подобрать'],[newCase,'Подобрать']];
+  const sheet={getMaxColumns:()=>26,getLastRow:()=>sheetRows.length,getMaxRows:()=>100,
+    getRange:()=>({getValues:()=>sheetRows,setValues:r=>{sheetRows=r;},setFontWeight(){}})};
+  tvWriteCoverage_(sheet,coverage);
+  assert.equal(sheetRows.length,3);
+  tvWriteCoverage_(sheet,tvTargets_([row],[blog]));
+  assert.deepEqual(sheetRows.slice(1),[['',''],['','']]);
+  sheetRows=[['Данные','Другой заголовок']];
+  assert.throws(()=>tvWriteCoverage_(sheet,coverage));
+  const next=tvAt_('2026-12',26,'00:15');
+  Date.now=()=>tvAt_('2026-12',25,'12:00');
+  moscowDate_=()=>'2026-12-25';
+  assert.equal(tvNextPriceTime_(),next);
+  let scheduled=[];
+  tvTrigger_=(handler,at)=>scheduled.push([handler,at]);
+  tvTime_=()=> '2026-12-26 00:15';
+  tvSetupStatus_=()=>{};
+  tvQuote_=()=>tvAssert_(false,'Нулевая цена API');
+  assert.equal(tvPrepareNextPrice_({}, {}, {}, {coverage}),null);
+  assert.deepEqual(scheduled,[['tvRefreshPrice',next]]);
+  tvQuote_=()=>({cost:540});
+  assert.equal(tvPrepareNextPrice_({}, {}, {}, {coverage}).cost,540);
+  assert.equal(scheduled.length,1);
+  console.log('OK: new and incomplete pages, queue cleanup, price-only retry');
+}
+vm.runInNewContext(js+'\n'+coverageTest.toString()+'\ncoverageTest()', {assert,console,Utilities:{formatDate:d=>d.toISOString().slice(0,10)}});
+function nightScheduleTest(){
+  const saved={TV_NEXT:'2027-01'};
+  const calls=[],written=[];
+  PropertiesService.getScriptProperties=()=>({getProperty:key=>saved[key],setProperty:(key,value)=>{saved[key]=value;},deleteProperty:key=>{delete saved[key];}});
+  SpreadsheetApp.getActiveSpreadsheet=()=>({getSheetByName:()=>({getRange:()=>({setValues:rows=>written.push(rows)})})});
+  Date.now=()=>tvAt_('2026-12',25,'10:00');
+  moscowDate_=()=>'2026-12-25';
+  tvTrigger_=(name,at)=>calls.push([name,at]);
+  tvSchedule_();
+  assert.equal(saved.TV_NEXT,'2027-01-25 00:00');
+  assert.deepEqual(calls,[['tvPrepareMonthly',tvAt_('2027-01',25,'00:00')]]);
+  tvSchedule_();
+  assert.equal(calls.length,1);
+  assert.deepEqual(written.at(-1),[['Расчёт МСК','2027-01-25 00:00']]);
+  const sheet={getRange:()=>({setValues:rows=>written.push(rows),setNumberFormat(){}})};
+  tvSheet_=()=>sheet;
+  tvConfig_=()=>({id:9});
+  tvProject_=()=>({status_positions:0,positions_time:'2026-11-25 01:00:00'});
+  configureTopvisorRecovery();
+  assert.equal(saved.TV_RECOVERY_DAY,'2026-12-26');
+  assert.equal(saved.TV_NEXT,'2027-01-25 00:00');
+  assert.deepEqual(calls.at(-1),['tvPrepareRecovery',tvAt_('2026-12',26,'00:00')]);
+  assert.deepEqual(written.at(-1),[['Разовый расчёт МСК','2026-12-26 00:00']]);
+  saved['TV_2026-12']=JSON.stringify({sent:[{}]});
+  assert.throws(()=>configureTopvisorRecovery(),/Повтор запрещён/);
+  assert.equal(calls.length,2);
+  const triggers=['tvPrepareMonthly','tvPrepareRecovery','runSeoRefreshAuto'],deleted=[];
+  ScriptApp.getProjectTriggers=()=>triggers.map(handler=>({getHandlerFunction:()=>handler}));
+  ScriptApp.deleteTrigger=trigger=>deleted.push(trigger.getHandlerFunction());
+  cancelTopvisorRecovery();
+  assert.deepEqual(deleted,['tvPrepareRecovery']);
+  assert.equal(saved.TV_RECOVERY_DAY,undefined);
+  assert.equal(saved.TV_NEXT,'2027-01-25 00:00');
+  assert.deepEqual(written.at(-1),[['Разовый расчёт МСК','Отменён: 2026-12-26 00:00']]);
+  console.log('OK: legacy evening trigger migration and night schedule');
+}
+vm.runInNewContext(js+'\n'+nightScheduleTest.toString()+'\nnightScheduleTest()', {assert,console,PropertiesService:{},SpreadsheetApp:{flush(){}},LockService:{getDocumentLock:()=>({waitLock(){},releaseLock(){}})},ScriptApp:{getProjectTriggers:()=>[{getHandlerFunction:()=> 'tvPrepareMonthly'}]},Utilities:{formatDate:d=>d.toISOString().slice(0,10)}});
 function run(){
-  const m='2026-12',at=tvAt_(m,25,'00:00'),ack='a|2026-12-24T23:01:00+03:00';
-  const state={m,stamp:'2026-12-24 22:45:00',nonce:'a',sent:[],hash:'H',cost:40000};
-  const guard=(over={},receipt=ack,time=at+60000,cost=40000,hash='H',money=40000)=>tvGuard_(Object.assign({},state,over),receipt,time,cost,hash,money);
-  assert.equal(guard(),0);assert.equal(guard({},ack,at),60000);
-  for(const args of [[{},''],[{sent:[{}]}],[{stopped:true}],[{},ack,at+18000000],[{},ack,at,41000],[{},ack,at,39000],[{},ack,at,40000,'Z'],[{},ack,at,40000,'H',39999],[{cost:40001},ack,at,40001]]) assert.throws(()=>guard(...args));
+  const m='2026-12',at=tvAt_(m,25,'00:00');
+  assert.equal(TV_LIMIT_KOP,130000);
+  const state={m,stamp:'2026-12-25 00:00:00',nonce:'a',sent:[],hash:'H',cost:130000};
+  const guard=(over={},time=at+60000,cost=130000,hash='H',money=130000)=>tvGuard_(Object.assign({},state,over),time,cost,hash,money);
+  assert.doesNotThrow(()=>guard());assert.doesNotThrow(()=>guard({},at));
+  assert.doesNotThrow(()=>guard({cost:121140},at,121140));
+  for(const args of [[{stamp:'2026-12-24 22:45:00'}],[{sent:[{}]}],[{stopped:true}],[{},at-1000],[{},at+18000000],[{},at,130001],[{},at,129999],[{},at,130000,'Z'],[{},at,130000,'H',129999],[{cost:130001},at,130001,'H',130001]]) assert.throws(()=>guard(...args));
   const cfg={id:123,user:123,minimum:0},pack={body:{groups_ids:[52]},keys:new Map([['статья',['https://naklikay.ru/blog/test/']]])};
   const p={searchers:[{key:0,regions:[0,2].map((device,i)=>({key:225,lang:'ru',device,depth:1,index:i}))}]};
   pack.regions=tvRegions_(p,225);
@@ -92,15 +168,17 @@ function run(){
   Date.now=()=>at+61000;
   assert.throws(()=>tvSendNext_(params,{}, {getRange:()=>({setValue(){}})},cfg,{packs:[pack],hash:'H'},()=>saved.push(JSON.stringify(params))),/timeout/);
   assert.equal(calls,1);assert.equal(JSON.parse(saved[0]).sent.length,1);
-  assert.throws(()=>tvGuard_(params,ack,Date.now(),15002,'H',45000));
+  assert.throws(()=>tvGuard_(params,Date.now(),15002,'H',45000));
   console.log('OK: 10 articles + 10 cases, PRO gap, controls, regions, history, timing, budget, interrupted request');
 }
 vm.runInNewContext(js+'\n'+run.toString()+'\nrun()', {assert,console,SpreadsheetApp:{flush(){}},Utilities:{formatDate:d=>d.toISOString().slice(0,10)}});
-function monthlyCycle(nightOnly){
-  let time=tvAt_('2026-12',24,'22:45'),sends=0,partial=false;
+function monthlyCycle(nightOnly,recovery){
+  const day=recovery?'2026-12-26':'2026-12-25';
+  let time=tvAt_('2026-12',24,'22:45'),sends=0,partial=false,balance=540,zeroPrice=nightOnly;
   Date.now=()=>time;
   const line=Array(13).fill(''),state={},events=[],archive=[];
   const props={getProperty:k=>state[k],setProperty:(k,v)=>{state[k]=v;}};
+  PropertiesService.getScriptProperties=()=>props;
   const sh={getRange(cell){
     const index=cell.charCodeAt(0)-65;
     return {getDisplayValue:()=>line[index],getValues:()=>[line.slice(index)],setValue:v=>{line[index]=v;},setValues:rows=>line.splice(index,rows[0].length,...rows[0])};
@@ -114,55 +192,74 @@ function monthlyCycle(nightOnly){
   ensureSeoDecisionSheets_=()=>{};ensureRows_=()=>{};seoDecisionData_=()=>archive;
   scheduleSeoDecisionReport_=()=>events.push(['report']);
   const urls=['https://naklikay.ru/blog/rostov/','https://naklikay.ru/cases/test/'];
+  const published=urls.slice();
+  const pendingLog=[];
+  tvWriteCoverage_=(_,coverage)=>pendingLog.push(coverage.pending.map(r=>r[0]));
   const words=['директолог ростов-на-дону','реклама кейс'];
   const list=words.map((name,i)=>({id:i+1,name,group_id:i+1}));
   const project={id:9,url:'naklikay.ru',user_id:4,on:0,status_positions:'0',positions_time:'2026-11-25 01:00:00',
     searchers:[{key:0,regions:[39,225].flatMap((key,i)=>[0,2].map((device,k)=>({key,index:i*2+k,depth:1,lang:'ru',device,alt:''})))}]};
   tvRows_=()=>urls.map((url,i)=>[url,i?'Кейс':'Статья',i?225:39,words[i],words[i]+' пример',words[i]+' стоимость','','']);
-  readSitemapUrls_=()=>urls; tvHash_=v=>JSON.stringify(v);
+  readSitemapUrls_=()=>published; tvHash_=v=>JSON.stringify(v);
   for(const item of list.slice())for(const suffix of [' пример',' стоимость'])list.push({...item,id:list.length+1,name:item.name+suffix});
   tvApi_=(cfg,method,b)=>{
     if(method==='get/projects_2/projects')return {result:[project]};
-    if(method==='get/bank_2/info')return {result:{balance_all:540}};
+    if(method==='get/bank_2/info')return {result:{balance_all:balance}};
     if(method==='get/keywords_2/keywords')return {result:list};
-    if(method==='get/positions_2/checker/price')return {result:{pricesByUsers:{4:{projectsIds:[9],price:nightOnly && time<tvAt_('2026-12',25,'00:00')?0:0.54}}}};
+    if(method==='get/positions_2/checker/price')return {result:{pricesByUsers:{4:{projectsIds:[9],price:zeroPrice?0:0.54}}}};
     if(method==='edit/positions_2/checker/go'){
       assert.equal(b.do_snapshots,0); assert.equal(b.groups_ids.length,1);
       assert.equal(b.groups_ids[0],sends+1);assert.equal(JSON.parse(state['TV_2026-12']).sent.length,sends+1);
-      sends++;project.positions_time='2026-12-25 00:04:00';return {result:{projectsIds:[9]}};
+      sends++;project.positions_time=day+' 00:04:00';return {result:{projectsIds:[9]}};
     }
     if(method==='get/positions_2/history'){
       const id=b.filters[0].values[0];
       const keywords=list.filter(w=>w.group_id===id).map(w=>({...w,positionsData:{}}));
       for(const w of keywords)for(const idx of b.regions_indexes){
-        if(!partial||idx%2===0)w.positionsData['2026-12-25:9:'+idx]={position:7,relevant_url:urls[id-1]};
+        if(!partial||idx%2===0)w.positionsData[day+':9:'+idx]={position:7,relevant_url:urls[id-1]};
       }
       return {result:{keywords}};
     }
     throw Error('Unexpected API method');
   };
+  const initial=tvPackage_(ss,tvConfig_(),project);
+  published.push('https://naklikay.ru/blog/new-one/','https://naklikay.ru/cases/new-two/');
+  const withNew=tvPackage_(ss,tvConfig_(),project);
+  assert.equal(withNew.hash,initial.hash);
+  assert.equal(withNew.expected,initial.expected);
+  assert.equal(withNew.coverage.covered,2);
+  assert.equal(withNew.coverage.pending.length,2);
+  assert.equal(withNew.coverage.total,4);
+  assert.deepEqual(pendingLog.at(-1),published.slice(2));
+  tvPrepareMonthly();assert.equal(sends,0);assert.equal(state['TV_2026-12'],undefined);
+  if(recovery) props.setProperty('TV_RECOVERY_DAY',day);
+  const prepare=recovery?tvPrepareRecovery:tvPrepareMonthly;
+  const retryHandler=recovery?'tvPrepareRecovery':'tvRetryMonthly';
+  time=tvRunAt_(day,'00:00');
   if(nightOnly){
-    const pkg=tvPackage_(ss,tvConfig_(),project);
-    const preview=()=>tvQuote_(tvConfig_(),pkg,props,true);
-    assert.throws(preview,/Нулевая цена/);
-    const prior=(hash,days,prices)=>props.setProperty('TV_VERIFIED_PRICE',JSON.stringify({hash,at:time-days*86400000,prices}));
-    prior('changed',1,[54,54]);assert.throws(preview);
-    prior(pkg.hash,36,[54,54]);assert.throws(preview);
-    prior(pkg.hash,1,[0,54]);assert.throws(preview);
-    prior(pkg.hash,31,[54,54]);assert.throws(()=>tvQuote_(tvConfig_(),pkg,props,false));
-    assert.throws(()=>tvPrice_(tvConfig_(),pkg.packs[0].body));
+    props.setProperty('TV_VERIFIED_PRICE',JSON.stringify({hash:initial.hash,at:time-86400000,prices:[54,54]}));
+    assert.throws(()=>prepare(),/Нулевая цена/);
+    assert.deepEqual(events.at(-1),[retryHandler,time+600000]);
+    assert.equal(state['TV_2026-12'],undefined);
+    zeroPrice=false;time+=600000;
   }
-  tvPrepareMonthly();assert.equal(sends,0);assert.equal(line[2],1.08);assert.equal(line[6],12);
-  assert.equal(line[12].includes('Ориентир'),nightOnly);
-  time=tvAt_('2026-12',25,'00:00');
-  tvStartMonthly();assert.equal(sends,0);
-  line[9]=line[8]+'|2026-12-24T23:01:00+03:00';
-  tvStartMonthly();assert.equal(sends,0);time+=62000;tvStartMonthly();tvStartMonthly();assert.equal(sends,1);
+  balance=1;
+  prepare();assert.equal(state['TV_2026-12'],undefined);
+  assert.equal(line[1],'Стоп. Недостаточно денег');
+  assert.deepEqual(events.at(-1),[retryHandler,time+600000]);
+  balance=540;time+=600000;
+  prepare();assert.equal(sends,0);assert.equal(line[2],1.08);assert.equal(line[6],12);
+  assert.equal(line[9],recovery?'Облако, разовый повтор':'Облако');
+  assert.match(line[12],/Страниц с запросами 2 из 4/);
+  published.push('https://naklikay.ru/blog/new-three/');
+  time+=62000;tvStartMonthly();tvStartMonthly();assert.equal(sends,1);
   partial=true;tvCollectMonthly();assert.equal(archive.length,3);assert.equal(sends,1);
   partial=false;tvCollectMonthly();assert.equal(sends,2);assert.equal(archive.length,6);
   tvCollectMonthly();tvCollectMonthly();tvStartMonthly();
-  assert.equal(archive.length,12);assert.equal(sends,2);assert.equal(line[11],'2026-12-25');
+  assert.equal(archive.length,12);assert.equal(sends,2);assert.equal(line[11],day);
+  prepare();tvStartMonthly();assert.equal(sends,2);
+  assert.match(line[12],/Страниц с запросами 2 из 5/);
   assert.equal(events.at(-1)[0],'report');
-  console.log('OK: simulated full monthly cycle, delay, partial delivery, two regions and repeat collection');
+  console.log('OK: unattended night cycle, retries, partial delivery, two regions and repeat collection');
 }
-for(const nightOnly of [false,true]) vm.runInNewContext(js+'\n'+monthlyCycle.toString()+'\nmonthlyCycle(nightOnly)', {nightOnly,assert,console,SpreadsheetApp:{flush(){}},Utilities:{getUuid:()=>'test'},UrlFetchApp:{fetch:()=>({getResponseCode:()=>200,getContentText:()=>''})}});
+for(const [nightOnly,recovery] of [[false,false],[true,false],[true,true]]) vm.runInNewContext(js+'\n'+monthlyCycle.toString()+'\nmonthlyCycle(nightOnly,recovery)', {nightOnly,recovery,assert,console,PropertiesService:{},SpreadsheetApp:{flush(){}},Utilities:{getUuid:()=>'test',formatDate:d=>d.toISOString().slice(0,10)},UrlFetchApp:{fetch:()=>({getResponseCode:()=>200,getContentText:()=>''})}});

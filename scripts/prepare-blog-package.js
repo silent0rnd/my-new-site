@@ -7,6 +7,7 @@ const sharp = require("sharp");
 const { escapeAttribute, escapeHtml, readArgument } = require("./blog-refresh-lib");
 const { optimizeArticle } = require("./optimize-blog-images");
 const { main: syncCard } = require("./sync-blog-card");
+const { articleFields } = require("./article-schema");
 const { typography, norm, fragment, renderMarkdown, bodySignature, html, forbidden } = require("./blog-package-markdown");
 
 const root = path.resolve(__dirname, "..");
@@ -210,7 +211,7 @@ function metadata(raw, pkg, cover, date, published) {
       items.push(item["@type"]);
       if (["BlogPosting", "Article"].includes(item["@type"])) {
         Object.assign(item, { headline: seo.h1, description: seo.meta_description, url: seo.canonical, datePublished: published, dateModified: date, image: cover.url });
-        if (item.mainEntityOfPage) item.mainEntityOfPage = { "@type": "WebPage", "@id": seo.canonical };
+        Object.assign(item, articleFields(seo.canonical));
       }
       if (item["@type"] === "BreadcrumbList") Object.assign(item.itemListElement.at(-1), { name: seo.h1, item: seo.canonical });
     }

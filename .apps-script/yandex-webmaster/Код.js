@@ -755,6 +755,8 @@ function onOpen() {
     .addItem('Проверить Метрику и пересчитать план', 'runOrganicReview')
     .addItem('Пересчитать приоритеты и эффект', 'runSeoDecisionReport')
     .addItem('Проверить Топвизор без списаний', 'prepareTopvisor')
+    .addItem('Настроить облачный ночной запуск Топвизора', 'configureTopvisorNightly')
+    .addItem('Обновить список страниц без запросов Топвизора', 'refreshTopvisorCoverage')
     .addItem('Добавить регионы и запросы Топвизора без списаний', 'setupTopvisor')
     .addItem('Подготовить листы версии 3.14', 'prepareV314Sheets')
     .addSeparator()
@@ -4244,6 +4246,7 @@ function runSeoDecisionReport(event) {
     setSetting_('SEO_DECISION_STATUS', 'Пересчёт по архиву до ' + end);
     const start = isoDate_(addDays_(parseIsoDate_(end), 1 - SEO_CFG.QUERY_HISTORY_DAYS));
     try { tvSchedule_(); } catch(e) { console.warn('Проверьте расписание Топвизора'); }
+    try { refreshTopvisorCoverage(); } catch(e) { console.warn('Не обновлён список страниц для Топвизора'); }
     const registry = readRegistry_(ss);
     const registryByPath = Object.fromEntries(registry.map(item => [canonicalPath_(item.url), item]));
     const journal = readEnhancementIndex_(ss);

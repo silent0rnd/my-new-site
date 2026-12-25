@@ -2,6 +2,7 @@ const fs = require("fs");
 const path = require("path");
 const sharp = require("sharp");
 const { assertSourceImageCaptions } = require("./blog-figure-captions");
+const { articleFields } = require("./article-schema");
 const {
   BLOG_ROOT,
   articleSlug,
@@ -188,7 +189,7 @@ async function main(argv = process.argv.slice(2)) {
     post.headline = h1;
     post.description = seo.meta_description;
     post.url = seo.canonical;
-    if (post.mainEntityOfPage && typeof post.mainEntityOfPage === "object") post.mainEntityOfPage["@id"] = seo.canonical;
+    Object.assign(post, articleFields(seo.canonical));
     post.datePublished = seo.date_published;
     post.dateModified = seo.date_modified;
     post.image = [ogImage, ...plan.map((image) => `https://naklikay.ru/blog/${image.publishedName}`)].filter(Boolean);

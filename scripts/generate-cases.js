@@ -8,6 +8,8 @@ const fs = require("fs");
 const path = require("path");
 const vm = require("vm");
 const { partnerPromoAssetVersion, renderPartnerPromo } = require("./partner-promo");
+const { articleFields } = require("./article-schema");
+const { syncCaseSitemap } = require("./case-sitemap");
 
 const root = path.resolve(__dirname, "..");
 const casesDir = path.join(root, "cases");
@@ -493,7 +495,6 @@ function buildImages(caseItem) {
 
 function buildSchema(caseItem, pageUrl, images, title, description) {
   const caseName = caseItem.h1Title || caseItem.title;
-  const authorId = `${siteUrl}/#maxim-miroshnikov`;
   const article = {
     "@type": "Article",
     "@id": `${pageUrl}#article`,
@@ -502,10 +503,7 @@ function buildSchema(caseItem, pageUrl, images, title, description) {
     description,
     url: pageUrl,
     image: images,
-    inLanguage: "ru-RU",
-    mainEntityOfPage: { "@type": "WebPage", "@id": pageUrl },
-    author: { "@type": "Person", "@id": authorId, name: author, url: `${siteUrl}/` },
-    publisher: { "@type": "Person", "@id": authorId, name: author, url: `${siteUrl}/` },
+    ...articleFields(pageUrl),
     about: caseName,
     articleSection: caseItem.categoryLabel,
   };
@@ -701,13 +699,19 @@ const targets = only ? cases.filter((caseItem) => caseItem.slug === only) : case
 
 if (only && targets.length === 0) throw new Error(`Кейс «${only}» не найден в cases-data.js.`);
 
-for (const caseItem of targets) {
+const pages = targets.map((caseItem) => {
   validateCaseIllustrationAssets(caseItem);
   const file = path.join(casesDir, caseItem.slug, "index.html");
   if (!fs.existsSync(path.dirname(file))) throw new Error(`Нет папки для кейса: ${caseItem.slug}`);
-  fs.writeFileSync(file, pageHtml(caseItem, cases), "utf8");
-}
+  return { file, slug: caseItem.slug, html: pageHtml(caseItem, cases) };
+});
+
+const sitemapPath = path.join(root, "sitemap.xml");
+const previous = fs.readFileSync(sitemapPath, "utf8");
+const sitemap = syncCaseSitemap(previous, pages);
+for (const { file, html } of pages) fs.writeFileSync(file, html, "utf8");
 
 fs.writeFileSync(path.join(casesDir, "index.html"), indexHtml(cases, categories), "utf8");
+if (sitemap !== previous) fs.writeFileSync(sitemapPath, sitemap, "utf8");
 
 console.log(`Собрано страниц кейсов: ${targets.length}. Раздел /cases/ обновлён.`);

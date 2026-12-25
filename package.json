@@ -18,7 +18,7 @@
     "build:cases": "node scripts/generate-cases.js",
     "build:tgstat": "node scripts/build-tgstat-bookmarklet.js",
     "preview:tgstat": "node scripts/serve-tgstat-local.js",
-    "test:cases": "powershell -ExecutionPolicy Bypass -File tests/cases.test.ps1 && node tests/cases-enhancements.test.js && powershell -ExecutionPolicy Bypass -File tests/favicon.test.ps1 && node scripts/normalize-visible-number-format.js",
+    "test:cases": "node tests/cases-sitemap.test.js && powershell -ExecutionPolicy Bypass -File tests/cases.test.ps1 && node tests/cases-enhancements.test.js && powershell -ExecutionPolicy Bypass -File tests/favicon.test.ps1 && node scripts/normalize-visible-number-format.js",
     "test:blog": "powershell -ExecutionPolicy Bypass -File tests/blog.test.ps1 && powershell -ExecutionPolicy Bypass -File tests/favicon.test.ps1 && node scripts/normalize-visible-number-format.js",
     "test:blog-toc": "node tests/blog-toc.test.js",
     "test:blog-images": "node tests/blog-images.test.js",

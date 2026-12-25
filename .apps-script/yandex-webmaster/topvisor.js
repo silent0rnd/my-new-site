@@ -1,6 +1,6 @@
 // Naklikay.ru. Данные авторизации передаются только API Топвизора.
-const TV_LIMIT_KOP = 40000;
-const TV_HEADERS = ['Месяц','Состояние','Стоимость, ₽','Баланс, ₽','Пополнить, ₽','Запросов','Ожидается замеров','Расчёт МСК','Код уведомления','Подтверждение Codex','Получено','Последний полный замер','Состав'];
+const TV_LIMIT_KOP = 130000;
+const TV_HEADERS = ['Месяц','Состояние','Стоимость, ₽','Баланс, ₽','Пополнить, ₽','Запросов','Ожидается замеров','Расчёт МСК','Код расчёта','Режим запуска','Получено','Последний полный замер','Состав'];
 const TV_PHRASES = ['URL','Тип','Регион Яндекса','Основная фраза','Фраза 2','Фраза 3','Фраза 4','Фраза 5','Происхождение и ограничения'];
 
 function monthlySources_(o,rows,ranks,coverage,ss) {
@@ -78,10 +78,16 @@ function tvControls_(ss) {
 function tvTargets_(rows,urls) {
   const remaining=new Set(urls.filter(u=>/^https:\/\/naklikay\.ru\/(?:blog|cases)\/[a-z0-9-]+\/$/.test(u)));
   tvAssert_(remaining.size>0,'Пустая карта сайта');
+  const total=remaining.size, pending=[];
   const sets={};
+  let expected=0;
   for(const row of rows) {
     const [url,type,region]=row, list=row.slice(3,8).filter(Boolean).map(tvKey_);
     tvAssert_(remaining.delete(url)&&type===inferPageType_(canonicalPath_(url)),'Повтор или расхождение адресов с картой сайта');
+    if(list.length<3) {
+      pending.push([url,'Подобрать 3-5 контрольных запросов']);
+      continue;
+    }
     tvAssert_(list.length>=3 && list.length<=5 && new Set(list).size===list.length && row[3],'Нужны 3-5 разных запросов на URL');
     const geo=type==='Статья' && /ростов(?:е)?[ -]на[ -]дону/i.test(row[3])?39:225;
     tvAssert_(Number(region)===geo,'Проверьте географию запроса');
@@ -91,9 +97,46 @@ function tvTargets_(rows,urls) {
       if(!sets[geo].has(key)) sets[geo].set(key,[]);
       sets[geo].get(key).push(url);
     }
+    expected+=2*list.length;
   }
-  tvAssert_(!remaining.size,'Нет запросов для '+remaining.size+' страниц');
-  return sets;
+  for(const url of remaining) pending.push([url,'Подобрать 3-5 контрольных запросов']);
+  pending.sort((a,b)=>a[0].localeCompare(b[0]));
+  return {sets,pending,total,covered:total-pending.length,expected};
+}
+function tvCoverage_(ss) {
+  const resp=UrlFetchApp.fetch(SEO_CFG.SITEMAP_URL,{muteHttpExceptions:true});
+  tvAssert_(resp.getResponseCode()===200,'Карта сайта недоступна');
+  return tvTargets_(tvRows_(ss),readSitemapUrls_(resp.getContentText()));
+}
+function tvWriteCoverage_(sh,coverage) {
+  const headers=['URL к подбору запросов','Задание'];
+  if(sh.getMaxColumns()<16) sh.insertColumnsAfter(sh.getMaxColumns(),16-sh.getMaxColumns());
+  const last=Math.max(2,sh.getLastRow());
+  const old=sh.getRange(1,15,last,2).getValues();
+  tvAssert_(old[0].every((v,i)=>!v||v===headers[i]) &&
+    (old[0].every((v,i)=>v===headers[i]) || old.every(r=>r.every(v=>!v))),
+    'Колонки O:P заняты, проверьте лист Топвизор');
+  const rows=[headers,...coverage.pending];
+  if(rows.length<last) rows.push(...Array.from({length:last-rows.length},()=>['','']));
+  ensureRows_(sh,rows.length);
+  sh.getRange(1,15,rows.length,2).setValues(rows);
+  sh.getRange('O1:P1').setFontWeight('bold');
+}
+function tvCoverageText_(coverage) {
+  return 'Страниц с запросами '+coverage.covered+' из '+coverage.total+
+    '. Ожидают подбора '+coverage.pending.length+'. Список в O:P.';
+}
+function refreshTopvisorCoverage() {
+  const lock=LockService.getDocumentLock();
+  lock.waitLock(30000);
+  try {
+    const ss=SpreadsheetApp.getActiveSpreadsheet(),sh=ss.getSheetByName('Топвизор');
+    tvAssert_(sh,'Нет листа Топвизор');
+    const coverage=tvCoverage_(ss);
+    tvWriteCoverage_(sh,coverage);
+    console.log(tvCoverageText_(coverage));
+    SpreadsheetApp.flush();
+  } finally {lock.releaseLock();}
 }
 function tvRegions_(project,geo) {
   const found=[];
@@ -140,12 +183,12 @@ function tvAmount_(v,charge) {
   tvAssert_((typeof v==='number'||typeof v==='string' && /^-?\d+(\.\d+)?$/.test(v)) && Number.isFinite(+v),'Нет суммы API');
   return charge?Math.ceil(Number(v)*100-1e-7):Math.floor(Number(v)*100+1e-7);
 }
-function tvPrice_(cfg,body,allowZero) {
+function tvPrice_(cfg,body) {
   const prices=tvApi_(cfg,'get/positions_2/checker/price',body).result.pricesByUsers;
   const entry=prices && prices[cfg.user];
   tvAssert_(entry && Object.keys(prices).length===1 && entry.projectsIds.length===1 && +entry.projectsIds[0]===cfg.id,'Не подтверждена цена проекта');
   const cost=tvAmount_(entry.price,true);
-  tvAssert_(cost>0 || (cost===0 && allowZero===true),'Нулевая цена API. Повторить расчёт с 00:00 до 04:59 МСК');
+  tvAssert_(cost>0,'Нулевая цена API. Повторить расчёт с 00:00 до 04:59 МСК');
   return cost;
 }
 function tvBalance_(cfg) {
@@ -158,14 +201,16 @@ function tvHash_(value) {
   return Utilities.base64EncodeWebSafe(Utilities.computeDigest(Utilities.DigestAlgorithm.SHA_256,JSON.stringify(value),Utilities.Charset.UTF_8));
 }
 function tvInputs_(ss,cfg) {
-  const resp=UrlFetchApp.fetch(SEO_CFG.SITEMAP_URL,{muteHttpExceptions:true});
-  tvAssert_(resp.getResponseCode()===200,'Карта сайта недоступна');
-  const rows=tvRows_(ss),sets=tvTargets_(rows,readSitemapUrls_(resp.getContentText()));
+  const coverage=tvCoverage_(ss);
+  const sh=ss.getSheetByName('Топвизор');
+  tvWriteCoverage_(sh,coverage);
+  tvAssert_(coverage.covered>0,'Нет страниц с подготовленными запросами. Список в O:P');
   const keywords=tvList_(cfg,'get/keywords_2/keywords',{project_id:cfg.id,fields:['id','name','group_id']});
-  return {rows,sets,keywords};
+  return {...coverage,keywords};
 }
 function tvPackage_(ss,cfg,project) {
-  const {rows,sets,keywords}=tvInputs_(ss,cfg);
+  const coverage=tvInputs_(ss,cfg);
+  const {sets,keywords}=coverage;
   const issues=[];
   for(const geo of Object.keys(sets)){
     const missing=new Set(tvSelection_(sets[geo],keywords).missing);
@@ -189,27 +234,27 @@ function tvPackage_(ss,cfg,project) {
     packs.push({geo,regions,body,keys,hash});
     count+=keys.size;
   }
-  return {packs,count,expected:rows.reduce((n,r)=>n+2*r.slice(3,8).filter(Boolean).length,0),hash:tvHash_(packs.map(p=>p.hash))};
+  return {packs,count,expected:coverage.expected,coverage,hash:tvHash_(packs.map(p=>p.hash))};
+}
+function tvScope_(pkg) {
+  return pkg.packs.map(a=>a.geo+' - '+a.keys.size+' фраз, ПК и смартфон').join('. ')+'. '+tvCoverageText_(pkg.coverage);
 }
 
-function tvQuote_(cfg,pkg,props,forNotice) {
-  let prices=pkg.packs.map(p=>tvPrice_(cfg,p.body,true)),reference='';
-  if(prices.every(n=>n>0)){
-    if(props) props.setProperty('TV_VERIFIED_PRICE',JSON.stringify({hash:pkg.hash,prices,at:Date.now()}));
-  } else {
-    const last=props&&JSON.parse(props.getProperty('TV_VERIFIED_PRICE')||'null');
-    tvAssert_(forNotice===true && prices.every(n=>n===0) && last && last.hash===pkg.hash &&
-      last.at<=Date.now() && Date.now()-last.at<35*86400000 && last.prices.length===prices.length &&
-      last.prices.every(n=>Number.isSafeInteger(n)&&n>0),'Нулевая цена API. Нужен свежий расчёт с 00:00 до 04:59 МСК');
-    prices=last.prices;
-    reference=' Ориентир по цене от '+tvTime_(new Date(last.at))+'. Перед запуском обязательна повторная сверка.';
-  }
+function tvQuote_(cfg,pkg,props) {
+  const prices=pkg.packs.map(p=>tvPrice_(cfg,p.body));
+  if(props) props.setProperty('TV_VERIFIED_PRICE',JSON.stringify({hash:pkg.hash,prices,at:Date.now()}));
   const cost=prices.reduce((s,n)=>s+n,0),balance=tvBalance_(cfg);
   const need=balance>=cost?0:Math.ceil(Math.max((cost-balance)/100,cfg.minimum));
   tvAssert_(Number.isFinite(need),'Неверный минимум платежа');
-  return {prices,cost,balance,need,reference};
+  return {prices,cost,balance,need};
 }
 function tvSheet_(ss) {
+  const previous=ss.getSheetByName('Топвизор');
+  if(previous) {
+    const old=previous.getRange('I1:J1').getDisplayValues()[0];
+    if(old[0]==='Код уведомления' && old[1]==='Подтверждение Codex')
+      previous.getRange('I1:J1').setValues([TV_HEADERS.slice(8,10)]);
+  }
   const sh=reviewSheet_(ss,'Топвизор',TV_HEADERS);
   sh.getRange('A2').setNumberFormat('@');
   sh.getRange('H2:J2').setNumberFormat('@');
@@ -217,6 +262,8 @@ function tvSheet_(ss) {
 }
 function tvTime_(d) {return Utilities.formatDate(d,SEO_CFG.TIMEZONE,'yyyy-MM-dd HH:mm:ss');}
 function tvAt_(month,day,time) {return new Date(month+'-'+day+'T'+time+':00+03:00').getTime();}
+function tvRunAt_(day,time) {return Date.parse(day+'T'+time+':00+03:00');}
+function tvRunDay_(state) {return state.day||state.m+'-25';}
 function tvTrigger_(handler,ms) {
   const t=ScriptApp.newTrigger(handler).timeBased().at(new Date(ms)).create();
   for(const old of ScriptApp.getProjectTriggers()) {
@@ -225,13 +272,63 @@ function tvTrigger_(handler,ms) {
 }
 function tvSchedule_() {
   const now=Date.now(),month=moscowDate_().slice(0,7);
-  const m=now<tvAt_(month,24,'22:45')?month:reviewDay_(month+'-01',32).slice(0,7);
+  const m=now<tvAt_(month,25,'00:00')?month:reviewDay_(month+'-01',32).slice(0,7);
+  const next=m+'-25 00:00';
   const props=PropertiesService.getScriptProperties();
-  if(props.getProperty('TV_NEXT')===m && ScriptApp.getProjectTriggers().some(t=>t.getHandlerFunction()==='tvPrepareMonthly')) return;
-  tvTrigger_('tvPrepareMonthly',tvAt_(m,24,'22:45'));
-  props.setProperty('TV_NEXT',m);
+  if(props.getProperty('TV_NEXT')!==next || !ScriptApp.getProjectTriggers().some(t=>t.getHandlerFunction()==='tvPrepareMonthly')) {
+    tvTrigger_('tvPrepareMonthly',tvAt_(m,25,'00:00'));
+    props.setProperty('TV_NEXT',next);
+  }
   const tab=SpreadsheetApp.getActiveSpreadsheet().getSheetByName('Топвизор');
-  if(tab) tab.getRange('A4:B4').setValues([['Расчёт МСК',m+'-24 22:45']]);
+  if(tab) tab.getRange('A4:B4').setValues([['Расчёт МСК',next]]);
+}
+function configureTopvisorNightly() {
+  const lock=LockService.getDocumentLock();
+  lock.waitLock(30000);
+  try {
+    tvSheet_(SpreadsheetApp.getActiveSpreadsheet());
+    tvSchedule_();
+    console.log('Облачное расписание обновлено. Проверка позиций не запускается.');
+    SpreadsheetApp.flush();
+  } finally {lock.releaseLock();}
+}
+function configureTopvisorRecovery() {
+  const lock=LockService.getDocumentLock();
+  lock.waitLock(30000);
+  try {
+    const ss=SpreadsheetApp.getActiveSpreadsheet(),sh=tvSheet_(ss),props=PropertiesService.getScriptProperties();
+    const today=moscowDate_(),m=today.slice(0,7);
+    tvAssert_(today===m+'-25' && Date.now()>=tvRunAt_(today,'05:00'),'Разовый повтор доступен после завершения ночного окна 25 числа');
+    const state=JSON.parse(props.getProperty('TV_'+m)||'null');
+    tvAssert_(!state || (!state.complete && Array.isArray(state.sent) && !state.sent.length),'За месяц уже был запущен замер. Повтор запрещён');
+    const p=tvProject_(tvConfig_());
+    tvAssert_(String(p.status_positions)==='0' && String(p.positions_time||'').slice(0,10)!==today,'Проект занят или в этот день уже проверялся');
+    const day=reviewDay_(today,1);
+    tvTrigger_('tvPrepareRecovery',tvRunAt_(day,'00:00'));
+    props.setProperty('TV_RECOVERY_DAY',day);
+    sh.getRange('B5').setNumberFormat('@');
+    sh.getRange('A5:B5').setValues([['Разовый расчёт МСК',day+' 00:00']]);
+    console.log('Разовый облачный расчёт назначен на '+day+' 00:00 МСК. Проверка позиций сейчас не запускается.');
+    SpreadsheetApp.flush();
+  } finally {lock.releaseLock();}
+}
+function cancelTopvisorRecovery() {
+  const lock=LockService.getDocumentLock();
+  lock.waitLock(30000);
+  try {
+    const ss=SpreadsheetApp.getActiveSpreadsheet(),sh=tvSheet_(ss),props=PropertiesService.getScriptProperties();
+    const day=props.getProperty('TV_RECOVERY_DAY');
+    if(day) {
+      tvAssert_(Date.now()<tvRunAt_(day,'00:00'),'Окно разовой проверки уже началось. Сначала сверить состояние и расходы');
+      props.deleteProperty('TV_RECOVERY_DAY');
+    }
+    for(const trigger of ScriptApp.getProjectTriggers()) {
+      if(trigger.getHandlerFunction()==='tvPrepareRecovery') ScriptApp.deleteTrigger(trigger);
+    }
+    if(day) sh.getRange('A5:B5').setValues([['Разовый расчёт МСК','Отменён: '+day+' 00:00']]);
+    console.log('Разовый запуск отменён. Регулярный триггер сохранён.');
+    SpreadsheetApp.flush();
+  } finally {lock.releaseLock();}
 }
 function tvLock_(work) {
   const lock=LockService.getDocumentLock();
@@ -299,53 +396,132 @@ function tvProvision_(ss,sh,cfg,p) {
 }
 function setupTopvisor() {tvCheck_(true);}
 function prepareTopvisor() {tvCheck_(false);}
+function tvNextPriceTime_() {
+  const now=Date.now(),day=moscowDate_();
+  const start=Date.parse(day+'T00:15:00+03:00');
+  if(now<start) return start;
+  return Date.parse(reviewDay_(day,1)+'T00:15:00+03:00');
+}
+function tvSetupStatus_(sh,msg) {
+  if(sh.getMaxColumns()<19) sh.insertColumnsAfter(sh.getMaxColumns(),19-sh.getMaxColumns());
+  sh.getRange('R1:S2').setValues([['Подготовка следующей проверки','Дата МСК'],[msg,tvTime_(new Date())]]);
+}
+function tvRefreshPrice() {
+  const lock=LockService.getDocumentLock();
+  lock.waitLock(30000);
+  let sh;
+  try {
+    const ss=SpreadsheetApp.getActiveSpreadsheet();
+    sh=ss.getSheetByName('Топвизор');
+    const cfg=tvConfig_(),pkg=tvPackage_(ss,cfg,tvProject_(cfg));
+    const q=tvQuote_(cfg,pkg,PropertiesService.getScriptProperties());
+    tvSetupStatus_(sh,'Цена подтверждена '+q.cost/100+' ₽. '+tvCoverageText_(pkg.coverage));
+  } catch(e) {
+    const msg=e.tvSafe?e.message:'Сбой расчёта цены Топвизора';
+    if(sh) tvSetupStatus_(sh,msg);
+    console.warn(msg);
+  } finally {lock.releaseLock();}
+}
+function tvPrepareNextPrice_(sh,props,cfg,pkg) {
+  try {
+    const q=tvQuote_(cfg,pkg,props);
+    tvSetupStatus_(sh,'Цена подтверждена '+q.cost/100+' ₽. '+tvCoverageText_(pkg.coverage));
+    return q;
+  } catch(e) {
+    if(!e.tvSafe || !e.message.startsWith('Нулевая цена API')) throw e;
+    const at=tvNextPriceTime_();
+    tvTrigger_('tvRefreshPrice',at);
+    tvSetupStatus_(sh,'Бесплатный расчёт назначен на '+tvTime_(new Date(at))+'. '+tvCoverageText_(pkg.coverage));
+    return null;
+  }
+}
 function tvCheck_(setup) {
   tvLock_(function(ss,sh,props){
     tvSchedule_();
     const m=moscowDate_().slice(0,7);
-    tvAssert_(!props.getProperty('TV_'+m),'Месяц уже на контроле');
+    const state=JSON.parse(props.getProperty('TV_'+m)||'null');
+    if(state && setup && state.complete) {
+      const previous=sh.getRange('M2').getValue();
+      try {
+        const cfg=tvConfig_(),p=tvProvision_(ss,sh,cfg,tvProject_(cfg));
+        tvPrepareNextPrice_(sh,props,cfg,tvPackage_(ss,cfg,p));
+      } catch(e) {
+        tvSetupStatus_(sh,e.tvSafe?e.message:'Сбой подготовки следующей проверки');
+      } finally {sh.getRange('M2').setValue(previous);}
+      return;
+    }
+    tvAssert_(!state,'Месяц уже на контроле');
     sh.getRange('A2:B2').setValues([[m,'Сверка без запуска']]);
     sh.getRange('C2:H2').clearContent();
     const cfg=tvConfig_(),project=tvProject_(cfg);
     const p=setup?tvProvision_(ss,sh,cfg,project):project;
     const pkg=tvPackage_(ss,cfg,p);
-    sh.getRange('M2').setValue(pkg.packs.map(a=>a.geo+' - '+a.keys.size+' фраз, ПК и смартфон').join('. '));
+    sh.getRange('M2').setValue(tvScope_(pkg));
     sh.getRange('F2:G2').setValues([[pkg.count,pkg.expected]]);
-    const q=tvQuote_(cfg,pkg,props,false);
+    const q=setup?tvPrepareNextPrice_(sh,props,cfg,pkg):tvQuote_(cfg,pkg,props);
+    if(!q) {
+      sh.getRange('B2').setValue('Состав проверен. Ночной расчёт цены назначен');
+      return;
+    }
     sh.getRange('B2:H2').setValues([['Тест без запуска',q.cost/100,q.balance/100,q.need,pkg.count,pkg.expected,tvTime_(new Date())]]);
   });
 }
+function tvRetryMonthly() {tvPrepareMonthly();}
 function tvPrepareMonthly() {
+  tvPrepareForDay_(moscowDate_().slice(0,7)+'-25',false);
+}
+function tvPrepareRecovery() {
+  const day=PropertiesService.getScriptProperties().getProperty('TV_RECOVERY_DAY');
+  if(day===moscowDate_()) tvPrepareForDay_(day,true);
+}
+function tvPrepareForDay_(day,recovery) {
   tvLock_(function(ss,sh,props){
-    tvSchedule_();
-    const now=Date.now(),m=moscowDate_().slice(0,7),key='TV_'+m;
-    if(props.getProperty(key)) return;
-    tvAssert_(now>=tvAt_(m,24,'22:40') && now<tvAt_(m,25,'03:55'),'Вне времени подготовки');
+    if(!recovery) tvSchedule_();
+    const now=Date.now(),m=day.slice(0,7),key='TV_'+m;
+    if(moscowDate_()!==day || now<tvRunAt_(day,'00:00')) return;
+    if(recovery) tvAssert_(day===props.getProperty('TV_RECOVERY_DAY') && day===m+'-26','Разовый запуск не согласован');
+    tvAssert_(now<tvRunAt_(day,'03:55'),'Вне времени подготовки');
+    const previous=JSON.parse(props.getProperty(key)||'null');
+    if(previous && (!recovery || tvRunDay_(previous)===day)) return;
+    tvAssert_(!previous || (!previous.complete && Array.isArray(previous.sent) && !previous.sent.length),'За месяц уже был запущен замер. Повтор запрещён');
+    const retry=()=>{
+      const at=Date.now()+10*60000;
+      if(at<tvRunAt_(day,'03:55')) tvTrigger_(recovery?'tvPrepareRecovery':'tvRetryMonthly',at);
+    };
     sh.getRange('A2:K2').setValues([[m,'Расчёт','','','','','','','','','']]);
     const cfg=tvConfig_(),p=tvProject_(cfg);
     tvAssert_(String(p.status_positions)==='0','Уже идёт проверка');
-    const pkg=tvPackage_(ss,cfg,p),q=tvQuote_(cfg,pkg,props,true);
+    const last=String(p.positions_time||'').slice(0,10);
+    tvAssert_(last!==day && (!recovery || last!==m+'-25'),'Проект уже проверялся в запланированное окно');
+    const pkg=tvPackage_(ss,cfg,p);
+    const scope=tvScope_(pkg);
+    sh.getRange('M2').setValue(scope);
+    sh.getRange('F2:G2').setValues([[pkg.count,pkg.expected]]);
+    let q;
+    try {q=tvQuote_(cfg,pkg,props);}
+    catch(e) {
+      if(e.tvSafe && e.message.startsWith('Нулевая цена API')) retry();
+      throw e;
+    }
     const nonce=Utilities.getUuid(),stamp=tvTime_(new Date());
-    const state={m,hash:pkg.hash,prices:q.prices,cost:q.cost,nonce,stamp,sent:[],previous:p.positions_time||'',id:cfg.id,
-      notice:[q.cost/100,q.balance/100,q.need,pkg.count,pkg.expected]};
-    const scope=pkg.packs.map(a=>a.geo+' - '+a.keys.size+' фраз, ПК и смартфон').join('. ');
-    sh.getRange('M2').setValue(scope+q.reference);
-    sh.getRange('B2:K2').setValues([[q.cost<=TV_LIMIT_KOP?'Ожидает уведомления':'Стоп. Цена выше 400 ₽',q.cost/100,q.balance/100,q.need,pkg.count,pkg.expected,stamp,nonce,'','']]);
+    const state={m,day,hash:pkg.hash,prices:q.prices,cost:q.cost,nonce,stamp,sent:[],previous:p.positions_time||'',id:cfg.id,
+      quote:[q.cost/100,q.balance/100,q.need,pkg.count,pkg.expected]};
+    const status=q.cost>TV_LIMIT_KOP?'Стоп. Цена выше '+TV_LIMIT_KOP/100+' ₽':q.balance<q.cost?'Стоп. Недостаточно денег':'Цена подтверждена. Ожидает запуска';
+    sh.getRange('B2:K2').setValues([[status,q.cost/100,q.balance/100,q.need,pkg.count,pkg.expected,stamp,nonce,recovery?'Облако, разовый повтор':'Облако','']]);
     if(q.cost>TV_LIMIT_KOP) return;
+    if(q.balance<q.cost) {retry();return;}
     props.setProperty(key,JSON.stringify(state));
-    tvTrigger_('tvStartMonthly',Math.max(tvAt_(m,25,'00:00'),Date.now()+60000));
+    tvTrigger_('tvStartMonthly',Date.now()+60000);
   });
 }
-function tvGuard_(s,receipt,now,cost,hash,balance) {
+function tvGuard_(s,now,cost,hash,balance) {
   tvAssert_(s && s.nonce && !s.sent.length && !s.stopped,'Повторный запуск запрещён');
-  const [nonce,when,...other]=String(receipt).split('|');
-  const at=Date.parse(when);
-  tvAssert_(nonce===s.nonce && !other.length && /^\d{4}-\d\d-\d\dT\d\d:\d\d:\d\d\+03:00$/.test(when) &&
-    at>=tvAt_(s.m,24,'23:00') && at>=Date.parse(s.stamp.replace(' ','T')+'+03:00') && at<=now,'Нет подтверждения уведомления');
-  tvAssert_(now>=tvAt_(s.m,25,'00:00') && now<tvAt_(s.m,25,'05:00') && at+3600000<tvAt_(s.m,25,'05:00'),'Вне окна проверки');
-  tvAssert_(s.cost===cost && cost>0 && cost<=TV_LIMIT_KOP && hash===s.hash,'Изменился состав или стоимость, либо превышено 400 ₽');
+  const day=tvRunDay_(s);
+  tvAssert_(day===s.m+'-25'||day===s.m+'-26','Неизвестная дата замера');
+  const at=Date.parse(String(s.stamp||'').replace(' ','T')+'+03:00');
+  tvAssert_(at>=tvRunAt_(day,'00:00') && at<=now && now<tvRunAt_(day,'05:00'),'Вне окна проверки или расчёт устарел');
+  tvAssert_(s.cost===cost && cost>0 && cost<=TV_LIMIT_KOP && hash===s.hash,'Изменился состав или стоимость, либо превышено '+TV_LIMIT_KOP/100+' ₽');
   tvAssert_(balance>=cost,'Недостаточно денег');
-  return Math.max(0,at+3600000-now);
 }
 function tvStartMonthly() {
   tvLock_(function(ss,sh,props){
@@ -354,19 +530,16 @@ function tvStartMonthly() {
     const save=()=>props.setProperty(key,JSON.stringify(s));
     try {
       const row=sh.getRange('A2:J2').getValues()[0];
-      tvAssert_(row[0]===m && row[8]===s.nonce && row[7]===s.stamp && s.notice.every((v,i)=>row[i+2]===v),'Расчёт изменился');
-      if(!row[9] && Date.now()<tvAt_(m,25,'03:55')) {
-        sh.getRange('B2').setValue('Нет подтверждения уведомления. Запуск заблокирован');
-        tvTrigger_('tvStartMonthly',Date.now()+300000);return;
-      }
-      const wait=tvGuard_(s,row[9],Date.now(),s.cost,s.hash,s.cost);
-      if(wait>0) { tvTrigger_('tvStartMonthly',Date.now()+wait+1000);return; }
+      tvAssert_(row[0]===m && row[8]===s.nonce && row[7]===s.stamp && Array.isArray(s.quote) && s.quote.length===5 &&
+        s.quote.every((v,i)=>row[i+2]===v),'Расчёт изменился');
+      tvGuard_(s,Date.now(),s.cost,s.hash,s.cost);
       const cfg=tvConfig_(),p=tvProject_(cfg);
       tvAssert_(String(p.status_positions)==='0' && (p.positions_time||'')===s.previous,'Проект уже проверялся или занят');
-      const pkg=tvPackage_(ss,cfg,p),q=tvQuote_(cfg,pkg,props,false);
-      tvGuard_(s,row[9],Date.now(),q.cost,pkg.hash,q.balance);
+      const pkg=tvPackage_(ss,cfg,p),q=tvQuote_(cfg,pkg,props);
+      tvGuard_(s,Date.now(),q.cost,pkg.hash,q.balance);
       tvAssert_(q.prices.every((v,i)=>v===s.prices[i]),'Изменилась цена группы');
-      s.expected=pkg.expected;s.started=tvTime_(new Date());s.day=m+'-25';
+      sh.getRange('M2').setValue(tvScope_(pkg));
+      s.expected=pkg.expected;s.started=tvTime_(new Date());s.day=tvRunDay_(s);
       save();
       tvSendNext_(s,ss,sh,cfg,pkg,save);
     } catch(e) {
@@ -381,7 +554,8 @@ function tvSendNext_(s,ss,sh,cfg,pkg,save) {
   const remain=s.prices.slice(i).reduce((a,b)=>a+b,0);
   tvAssert_(pack && s.hash===pkg.hash && remain>0 && s.cost<=TV_LIMIT_KOP && s.prices.reduce((a,b)=>a+b,0)===s.cost,'Не совпадает состав проверки');
   tvAssert_(tvBalance_(cfg)>=remain && tvPrice_(cfg,pack.body)===s.prices[i],'Изменились цена или доступный баланс');
-  tvAssert_(Date.now()>=tvAt_(s.m,25,'00:00') && Date.now()<tvAt_(s.m,25,'05:00'),'Окно запуска закрыто');
+  const day=tvRunDay_(s);
+  tvAssert_(Date.now()>=tvRunAt_(day,'00:00') && Date.now()<tvRunAt_(day,'05:00'),'Окно запуска закрыто');
   s.sent.push({hash:pack.hash,cost:s.prices[i],at:tvTime_(new Date()),ok:false});
   save();
   sh.getRange('B2').setValue('Проверить отправку пакета '+(i+1)+'. Повтор запрещён');
@@ -432,13 +606,15 @@ function tvCollectMonthly() {
     const m=String(sh.getRange('A2').getDisplayValue()),key='TV_'+m,s=JSON.parse(props.getProperty(key)||'null');
     if(!s||s.complete||!s.sent.length) return;
     const save=()=>props.setProperty(key,JSON.stringify(s));
-    const retry=()=>{if(Date.now()<tvAt_(m,28,'23:00')) tvTrigger_('tvCollectMonthly',Date.now()+((Date.now()<tvAt_(m,25,'05:00'))?300000:3600000));};
+    const day=tvRunDay_(s);
+    const retry=()=>{if(Date.now()<tvRunAt_(reviewDay_(day,3),'23:00')) tvTrigger_('tvCollectMonthly',Date.now()+((Date.now()<tvRunAt_(day,'05:00'))?300000:3600000));};
     try {
       const cfg=tvConfig_(),p=tvProject_(cfg);
       if(String(p.status_positions)!=='0') {sh.getRange('B2').setValue('Проверка продолжается');retry();return;}
       tvAssert_(String(p.positions_time||'').slice(0,10)===s.day,'Не подтверждена дата замера');
       const pkg=tvPackage_(ss,cfg,p);
       tvAssert_(pkg.hash===s.hash,'Состав замера изменился');
+      sh.getRange('M2').setValue(tvScope_(pkg));
       const rows=[];
       let expected=0;
       for(const pack of pkg.packs.slice(0,s.sent.length)) {

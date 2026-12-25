@@ -7,6 +7,7 @@
 const fs = require("fs");
 const path = require("path");
 const { assertArticleFigureCaptions } = require("./blog-figure-captions");
+const { normalizeArticleSchema } = require("./article-schema");
 const { partnerPromoAssetVersion, renderPartnerPromo, removePartnerPromo } = require("./partner-promo");
 
 const root = path.resolve(__dirname, "..");
@@ -794,7 +795,10 @@ function updateRelatedArticles(article, articles) {
   if (!fs.existsSync(articlePath)) throw new Error(`Article page is missing: ${article.slug}`);
 
   const currentHtml = read(articlePath);
-  const withoutExistingBlock = removePartnerPromo(currentHtml)
+  const articleHtml = !targetArticleSlug || article.slug === targetArticleSlug
+    ? normalizeArticleSchema(currentHtml, `${siteUrl}/blog/${article.slug}/`)
+    : currentHtml;
+  const withoutExistingBlock = removePartnerPromo(articleHtml)
     .replace(/\s*<!-- related-articles:start -->[\s\S]*?<!-- related-articles:end -->/g, "");
   const withTableOfContents = updateArticleTableOfContents(withoutExistingBlock, article.slug);
   if (!articleAuthorPattern.test(withTableOfContents)) throw new Error(`Article author block is missing: ${article.slug}`);

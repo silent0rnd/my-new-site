@@ -78,6 +78,15 @@ assert.equal(posting.headline, h1, "JSON-LD headline differs from H1");
 assert.equal(posting.url, canonical, "JSON-LD URL differs from canonical");
 assert.ok(posting.datePublished && posting.dateModified, "JSON-LD dates are missing");
 assert.equal(posting.author && posting.author.name, "Максим Мирошников", "JSON-LD author is invalid");
+assert.equal(posting.inLanguage, "ru-RU");
+assert.deepEqual(posting.mainEntityOfPage, { "@type": "WebPage", "@id": canonical });
+for (const person of [posting.author, posting.publisher]) {
+  assert.equal(person["@type"], "Person");
+  assert.equal(person["@id"], "https://naklikay.ru/#maxim-miroshnikov");
+  assert.equal(person.url, "https://naklikay.ru/");
+  assert.equal(person.name, "Максим Мирошников");
+}
+assert.ok(posting.author.jobTitle);
 assert.ok(breadcrumbs && Array.isArray(breadcrumbs.itemListElement), "BreadcrumbList JSON-LD is missing");
 
 assert.equal(occurrences(html, /<aside class="article-author"/g), 1, "article needs one author block");
