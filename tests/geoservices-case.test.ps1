@@ -36,9 +36,9 @@ Assert-Match $homeJs 'caseItem\.isFeatured !== false' "Homepage must exclude hid
 Assert-Match $page 'data-case-slug="geoservices-promotion"' "Geoservices page slug hook is missing"
 Assert-Match $page 'case-breadcrumbs' "Geoservices page must have breadcrumbs"
 Assert-Match $page '../../case-page\.js' "Geoservices page must load case renderer"
-Assert-Match $caseJs 'renderCollectionProject' "Collection renderer is missing"
+Assert-Match $page 'class="case-project"' "Static collection projects missing"
 Assert-Match $caseJs 'activeLightboxImages' "Lightbox must switch between gallery image sets"
-Assert-Match $caseJs 'currentCase\.projects\.map\(\(project,\s*index\)' "Collection projects must render in source order"
+Assert-Match $caseJs 'querySelectorAll\("\.case-gallery"\)\.forEach\(bindCoverflowGallery\)' "Each static gallery needs an independent binding"
 Assert-Match $sitemap 'https://naklikay\.ru/cases/geoservices-promotion/' "Geoservices URL is missing from sitemap"
 
 $imagePaths = [regex]::Matches($data, 'assets/cases/(geoservices-[^"\s]+)') | ForEach-Object { $_.Groups[1].Value } | Select-Object -Unique

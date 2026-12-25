@@ -1,13 +1,13 @@
 /*
  * Статический генератор страниц кейсов.
- * Источник данных - cases-data.js. Разметка повторяет вывод case-page.js
- * один в один, поэтому первый кадр страницы совпадает с тем, что рисует скрипт.
+ * Полная страница и рекомендации формируются из cases-data.js при сборке.
  * Запуск: `npm run build:cases` (или `-- --only <slug>` для одного кейса).
  */
 const fs = require("fs");
 const path = require("path");
 const vm = require("vm");
-const { partnerPromoAssetVersion, renderPartnerPromo } = require("./partner-promo");
+const { createHash } = require("node:crypto");
+const { renderPartnerPromo } = require("./partner-promo");
 const { articleFields } = require("./article-schema");
 const { syncCaseSitemap } = require("./case-sitemap");
 
@@ -15,6 +15,14 @@ const root = path.resolve(__dirname, "..");
 const casesDir = path.join(root, "cases");
 const siteUrl = "https://naklikay.ru";
 const author = "Максим Мирошников";
+
+function assetVersion(file) {
+  return createHash("sha256").update(fs.readFileSync(path.join(root, file))).digest("hex").slice(0, 12);
+}
+
+const caseStyleVersion = assetVersion("styles.css");
+const caseScriptVersion = assetVersion("case-page.js");
+const commonScriptVersion = assetVersion("script.js");
 
 const ORB_PATHS = {
   upper: "M107 12C156 14 196 52 198 101C199 151 163 194 112 198C61 201 17 166 12 114C7 62 47 15 95 13",
@@ -407,7 +415,7 @@ function relatedHtml(caseItem, cases) {
     .join("");
 
   return [
-    `<section class="related-cases">`,
+    `<section class="related-cases"${related.length ? "" : " hidden"}>`,
     `<h2>Другие кейсы в этой нише</h2>`,
     `<div class="related-list-wrap"><div class="related-list">${cards}</div></div>`,
     `</section>`,
@@ -535,6 +543,11 @@ function buildSchema(caseItem, pageUrl, images, title, description) {
   return JSON.stringify({ "@context": "https://schema.org", "@graph": faq ? [article, breadcrumbs, faq] : [article, breadcrumbs] });
 }
 
+const messengerLinks = `<nav class="messenger-links" aria-label="Мессенджеры">
+        <a href="https://t.me/miroshnikov_maxim" target="_blank" rel="noopener noreferrer">Telegram</a>
+        <a href="https://max.ru/u/f9LHodD0cOIgA7Bv0YjmbdPunU2SNMxoBHXbc-v6QicEIYa6pEGXQlYaqtE" target="_blank" rel="noopener noreferrer">Макс</a>
+      </nav>`;
+
 function pageHtml(caseItem, cases) {
   const pageUrl = `${siteUrl}/cases/${caseItem.slug}/`;
   const title = buildTitle(caseItem);
@@ -554,10 +567,17 @@ function pageHtml(caseItem, cases) {
     <meta name="robots" content="index,follow" />
     <link rel="canonical" href="${pageUrl}" />
     <link rel="preload" href="../../assets/fonts/TTMasters-Regular.ttf" as="font" type="font/ttf" crossorigin />
-    <link rel="stylesheet" href="../../styles.css?v=${partnerPromoAssetVersion}" />
-    <script src="../../cases-data.js?v=20261214-max-category" defer></script>
-    <script src="../../case-page.js?v=${partnerPromoAssetVersion}" defer></script>
-    <script src="../../script.js?v=${partnerPromoAssetVersion}" defer></script>
+    <link rel="stylesheet" href="../../styles.css?v=${caseStyleVersion}" />
+    <script>
+      // Start motion only while the first frame is still being prepared.
+      if (!matchMedia("(prefers-reduced-motion: reduce)").matches && "IntersectionObserver" in window) {
+        const classes = document.documentElement.classList;
+        classes.add("case-intro-pending");
+        setTimeout(() => classes.remove("case-intro-pending"), 1200);
+      }
+    </script>
+    <script src="../../case-page.js?v=${caseScriptVersion}" defer></script>
+    <script src="../../script.js?v=${commonScriptVersion}" defer></script>
     <meta property="og:type" content="article" />
 ${caseItem.dateModified ? `    <meta property="article:modified_time" content="${attr(caseItem.dateModified)}" />\n` : ""}    <meta property="og:site_name" content="${attr(author)}" />
     <meta property="og:locale" content="ru_RU" />
@@ -568,8 +588,9 @@ ${caseItem.dateModified ? `    <meta property="article:modified_time" content="$
     <meta name="twitter:card" content="summary_large_image" />
     <script type="application/ld+json">${schema}</script>
   </head>
-  <body class="case-detail-page">
+  <body class="case-detail-page" data-static-case>
     <main class="case-shell" data-case-slug="${attr(caseItem.slug)}">
+      ${messengerLinks}
       <nav class="case-breadcrumbs article-breadcrumbs" aria-label="Хлебные крошки">
         <a href="../../">Главная</a>
         <span aria-hidden="true">/</span>
@@ -669,10 +690,7 @@ function indexHtml(cases, categories) {
   <body class="legal-page article-page">
     <header class="legal-topbar">
       <a class="legal-home-link" href="../">${esc(author)}</a>
-      <nav class="messenger-links" aria-label="Мессенджеры">
-        <a href="https://t.me/miroshnikov_maxim" target="_blank" rel="noopener noreferrer">Telegram</a>
-        <a href="https://max.ru/u/f9LHodD0cOIgA7Bv0YjmbdPunU2SNMxoBHXbc-v6QicEIYa6pEGXQlYaqtE" target="_blank" rel="noopener noreferrer">Макс</a>
-      </nav>
+      ${messengerLinks}
     </header>
     <main class="legal-shell">
       <div class="legal-document">
@@ -692,8 +710,30 @@ function indexHtml(cases, categories) {
 `;
 }
 
+// A card may change category, disappear from a former group or move in the list.
+// On a targeted build only replace changed recommendation sections on other pages.
+function relatedUpdates(cases, only) {
+  const updates = [];
+  if (!only) return updates;
+  for (const item of cases) {
+    if (item.slug === only) continue;
+    const file = path.join(casesDir, item.slug, "index.html");
+    const current = fs.readFileSync(file, "utf8");
+    const sections = current.match(/<section class="related-cases"(?: hidden)?>[\s\S]*?<\/section>/g);
+    if (sections?.length !== 1) throw new Error("Не найден единственный блок похожих кейсов: " + item.slug);
+    const block = relatedHtml(item, cases);
+    if (sections[0] !== block) updates.push({ file, html: current.replace(sections[0], () => block) });
+  }
+  return updates;
+}
+
+function writeChanged(file, html) {
+  if (!fs.existsSync(file) || fs.readFileSync(file, "utf8") !== html) fs.writeFileSync(file, html, "utf8");
+}
+
 const onlyIndex = process.argv.indexOf("--only");
 const only = onlyIndex === -1 ? null : process.argv[onlyIndex + 1];
+if (onlyIndex !== -1 && !only) throw new Error("Specify a case slug after --only");
 const { cases, categories } = loadSite();
 const targets = only ? cases.filter((caseItem) => caseItem.slug === only) : cases;
 
@@ -709,9 +749,14 @@ const pages = targets.map((caseItem) => {
 const sitemapPath = path.join(root, "sitemap.xml");
 const previous = fs.readFileSync(sitemapPath, "utf8");
 const sitemap = syncCaseSitemap(previous, pages);
-for (const { file, html } of pages) fs.writeFileSync(file, html, "utf8");
-
-fs.writeFileSync(path.join(casesDir, "index.html"), indexHtml(cases, categories), "utf8");
+const related = relatedUpdates(cases, only);
+const homePath = path.join(root, "index.html");
+const home = fs.readFileSync(homePath, "utf8");
+const nextHome = home.replace(/(<script src="cases-data\.js\?v=)[^"]+(")/, (_, start, end) =>
+  start + assetVersion("cases-data.js") + end);
+for (const { file, html } of [...pages, ...related]) writeChanged(file, html);
+writeChanged(path.join(casesDir, "index.html"), indexHtml(cases, categories));
+writeChanged(homePath, nextHome);
 if (sitemap !== previous) fs.writeFileSync(sitemapPath, sitemap, "utf8");
 
-console.log(`Собрано страниц кейсов: ${targets.length}. Раздел /cases/ обновлён.`);
+console.log(`Собрано страниц кейсов: ${targets.length}. Дополнительно обновлено блоков рекомендаций: ${related.length}.`);

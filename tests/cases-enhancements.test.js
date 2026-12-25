@@ -12,8 +12,7 @@ const cases = sandbox.window.siteCases;
 assert.strictEqual(cases.length, 45, "Expected all 45 cases");
 const casePageScript = fs.readFileSync(path.join(root, "case-page.js"), "utf8");
 const styles = fs.readFileSync(path.join(root, "styles.css"), "utf8");
-assert.match(casePageScript, /aside\.dataset\.authorCard = "interactive"/, "Case runtime author must use the interactive card");
-assert.match(casePageScript, /article-author__page--contact/, "Case runtime author must include the contact screen");
+assert.doesNotMatch(casePageScript, /window\.siteCases|root\.(?:textContent|innerHTML)\s*=/, "Case script must preserve static content");
 assert.match(styles, /\.case-detail > \.article-author\s*\{[\s\S]*?margin-top:\s*0;/, "Case author must use the shared section spacing");
 assert.match(styles, /\.related-cases\s*\{[\s\S]*?border-top:\s*0;/, "Related cases must not have a separator line");
 
@@ -50,8 +49,6 @@ for (const caseItem of cases) {
   assert.strictEqual((html.match(/data-author-card="interactive"/g) || []).length, 1, `${caseItem.slug}: case author must have one interactive card`);
   assert.ok(html.includes('class="article-author__label">Автор кейса</p>'), `${caseItem.slug}: case author label is missing`);
   assert.ok(html.includes('class="article-author__toggle article-author__fabric-tab"'), `${caseItem.slug}: case author contact toggle is missing`);
-  assert.ok(/case-page\.js\?v=(?:20261125-interactive-case-author|20261214-max-category)"/.test(html), `${caseItem.slug}: case runtime asset version is stale`);
-  assert.ok(html.includes("styles.css?v=20261125-case-author-exact"), `${caseItem.slug}: case styles asset version is stale`);
   assert.ok(!html.includes('<section class="case-cta">'), `${caseItem.slug}: CTA block must be absent`);
   assert.ok(html.includes('class="case-gallery__caption"'), `${caseItem.slug}: visible gallery caption is missing`);
   assert.ok(html.includes('class="case-lightbox__counter"'), `${caseItem.slug}: separate lightbox counter is missing`);

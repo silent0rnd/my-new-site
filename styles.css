@@ -1642,7 +1642,7 @@ html.is-hero-video-played .portrait-video {
 }
 
 .case-card__more::after {
-  content: " →";
+  content: " \2192";
   display: inline-block;
   opacity: 0;
   transform: translateX(-4px);
@@ -2047,6 +2047,58 @@ html.is-hero-video-played .portrait-video {
 
 .reviews-lightbox__close:active {
   transform: translateY(1px);
+}
+
+/* No script or a late script leaves the static case and its links readable. */
+.case-intro-pending .case-detail {
+  visibility: hidden;
+}
+
+.case-detail-page .related-list:not(.has-reveal) .related-card:not(.is-visible) {
+  opacity: 1;
+  transform: none;
+}
+
+.case-detail-page .related-cases[hidden] {
+  display: none;
+}
+
+/* Keep every screenshot accessible when scripts are unavailable. */
+html:not(.case-intro-pending) .case-detail-page[data-static-case] .case-gallery:not(.has-controls) .case-gallery__stage {
+  display: flex;
+  align-items: center;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  touch-action: auto;
+}
+
+html:not(.case-intro-pending) .case-detail-page[data-static-case] .case-gallery:not(.has-controls) .case-gallery__item {
+  position: static;
+  flex: 0 0 100%;
+  scroll-snap-align: center;
+}
+
+html:not(.case-intro-pending) .case-detail-page[data-static-case] .case-gallery:not(.has-controls) .case-gallery__button {
+  position: static;
+  transform: none;
+  opacity: 1 !important;
+  transition: none;
+  cursor: default;
+}
+
+html:not(.case-intro-pending) .case-detail-page[data-static-case] .case-gallery:not(.has-controls) .case-gallery__button::after {
+  content: attr(data-caption);
+}
+
+html:not(.case-intro-pending) .case-detail-page[data-static-case] .case-gallery:not(.has-controls) > :not(.case-gallery__stage) {
+  display: none;
+}
+
+@media (max-width: 560px) {
+  .case-detail-page:not(:has(.case-hero h1 .text-roll)) .case-hero h1 {
+    overflow-wrap: anywhere;
+    font-size: clamp(32px, 10vw, 56px);
+  }
 }
 
 .case-detail-page {

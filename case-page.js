@@ -1,175 +1,18 @@
 (function () {
   const root = document.querySelector("[data-case-root]");
-  const page = document.querySelector("[data-case-slug]");
+  if (!root) return;
 
-  if (!root || !page || !Array.isArray(window.siteCases)) {
-    return;
-  }
-
-  const cases = window.siteCases;
-  const currentCase = cases.find((caseItem) => caseItem.slug === page.dataset.caseSlug);
   const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
   const COVERFLOW_TRANSITION_MS = 640;
-  const CASE_SKETCH_ORB_PATHS = {
-    upper: "M107 12C156 14 196 52 198 101C199 151 163 194 112 198C61 201 17 166 12 114C7 62 47 15 95 13",
-    middle: "M105 11C158 9 198 46 200 98C203 149 167 190 117 200C65 211 19 177 10 124C2 72 40 25 91 13",
-    lower: "M100 14C149 8 190 40 199 89C207 140 171 185 122 198C72 210 24 178 13 130C0 79 35 27 83 16",
-  };
+  const lightbox = root.querySelector(".case-lightbox");
+  const lightboxImage = lightbox?.querySelector(".case-lightbox__image");
+  const lightboxCaptionText = lightbox?.querySelector(".case-lightbox__caption-text");
+  const lightboxCounter = lightbox?.querySelector(".case-lightbox__counter");
+  const lightboxCloseButton = lightbox?.querySelector(".case-lightbox__close");
   let activeLightboxIndex = 0;
   let activeLightboxImages = [];
-  let lightbox = null;
-  let lightboxImage = null;
-  let lightboxCaption = null;
-  let lightboxCaptionText = null;
-  let lightboxCounter = null;
-  let lightboxCloseButton = null;
   let lightboxHideTimer = null;
   let lastFocusedElement = null;
-
-  function createElement(tagName, className, text) {
-    const element = document.createElement(tagName);
-
-    if (className) {
-      element.className = className;
-    }
-
-    if (text) {
-      element.textContent = text;
-    }
-
-    return element;
-  }
-
-  function addCaseSketchOrb(section, variant) {
-    const orb = document.createElementNS("http://www.w3.org/2000/svg", "svg");
-    const path = document.createElementNS("http://www.w3.org/2000/svg", "path");
-
-    orb.classList.add("case-sketch-orb", `case-sketch-orb--${variant}`);
-    orb.setAttribute("viewBox", "0 0 210 210");
-    orb.setAttribute("aria-hidden", "true");
-    orb.setAttribute("focusable", "false");
-    orb.dataset.caseSketchOrb = variant;
-
-    path.setAttribute("d", CASE_SKETCH_ORB_PATHS[variant]);
-    path.setAttribute("vector-effect", "non-scaling-stroke");
-    orb.append(path);
-
-    section.classList.add("has-case-sketch-orb");
-    section.append(orb);
-  }
-
-  function setHandDrawnNavIcon(button, direction) {
-    const arrowPath = direction === "prev"
-      ? "M29.4 15.7C26.7 18.3 23.5 21.1 20.4 24.3C23.1 27.1 26 30 28.8 32.6"
-      : "M18.6 15.7C21.3 18.3 24.5 21.1 27.6 24.3C24.9 27.1 22 30 19.2 32.6";
-
-    button.classList.add("hand-drawn-nav", `hand-drawn-nav--${direction}`);
-    button.innerHTML = `
-      <svg class="hand-drawn-nav__art" viewBox="0 0 48 48" aria-hidden="true" focusable="false">
-        <path class="hand-drawn-nav__paper" d="M24.7 4.1C36.6 3.3 43.1 12.7 43.8 23.4C44.4 34.5 35.8 43.6 24.4 44C12.9 44.4 3.8 36 4.5 24.7C5.2 13.1 13 4.8 24.7 4.1Z" />
-        <path class="hand-drawn-nav__ring" d="M24.7 4.1C36.6 3.3 43.1 12.7 43.8 23.4C44.4 34.5 35.8 43.6 24.4 44C12.9 44.4 3.8 36 4.5 24.7C5.2 13.1 13 4.8 24.7 4.1Z" />
-        <path class="hand-drawn-nav__ring hand-drawn-nav__ring--echo" d="M23.9 4.8C34.9 3.7 43.9 12 43.2 24.6C42.6 36.2 34.9 43.1 23.3 43.5C12.3 43.8 4.8 35.9 4.8 23.5C4.9 12.2 13 5.9 23.9 4.8Z" />
-        <path class="hand-drawn-nav__arrow" d="${arrowPath}" />
-      </svg>`;
-  }
-
-  function assetPath(src) {
-    if (src.startsWith("assets/")) {
-      return `../../${src}`;
-    }
-
-    return src;
-  }
-
-  function caseHref(caseItem) {
-    return `../${caseItem.slug}/`;
-  }
-
-  function getParagraphData(value, defaultEmphasis = "") {
-    if (value && typeof value === "object") {
-      return {
-        text: value.text || "",
-        emphasis: value.emphasis || defaultEmphasis,
-      };
-    }
-
-    return {
-      text: value || "",
-      emphasis: defaultEmphasis,
-    };
-  }
-
-  function appendParagraphs(parent, paragraphs = []) {
-    paragraphs.forEach((value) => {
-      const paragraph = getParagraphData(value);
-      const className = paragraph.emphasis === "key" ? "content-key-point" : "";
-      const element = createElement("p", className, paragraph.text);
-      if (value?.blogSlug) {
-        const link = createElement("a", "", value.linkText);
-        link.href = "/blog/" + value.blogSlug + "/";
-        element.append(link, ".");
-      }
-      parent.append(element);
-    });
-  }
-
-  function appendList(parent, items = []) {
-    if (!items.length) return;
-    const list = createElement("ul", "case-content-list");
-    items.forEach((item) => {
-      list.append(createElement("li", "", item));
-    });
-    parent.append(list);
-  }
-
-  function createIllustration(illustration) {
-    const figure = createElement("figure", "case-content-figure");
-    const image = document.createElement("img");
-    const responsiveWidths = Array.isArray(illustration.responsiveWidths)
-      ? illustration.responsiveWidths.filter((width) => Number.isInteger(width) && width > 0)
-      : [];
-    const topLeftTape = createElement("span", "case-content-figure__tape case-content-figure__tape--top-left");
-    const bottomRightTape = createElement("span", "case-content-figure__tape case-content-figure__tape--bottom-right");
-    image.src = assetPath(illustration.src);
-    image.alt = illustration.alt;
-    image.width = illustration.width;
-    image.height = illustration.height;
-    image.loading = illustration.loading;
-    image.decoding = illustration.decoding;
-    topLeftTape.setAttribute("aria-hidden", "true");
-    bottomRightTape.setAttribute("aria-hidden", "true");
-    if (responsiveWidths.length > 0) {
-      const picture = document.createElement("picture");
-      const source = document.createElement("source");
-      source.type = "image/webp";
-      source.srcset = responsiveWidths
-        .map((width) => `${assetPath(illustration.src).replace(/\.[^.]+$/, `-${width}.webp`)} ${width}w`)
-        .join(", ");
-      source.sizes = "(max-width: 720px) calc(100vw - 36px), 860px";
-      picture.append(source, image);
-      figure.append(picture, topLeftTape, bottomRightTape);
-    } else {
-      figure.append(image, topLeftTape, bottomRightTape);
-    }
-    return figure;
-  }
-
-  function getRelatedCases() {
-    return cases.filter((caseItem) => caseItem.category === (currentCase.relatedCategory || currentCase.category) && caseItem.slug !== currentCase.slug);
-  }
-
-  function hasImages(images) {
-    return Array.isArray(images) && images.length > 0;
-  }
-
-  function createGalleryItems(images) {
-    return images.map((image, index) => ({
-      image: assetPath(image.src),
-      text: image.alt || `Скриншот ${index + 1}`,
-      caption: image.caption || image.alt || `Скриншот ${index + 1}`,
-      index,
-    }));
-  }
 
   function getLightboxImage(images, index) {
     const imageCount = images.length;
@@ -182,13 +25,13 @@
   }
 
   function showLightboxImage(images, index) {
-    if (!lightboxImage || !lightboxCaption || !lightboxCaptionText || !lightboxCounter || images.length === 0) {
+    if (!lightboxImage || !lightboxCaptionText || !lightboxCounter || images.length === 0) {
       return;
     }
 
     const nextImage = getLightboxImage(images, index);
     activeLightboxIndex = nextImage.index;
-    lightboxImage.src = assetPath(nextImage.image.src);
+    lightboxImage.src = nextImage.image.src;
     lightboxImage.alt = nextImage.image.alt || `Скриншот ${activeLightboxIndex + 1}`;
     lightboxCaptionText.textContent = nextImage.image.caption || lightboxImage.alt;
     lightboxCounter.textContent = `${activeLightboxIndex + 1} / ${images.length}`;
@@ -269,148 +112,19 @@
     }
   }
 
-  function renderHero() {
-    const hero = createElement("section", "case-hero");
-    const meta = createElement("p", "case-hero__meta", currentCase.categoryLabel);
-    const title = createElement("h1", "", currentCase.h1Title || currentCase.title);
-    const lead = createElement("p", "case-hero__lead", currentCase.intro);
-    const result = createElement("p", "case-hero__result", currentCase.shortResult);
 
-    hero.append(meta, title, lead, result);
-    return hero;
-  }
-
-  function renderMetrics(metrics) {
-    const section = createElement("section", "case-metrics", "");
-    section.setAttribute("aria-label", "Ключевые цифры кейса");
-
-    metrics.forEach((metric) => {
-      const item = createElement("div", "case-metric");
-      item.append(createElement("strong", "", metric.value));
-      item.append(createElement("span", "", metric.label));
-      section.append(item);
-    });
-
-    return section;
-  }
-
-  function renderFacts(facts) {
-    const list = createElement("dl", "case-facts");
-
-    facts.forEach((fact) => {
-      const parts = fact.split(":");
-      const term = parts.length > 1 ? parts.shift().trim() : "Факт";
-      const description = parts.join(":").trim() || fact;
-
-      list.append(createElement("dt", "", term));
-      list.append(createElement("dd", "", description));
-    });
-
-    return list;
-  }
-
-  function formatCaseDate(value) {
-    return new Intl.DateTimeFormat("ru-RU", { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" })
-      .format(new Date(`${value}T00:00:00Z`));
-  }
-
-  function renderDates() {
-    const list = createElement("dl", "case-dates");
-    list.setAttribute("aria-label", "Даты кейса");
-
-    [
-      ["Опубликовано", currentCase.datePublished],
-      ["Обновлено", currentCase.dateModified],
-    ].forEach(([label, value]) => {
-      if (!value) return;
-      const row = createElement("div", "");
-      const time = createElement("time", "", formatCaseDate(value));
-      time.dateTime = value;
-      row.append(createElement("dt", "", label), createElement("dd", ""));
-      row.lastElementChild.append(time);
-      list.append(row);
-    });
-
-    return list.children.length > 0 ? list : null;
-  }
-
-  function renderSections(sections, headingTag = "h2", decorationVariants = {}) {
-    const fragment = document.createDocumentFragment();
-
-    sections.forEach((sectionData, index) => {
-      const section = createElement("section", "case-content-section");
-      const title = createElement(headingTag, "", sectionData.heading);
-      const paragraphs = sectionData.paragraphs || [];
-      const inlineIllustrations = Array.isArray(sectionData.illustrationsAfterParagraph)
-        ? sectionData.illustrationsAfterParagraph
-        : sectionData.illustrationAfterParagraph
-          ? [sectionData.illustrationAfterParagraph]
-          : [];
-      const listIllustration = sectionData.illustrationAfterListItem;
-
-      section.append(title);
-
-      if (inlineIllustrations.length > 0) {
-        let paragraphStart = 0;
-        inlineIllustrations.forEach((inlineItem) => {
-          const inlineIndex = Number.isInteger(inlineItem.index) ? inlineItem.index : paragraphStart;
-          const copyClass = paragraphStart === 0
-            ? "case-content-section__copy"
-            : "case-content-section__copy case-content-section__copy--after-illustration";
-          const copy = createElement("div", copyClass);
-          appendParagraphs(copy, paragraphs.slice(paragraphStart, inlineIndex + 1));
-          section.append(copy, createIllustration(inlineItem));
-          paragraphStart = inlineIndex + 1;
-        });
-
-        const remainingParagraphs = paragraphs.slice(paragraphStart);
-        if (remainingParagraphs.length > 0 || (sectionData.items && sectionData.items.length > 0)) {
-          const tailCopy = createElement("div", "case-content-section__copy case-content-section__copy--after-illustration");
-          appendParagraphs(tailCopy, remainingParagraphs);
-          if (sectionData.items && sectionData.items.length > 0) {
-            const list = createElement("ul", "case-content-list");
-            sectionData.items.forEach((item) => {
-              list.append(createElement("li", "", item));
-            });
-            tailCopy.append(list);
-          }
-          section.append(tailCopy);
-        }
-      } else if (listIllustration && sectionData.items && sectionData.items.length > 0) {
-        const copy = createElement("div", "case-content-section__copy");
-        appendParagraphs(copy, paragraphs);
-        const listIndex = Number.isInteger(listIllustration.index)
-          ? Math.max(-1, Math.min(listIllustration.index, sectionData.items.length - 1))
-          : sectionData.items.length - 1;
-        appendList(copy, sectionData.items.slice(0, listIndex + 1));
-        section.append(copy);
-        section.append(createIllustration(listIllustration));
-        if (listIndex + 1 < sectionData.items.length) {
-          const tailCopy = createElement("div", "case-content-section__copy case-content-section__copy--after-illustration");
-          appendList(tailCopy, sectionData.items.slice(listIndex + 1));
-          section.append(tailCopy);
-        }
-      } else {
-        const copy = createElement("div", "case-content-section__copy");
-        appendParagraphs(copy, paragraphs);
-        appendList(copy, sectionData.items || []);
-        section.append(copy);
-      }
-
-      if (sectionData.illustration) {
-        section.append(createIllustration(sectionData.illustration));
-      }
-
-      const decorationVariant = decorationVariants[index];
-
-      if (decorationVariant) {
-        addCaseSketchOrb(section, decorationVariant);
-      }
-
-      fragment.append(section);
-    });
-
-    return fragment;
+  function bindLightbox() {
+    if (!lightbox || !lightboxImage) return;
+    const finish = () => lightbox.classList.remove("is-loading");
+    lightboxImage.addEventListener("load", finish);
+    lightboxImage.addEventListener("error", finish);
+    lightbox.querySelector(".case-lightbox__backdrop").addEventListener("click", closeLightbox);
+    lightboxCloseButton.addEventListener("click", closeLightbox);
+    lightbox.querySelector(".case-lightbox__button--prev").addEventListener("click", () =>
+      showLightboxImage(activeLightboxImages, activeLightboxIndex - 1));
+    lightbox.querySelector(".case-lightbox__button--next").addEventListener("click", () =>
+      showLightboxImage(activeLightboxImages, activeLightboxIndex + 1));
+    document.addEventListener("keydown", handleLightboxKeydown);
   }
 
   function updateCoverflowGallery(gallery, nextIndex) {
@@ -516,221 +230,26 @@
     });
   }
 
-  function renderCoverflowGallery(images) {
-    const gallery = createElement("div", "case-gallery");
-    const stage = createElement("div", "case-gallery__stage");
-    const previousButton = createElement("button", "case-gallery__nav case-gallery__nav--prev");
-    const nextButton = createElement("button", "case-gallery__nav case-gallery__nav--next");
-    const progress = createElement("div", "case-gallery__progress");
-    const caption = createElement("p", "case-gallery__caption");
-    const galleryItems = createGalleryItems(images);
 
-    stage.setAttribute("aria-label", "Галерея скриншотов");
-    previousButton.type = "button";
-    nextButton.type = "button";
-    setHandDrawnNavIcon(previousButton, "prev");
-    setHandDrawnNavIcon(nextButton, "next");
-    previousButton.setAttribute("aria-label", "Предыдущий скриншот");
-    nextButton.setAttribute("aria-label", "Следующий скриншот");
-
-    galleryItems.forEach((galleryItem) => {
-      const figure = createElement("figure", "case-gallery__item");
-      const button = createElement("button", "case-gallery__button");
-      const img = document.createElement("img");
-
-      button.type = "button";
-      button.setAttribute("data-lightbox-index", String(galleryItem.index));
-      button.dataset.caption = galleryItem.caption;
-      button.setAttribute("aria-label", `Открыть скриншот ${galleryItem.index + 1} из ${galleryItems.length}`);
-      button.addEventListener("click", () => openLightbox(images, galleryItem.index, button));
-      img.src = galleryItem.image;
-      img.alt = galleryItem.text;
-      img.loading = "lazy";
-      img.decoding = "async";
-
-      const widths = images[galleryItem.index].responsiveWidths;
-      if (widths?.length) {
-        const picture = document.createElement("picture");
-        const source = document.createElement("source");
-        source.type = "image/webp";
-        source.srcset = widths.map((w) => galleryItem.image.replace(/\.[^.]+$/, "-" + w + ".webp") + " " + w + "w").join(", ");
-        source.sizes = "(max-width: 720px) calc(100vw - 36px), 860px";
-        picture.append(source, img);
-        button.append(picture);
-      } else {
-        button.append(img);
-      }
-      figure.append(button);
-      stage.append(figure);
-
-      const dot = createElement("button", "case-gallery__dot");
-      dot.type = "button";
-      dot.setAttribute("aria-label", `Показать скриншот ${galleryItem.index + 1}`);
-      dot.addEventListener("click", () => setCoverflowIndex(gallery, galleryItem.index));
-      progress.append(dot);
+  function bindCoverflowGallery(gallery) {
+    // Each project in a collection has its own image order and active index.
+    const buttons = Array.from(gallery.querySelectorAll(".case-gallery__stage .case-gallery__button"));
+    const images = buttons.map((button) => {
+      const img = button.querySelector("img");
+      return { src: img.src, alt: img.alt, caption: button.dataset.caption };
     });
-
-    previousButton.addEventListener("click", () => setCoverflowIndex(gallery, Number(gallery.dataset.activeIndex || "0") - 1));
-    nextButton.addEventListener("click", () => setCoverflowIndex(gallery, Number(gallery.dataset.activeIndex || "0") + 1));
-    caption.setAttribute("aria-live", "polite");
-    gallery.append(stage, previousButton, nextButton, progress, caption);
-    updateCoverflowGallery(gallery, 0);
+    buttons.forEach((button, index) => {
+      button.addEventListener("click", () => openLightbox(images, index, button));
+    });
+    gallery.querySelectorAll(".case-gallery__progress .case-gallery__dot").forEach((dot, index) => {
+      dot.addEventListener("click", () => setCoverflowIndex(gallery, index));
+    });
+    const move = (offset) => setCoverflowIndex(gallery, Number(gallery.dataset.activeIndex) + offset);
+    gallery.querySelector(".case-gallery__nav--prev").addEventListener("click", () => move(-1));
+    gallery.querySelector(".case-gallery__nav--next").addEventListener("click", () => move(1));
+    // The generator already positioned the slides. Do not reset the first frame.
     bindCoverflowHoverTilt(gallery);
-    return gallery;
-  }
-
-  function renderGallery(images, headingTag = "h2") {
-    const section = createElement("section", "case-gallery-section");
-    const title = createElement(headingTag, "", "Скриншоты");
-    const gallery = renderCoverflowGallery(images);
-
-    section.append(title, gallery);
-    return section;
-  }
-
-  function renderCollectionProject(project, index, decorationVariant = "") {
-    const section = createElement("section", "case-project");
-    const header = createElement("header", "case-project__header");
-    const number = createElement("p", "case-project__number", `Проект ${String(index + 1).padStart(2, "0")}`);
-    const title = createElement("h2", "", project.title);
-    const intro = createElement("p", "case-project__intro", project.intro);
-
-    header.append(number, title, intro);
-    section.append(
-      header,
-      renderMetrics(project.metrics),
-      renderFacts(project.facts),
-      renderSections(project.sections, "h3", decorationVariant ? { 0: decorationVariant } : {}),
-    );
-
-    if (hasImages(project.images)) {
-      section.append(renderGallery(project.images, "h3"));
-    }
-
-    return section;
-  }
-
-  function renderLightbox() {
-    const overlay = createElement("div", "case-lightbox");
-    const backdrop = createElement("button", "case-lightbox__backdrop");
-    const figure = createElement("figure", "case-lightbox__figure");
-    const previousButton = createElement("button", "case-lightbox__button case-lightbox__button--prev");
-    const nextButton = createElement("button", "case-lightbox__button case-lightbox__button--next");
-    const closeButton = createElement("button", "case-lightbox__close", "×");
-    const image = document.createElement("img");
-    const caption = createElement("figcaption", "case-lightbox__caption");
-    const captionText = createElement("span", "case-lightbox__caption-text");
-    const counter = createElement("span", "case-lightbox__counter");
-
-    overlay.hidden = true;
-    overlay.setAttribute("role", "dialog");
-    overlay.setAttribute("aria-modal", "true");
-    overlay.setAttribute("aria-label", "Просмотр скриншотов");
-    backdrop.type = "button";
-    backdrop.setAttribute("aria-label", "Закрыть скриншот");
-    previousButton.type = "button";
-    previousButton.setAttribute("aria-label", "Предыдущий скриншот");
-    nextButton.type = "button";
-    nextButton.setAttribute("aria-label", "Следующий скриншот");
-    setHandDrawnNavIcon(previousButton, "prev");
-    setHandDrawnNavIcon(nextButton, "next");
-    closeButton.type = "button";
-    closeButton.setAttribute("aria-label", "Закрыть");
-    image.className = "case-lightbox__image";
-    image.decoding = "async";
-    image.addEventListener("load", () => overlay.classList.remove("is-loading"));
-    image.addEventListener("error", () => overlay.classList.remove("is-loading"));
-
-    lightbox = overlay;
-    lightboxImage = image;
-    lightboxCaption = caption;
-    lightboxCaptionText = captionText;
-    lightboxCounter = counter;
-    lightboxCloseButton = closeButton;
-
-    backdrop.addEventListener("click", closeLightbox);
-    previousButton.addEventListener("click", () => showLightboxImage(activeLightboxImages, activeLightboxIndex - 1));
-    nextButton.addEventListener("click", () => showLightboxImage(activeLightboxImages, activeLightboxIndex + 1));
-    closeButton.addEventListener("click", closeLightbox);
-    document.addEventListener("keydown", handleLightboxKeydown);
-
-    caption.append(captionText, counter);
-    figure.append(image, caption);
-    overlay.append(backdrop, figure, previousButton, nextButton, closeButton);
-    return overlay;
-  }
-
-  // Повтор faqHtml() из scripts/generate-cases.js: статичная сборка рисует блок
-  // для робота, а этот код возвращает его после перерисовки для человека.
-  // Новый блок на странице кейса добавляем сразу в оба файла.
-  function renderFaq(faq) {
-    const section = createElement("section", "case-content-section case-faq");
-    const copy = createElement("div", "case-content-section__copy");
-
-    section.append(createElement("h2", "", "Частые вопросы"));
-
-    faq.forEach((entry) => {
-      const item = createElement("div", "case-faq__item");
-      item.append(createElement("h3", "case-faq__question", entry.question));
-      item.append(createElement("p", "", entry.answer));
-      copy.append(item);
-    });
-
-    section.append(copy);
-    return section;
-  }
-
-  function renderConclusion() {
-    const section = createElement("section", "case-conclusion");
-    const conclusion = getParagraphData(currentCase.conclusion, "key");
-    section.append(createElement("h2", "", "Вывод"));
-    section.append(createElement("p", conclusion.emphasis === "key" ? "content-key-point" : "", conclusion.text));
-    addCaseSketchOrb(section, "lower");
-    return section;
-  }
-
-  function renderAuthor() {
-    const aside = createElement("aside", "article-author case-author");
-    aside.dataset.authorCard = "interactive";
-    aside.setAttribute("aria-label", "Об авторе кейса");
-    aside.innerHTML = `
-      <span class="article-author__stud" aria-hidden="true"></span><span class="article-author__stud" aria-hidden="true"></span>
-      <div class="article-author__actions">
-        <button class="article-author__toggle article-author__fabric-tab" type="button" aria-expanded="false" aria-controls="article-author-pages" aria-label="Показать контакты Максима Мирошникова"><span class="article-author__toggle-text">Задать вопрос</span></button>
-        <a class="article-author__channel article-author__fabric-tab" href="https://max.ru/channel_miroshnikov_maxim" target="_blank" rel="noopener noreferrer"><span class="article-author__toggle-text">Подписаться на канал в MAX</span></a>
-      </div>
-      <div class="article-author__pages" id="article-author-pages">
-        <div class="article-author__page article-author__page--profile" aria-hidden="false">
-          <div class="article-author__portrait"><img class="article-author__photo" src="../../assets/author-avatar.jpg" alt="Максим Мирошников" width="192" height="192" loading="lazy" decoding="async"></div>
-          <div class="article-author__body">
-            <p class="article-author__label">Автор кейса</p>
-            <p class="article-author__name">Максим Мирошников</p>
-            <p class="article-author__role">Специалист по платному трафику</p>
-            <p class="article-author__text">Запускаю рекламу, создаю сайты и воронки, настраиваю аналитику и помогаю связать маркетинг с данными о заявках.</p>
-            <div class="article-author__footer">
-              <div class="article-author__proofs" aria-label="Опыт и результаты">
-                <div class="article-author__proof"><strong>10+</strong><span>лет практики</span></div>
-                <div class="article-author__proof"><strong>40+</strong><span>кейсов</span></div>
-                <div class="article-author__proof"><strong>200+ млн</strong><span>бюджета освоено</span></div>
-              </div>
-              <p class="article-author__offer"><span>Ведение вашего проекта</span><strong>от 30&nbsp;000&nbsp;₽</strong><span>в месяц</span></p>
-            </div>
-          </div>
-        </div>
-        <div class="article-author__page article-author__page--contact" aria-hidden="true" inert>
-          <div class="article-author__contact-body">
-            <p class="article-author__label">Связаться со мной</p>
-            <p class="article-author__contact-title">Напишите мне</p>
-            <p class="article-author__contact-copy">Расскажите о задаче - обсудим проект и подходящий формат консультации.</p>
-            <div class="article-author__contacts" aria-label="Контакты Максима Мирошникова">
-              <a class="article-author__contact-link" href="mailto:direct@miroshnikov-maxim.ru"><span>Почта</span><b>direct@miroshnikov-maxim.ru</b></a>
-              <a class="article-author__contact-link" href="https://max.ru/u/f9LHodD0cOIgA7Bv0YjmbdPunU2SNMxoBHXbc-v6QicEIYa6pEGXQlYaqtE" target="_blank" rel="noopener noreferrer"><span>MAX</span><b>Открыть профиль</b></a>
-              <a class="article-author__contact-link" href="https://t.me/miroshnikov_maxim" target="_blank" rel="noopener noreferrer"><span>Telegram</span><b>@miroshnikov_maxim</b></a>
-            </div>
-          </div>
-        </div>
-      </div>`;
-    return aside;
+    gallery.classList.add("has-controls");
   }
 
   function initCaseSketchOrbs() {
@@ -752,35 +271,12 @@
     orbs.forEach((orb) => observer.observe(orb));
   }
 
-  function renderRelatedCases() {
-    const relatedCases = getRelatedCases();
-    const section = createElement("section", "related-cases");
-    const title = createElement("h2", "", "Другие кейсы в этой нише");
-    const listWrap = createElement("div", "related-list-wrap");
-    const list = createElement("div", "related-list");
-
-    relatedCases.forEach((caseItem) => {
-      const link = createElement("a", "related-card");
-      const titleText = createElement("span", "related-card__title", caseItem.title);
-      const result = createElement("span", "related-card__result", caseItem.shortResult);
-      const channel = createElement("span", "related-card__channel", caseItem.channel);
-
-      link.href = caseHref(caseItem);
-      link.target = "_blank";
-      link.rel = "noopener noreferrer";
-      link.append(titleText, result, channel);
-      list.append(link);
-    });
-
-    listWrap.append(list);
-    section.append(title, listWrap);
-    return section;
-  }
-
   function revealRelatedCards() {
     const relatedCards = document.querySelectorAll(".related-card");
 
-    if (reducedMotion.matches || relatedCards.length === 0) {
+    if (!relatedCards.length) return;
+    if (reducedMotion.matches || !("IntersectionObserver" in window) ||
+        !document.documentElement.classList.contains("case-intro-pending")) {
       relatedCards.forEach((card) => card.classList.add("is-visible"));
       return;
     }
@@ -798,6 +294,7 @@
     );
 
     relatedCards.forEach((card) => observer.observe(card));
+    root.querySelector(".related-list").classList.add("has-reveal");
   }
 
   function initRelatedCasesHover() {
@@ -846,87 +343,10 @@
     });
   }
 
-  function renderCasePage() {
-    if (!currentCase) {
-      root.textContent = "Кейс не найден.";
-      return;
-    }
 
-    // Заголовок вкладки приходит из статичной сборки (scripts/generate-cases.js):
-    // там он длиннее и с цифрой результата, перезаписывать его нечем.
-    const promo = root.querySelector("[data-partner-promo]");
-    const authorBlocks = [renderAuthor()];
-    if (promo) authorBlocks.push(promo);
-    root.textContent = "";
-
-    if (currentCase.caseType === "collection") {
-      const middleDecorationIndex = Math.floor(currentCase.projects.length / 2);
-      const lowerDecorationIndex = Math.min(
-        currentCase.projects.length - 1,
-        Math.max(1, Math.floor(currentCase.projects.length * 0.6)),
-      );
-      const pageBlocks = [
-        renderHero(),
-        ...currentCase.projects.map((project, index) => {
-          const decorationVariant = index === 0
-            ? "upper"
-            : index === middleDecorationIndex
-              ? "middle"
-              : index === lowerDecorationIndex
-                ? "lower"
-                : "";
-          return renderCollectionProject(project, index, decorationVariant);
-        }),
-        renderLightbox(),
-      ];
-
-      const dates = renderDates();
-      if (dates) pageBlocks.splice(1, 0, dates);
-
-      if (Array.isArray(currentCase.faq) && currentCase.faq.length > 0) {
-        pageBlocks.splice(pageBlocks.length - 1, 0, renderFaq(currentCase.faq));
-      }
-
-      pageBlocks.splice(pageBlocks.length - 1, 0, ...authorBlocks, renderRelatedCases());
-
-      root.append(...pageBlocks);
-      initCaseSketchOrbs();
-      return;
-    }
-
-    const middleDecorationIndex = Math.floor(currentCase.sections.length / 2);
-    const pageBlocks = [
-      renderHero(),
-      renderMetrics(currentCase.metrics),
-      renderFacts(currentCase.facts),
-      renderSections(currentCase.sections, "h2", {
-        0: "upper",
-        [middleDecorationIndex]: "middle",
-      }),
-    ];
-
-    const dates = renderDates();
-    if (dates) pageBlocks.splice(1, 0, dates);
-
-    if (hasImages(currentCase.images)) {
-      pageBlocks.push(renderGallery(currentCase.images));
-    }
-
-    if (Array.isArray(currentCase.faq) && currentCase.faq.length > 0) {
-      pageBlocks.push(renderFaq(currentCase.faq));
-    }
-
-    pageBlocks.push(renderConclusion(), ...authorBlocks, renderRelatedCases());
-
-    if (hasImages(currentCase.images)) {
-      pageBlocks.push(renderLightbox());
-    }
-
-    root.append(...pageBlocks);
-    initCaseSketchOrbs();
-    revealRelatedCards();
-    initRelatedCasesHover();
-  }
-
-  renderCasePage();
+  bindLightbox();
+  root.querySelectorAll(".case-gallery").forEach(bindCoverflowGallery);
+  initCaseSketchOrbs();
+  revealRelatedCards();
+  initRelatedCasesHover();
 })();

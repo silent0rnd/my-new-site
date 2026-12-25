@@ -1627,7 +1627,8 @@ function runCountUp(container, duration = DESKTOP_COUNT_DURATION_MS) {
   const startedAt = performance.now();
 
   const step = (now) => {
-    const progress = Math.min(1, (now - startedAt) / duration);
+    // The first frame timestamp can precede performance.now() in the same frame.
+    const progress = Math.max(0, Math.min(1, (now - startedAt) / duration));
 
     spans.forEach((span, index) => {
       const count = counts[index];
@@ -1944,8 +1945,7 @@ if (casesGrid) {
 
 renderCases();
 
-// Похожие кейсы на странице кейса: case-page.js рендерит их синхронно и выполняется
-// раньше script.js, так что к этому моменту карточки уже в DOM.
+// Карточки рекомендаций уже находятся в HTML кейса.
 document.querySelectorAll(".related-card").forEach(prepareCountUp);
 
 // Блог: карточки лежат прямо в разметке, поэтому эффекты вешаем здесь - появление
@@ -2336,8 +2336,10 @@ if (reviewsGallery && reviewsData.length > 0) {
 }
 
 // Один проход по готовой странице: на главной карточки кейсов к этому моменту
-// отрисованы, на странице кейса case-page.js уже собрал контент.
-applyTypography(document);
+// отрисованы, на странице кейса содержимое уже в HTML.
+if (!document.querySelector("[data-case-root]") || document.documentElement.classList.contains("case-intro-pending")) {
+  applyTypography(document);
+}
 
 // Все таблицы внутри статей приводим к одному адаптивному представлению.
 // На телефоне CSS превращает строки в карточки, а подписи колонок берутся
@@ -2421,91 +2423,111 @@ initArticleSketchOrbs();
 // типографики и до первой отрисовки: буквы уже стоят в DOM невидимые и на паузе, а
 // IntersectionObserver только снимает паузу. Разбирать под скроллом нельзя - переписывать
 // заголовок на сотню спанов в момент пересечения и есть тот дёрганый подмен текста.
-const sectionTitles = document.querySelectorAll(
-  "#work-scope-title, #about-title, #cases-title, #reviews-title, #footer-contacts-title, " +
-    ".case-detail h1, .case-detail h2, .case-detail h3"
-);
-
-sectionTitles.forEach((title) => {
-  title.classList.add("is-roll-paused");
-  buildTextRoll(title, 0, title.closest(".case-detail") ? CASE_LETTER_DELAY_MS : LETTER_DELAY_MS);
-});
-
-const caseHeroTitle = document.querySelector(".case-detail .case-hero h1");
-let caseTitleFitFrame = 0;
-
-function queueCaseTitleFit() {
-  if (!caseHeroTitle) return;
-
-  window.cancelAnimationFrame(caseTitleFitFrame);
-  caseTitleFitFrame = window.requestAnimationFrame(() => fitMobileCaseTitle(caseHeroTitle));
-}
-
-fitMobileCaseTitle(caseHeroTitle);
-
-if (document.fonts && document.fonts.ready) {
-  document.fonts.ready.then(queueCaseTitleFit).catch(() => {});
-}
-
-window.addEventListener("resize", queueCaseTitleFit);
-
-document.documentElement.classList.remove("is-section-titles-pending");
-
-if (sectionTitles.length > 0 && "IntersectionObserver" in window) {
-  const sectionTitleObserver = new IntersectionObserver(
-    (entries, observer) => {
-      entries.forEach((entry) => {
-        if (!entry.isIntersecting) return;
-
-        entry.target.classList.remove("is-roll-paused");
-        observer.unobserve(entry.target);
-      });
-    },
-    { rootMargin: "0px 0px -8% 0px", threshold: 0.1 }
+function prepareTitlesAndMetrics() {
+  const sectionTitles = document.querySelectorAll(
+    "#work-scope-title, #about-title, #cases-title, #reviews-title, #footer-contacts-title, " +
+      ".case-detail h1, .case-detail h2, .case-detail h3"
   );
 
-  sectionTitles.forEach((title) => sectionTitleObserver.observe(title));
-} else {
-  sectionTitles.forEach((title) => title.classList.remove("is-roll-paused"));
-}
+  sectionTitles.forEach((title) => {
+    title.classList.add("is-roll-paused");
+    buildTextRoll(title, 0, title.closest(".case-detail") ? CASE_LETTER_DELAY_MS : LETTER_DELAY_MS);
+  });
 
-// На карточке отсчёт запускает курсор, на странице кейса - прокрутка: цифры проезжают
-// мимо один раз. Значение сразу ставится в ноль, иначе настоящее число успело бы
-// показаться при входе в экран и скакнуть обратно на ноль.
-// Шапка целиком, а не .case-hero__result: wrapCardNumbers ищет цели через
-// querySelectorAll, то есть среди потомков - сам переданный элемент она не видит.
-const countBlocks = document.querySelectorAll(".case-metrics, .case-hero");
+  const caseHeroTitle = document.querySelector(".case-detail .case-hero h1");
+  let caseTitleFitFrame = 0;
 
-if (countBlocks.length > 0 && !prefersReducedMotion.matches) {
-  countBlocks.forEach((block) => {
-    wrapCardNumbers(block);
-    block.querySelectorAll(".case-count").forEach((span) => {
-      span.textContent = formatCount(parseCount(span), 0);
+  function queueCaseTitleFit() {
+    if (!caseHeroTitle) return;
+
+    window.cancelAnimationFrame(caseTitleFitFrame);
+    caseTitleFitFrame = window.requestAnimationFrame(() => fitMobileCaseTitle(caseHeroTitle));
+  }
+
+  fitMobileCaseTitle(caseHeroTitle);
+
+  if (document.fonts && document.fonts.ready) {
+    document.fonts.ready.then(queueCaseTitleFit).catch(() => {});
+  }
+
+  window.addEventListener("resize", queueCaseTitleFit);
+
+  document.documentElement.classList.remove("is-section-titles-pending");
+
+  if (sectionTitles.length > 0 && "IntersectionObserver" in window) {
+    const sectionTitleObserver = new IntersectionObserver(
+      (entries, observer) => {
+        entries.forEach((entry) => {
+          if (!entry.isIntersecting) return;
+
+          entry.target.classList.remove("is-roll-paused");
+          observer.unobserve(entry.target);
+        });
+      },
+      { rootMargin: "0px 0px -8% 0px", threshold: 0.1 }
+    );
+
+    sectionTitles.forEach((title) => sectionTitleObserver.observe(title));
+  } else {
+    sectionTitles.forEach((title) => title.classList.remove("is-roll-paused"));
+  }
+
+  // На карточке отсчёт запускает курсор, на странице кейса - прокрутка: цифры проезжают
+  // мимо один раз. Значение сразу ставится в ноль, иначе настоящее число успело бы
+  // показаться при входе в экран и скакнуть обратно на ноль.
+  // Шапка целиком, а не .case-hero__result: wrapCardNumbers ищет цели через
+  // querySelectorAll, то есть среди потомков - сам переданный элемент она не видит.
+  const countBlocks = document.querySelectorAll(".case-metrics, .case-hero");
+
+  if (countBlocks.length > 0 && !prefersReducedMotion.matches) {
+    countBlocks.forEach((block) => {
+      wrapCardNumbers(block);
+      block.querySelectorAll(".case-count").forEach((span) => {
+        reserveCountWidth(span);
+        span.textContent = formatCount(parseCount(span), 0);
+      });
     });
-  });
 
-  // Резерв ширины меряется только после загрузки TT Masters, иначе замеры будут от
-  // запасного шрифта и строка всё равно будет дышать на отсчёте.
-  document.fonts.ready.then(() => {
-    countBlocks.forEach((block) => block.querySelectorAll(".case-count").forEach(reserveCountWidth));
-  });
+    const countObserver = new IntersectionObserver(
+      (entries, observer) => {
+        entries.forEach((entry) => {
+          if (!entry.isIntersecting) return;
 
-  const countObserver = new IntersectionObserver(
-    (entries, observer) => {
-      entries.forEach((entry) => {
-        if (!entry.isIntersecting) return;
+          runCountUp(
+            entry.target,
+            mobileCaseViewport.matches ? MOBILE_COUNT_DURATION_MS : DESKTOP_COUNT_DURATION_MS
+          );
+          observer.unobserve(entry.target);
+        });
+      },
+      { rootMargin: "0px 0px -10% 0px", threshold: 0.3 }
+    );
 
-        runCountUp(
-          entry.target,
-          mobileCaseViewport.matches ? MOBILE_COUNT_DURATION_MS : DESKTOP_COUNT_DURATION_MS
-        );
-        observer.unobserve(entry.target);
-      });
-    },
-    { rootMargin: "0px 0px -10% 0px", threshold: 0.3 }
-  );
+    countBlocks.forEach((block) => countObserver.observe(block));
+  }
+}
 
-  countBlocks.forEach((block) => countObserver.observe(block));
+const caseDetail = document.querySelector("[data-case-root]");
+function startCaseMotion() {
+  const classes = document.documentElement.classList;
+  // A slow script must never reset a title or numbers already visible to the reader.
+  if (!classes.contains("case-intro-pending")) return;
+  try {
+    prepareTitlesAndMetrics();
+  } finally {
+    classes.remove("case-intro-pending");
+  }
+}
+
+if (caseDetail) {
+  // Measure the actual display font before revealing the fitted heading and counters.
+  if (document.fonts && document.documentElement.classList.contains("case-intro-pending")) {
+    document.fonts.load('64px "TT Masters"', "Кейс 123").then(startCaseMotion, startCaseMotion);
+  } else {
+    startCaseMotion();
+  }
+} else {
+  prepareTitlesAndMetrics();
 }
 
 // Файл дошёл до конца, всё спрятанное уже показано штатно - страховка не нужна.
