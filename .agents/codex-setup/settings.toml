@@ -1,0 +1,11 @@
+# Portable user preferences; only these keys are restored.
+[codex]
+personality = "pragmatic"
+model_reasoning_effort = "high"
+service_tier = "default"
+
+[ponytail]
+default_mode = "full"
+
+[context_mode]
+default_tools_approval_mode = "prompt"

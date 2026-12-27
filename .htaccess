@@ -1,5 +1,8 @@
 RewriteEngine On
 
+# Локальная система восстановления Codex закрыта для веб-доступа.
+RewriteRule ^\.agents/codex-setup(?:/|$) - [F,NC,L]
+
 # Постоянное перенаправление HTTP на канонический HTTPS-адрес.
 RewriteCond %{HTTPS} !=on
 RewriteCond %{HTTP:X-Forwarded-Proto} !https [NC]

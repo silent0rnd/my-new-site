@@ -1,0 +1,35 @@
+{
+  "schemaVersion": 1,
+  "checkedOn": "2026-12-27",
+  "codexCliChecked": "0.142.5",
+  "dependencies": {
+    "nodeMinimum": "24.15.0",
+    "nodeChecked": "24.18.0",
+    "nodeWingetId": "OpenJS.NodeJS.LTS",
+    "gitWingetId": "Git.Git"
+  },
+  "plugins": [
+    {
+      "name": "ponytail",
+      "id": "ponytail@ponytail",
+      "version": "5.4.0",
+      "tag": "v5.4.0",
+      "repository": "DietrichGebert/ponytail",
+      "source": "https://github.com/DietrichGebert/ponytail",
+      "distribution": "github-release",
+      "hooks": ["sessionStart", "subagentStart", "userPromptSubmit"]
+    },
+    {
+      "name": "context-mode",
+      "id": "context-mode@context-mode",
+      "version": "2.2.25",
+      "tag": "v2.2.25",
+      "repository": "mksglu/context-mode",
+      "source": "https://github.com/mksglu/context-mode",
+      "distribution": "npm",
+      "npmPackage": "context-mode",
+      "registry": "https://registry.npmjs.org",
+      "hooks": ["sessionStart", "userPromptSubmit", "preToolUse", "postToolUse"]
+    }
+  ]
+}
