@@ -2776,6 +2776,18 @@
       "intent": "instruction"
     },
     {
+      "slug": "poisk-ili-rsya-v-yandex-direct",
+      "topic": "direct-tools",
+      "topicLabel": "Инструменты Яндекс Директа",
+      "tags": [
+        "economics",
+        "search",
+        "comparison",
+        "lead-generation"
+      ],
+      "intent": "comparison"
+    },
+    {
       "slug": "lidogeneraciya-chto-eto-i-kak-rabotaet",
       "topic": "sites",
       "topicLabel": "Сайты и конверсия",
