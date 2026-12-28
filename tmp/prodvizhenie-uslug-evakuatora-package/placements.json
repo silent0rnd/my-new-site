@@ -1,0 +1,25 @@
+{
+  "cover": "01-srochnyi-vyzov-evakuatora.jpg",
+  "placements": [
+    {
+      "number": 1,
+      "before": "Как устроен спрос на эвакуацию автомобилей",
+      "source": "C:/Users/user/Desktop/my new site/tmp/prodvizhenie-uslug-evakuatora-package/scene-1.png"
+    },
+    {
+      "number": 2,
+      "before": "На старте кампании не хватало выигранных показов",
+      "source": "C:/Users/user/Desktop/my new site/tmp/prodvizhenie-uslug-evakuatora-package/scene-2.png"
+    },
+    {
+      "number": 3,
+      "before": "При одинаковой конверсии более маржинальная услуга",
+      "source": "C:/Users/user/Desktop/my new site/tmp/prodvizhenie-uslug-evakuatora-package/scene-3.png"
+    },
+    {
+      "number": 4,
+      "before": "Поэтому перед выбором бюджета",
+      "source": "C:/Users/user/Desktop/my new site/tmp/prodvizhenie-uslug-evakuatora-package/scene-4.png"
+    }
+  ]
+}

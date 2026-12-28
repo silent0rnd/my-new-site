@@ -192,6 +192,7 @@ function classifyArticle(article, articleHtml) {
   const tagText = normalizeText(`${article.title} ${article.description}`);
   const isMedicalClinicArticle = article.slug === "prodvizhenie-medicinskoy-kliniki-2026";
   const topic = (article.slug === "gde-buhgalteru-iskat-klientov-na-udalenke" && { id: "accounting", label: "Бухгалтерские услуги" })
+    || (article.slug === "kakoy-sayt-nuzhen-biznesu" && { id: "sites", label: "Сайты и конверсия" })
     || (article.slug === "kak-povysit-doverie-k-saytu" && { id: "direct-management", label: "Настройка Яндекс Директа" })
     || (isMedicalClinicArticle && { id: "healthcare", label: "Медицина и здоровье" })
     || (article.slug === "prodvizhenie-medicinskogo-oborudovaniya" && { id: "production", label: "Производство и B2B" })
@@ -307,9 +308,13 @@ function relatedArticlesFor(article, articles) {
   }
 
   const selectedSlugs = {
+    "prodvizhenie-chaynogo-magazina": ["prodvizhenie-fermerskih-produktov", "yunit-ekonomika", "reklama-v-yandex-kartah"],
+    "prodvizhenie-uslug-evakuatora": ["avito-ili-yandex-direct", "kvalifikaciya-lidov-v-prodazhah", "stoimost-kontekstnoy-reklamy"],
+    "prodvizhenie-yaht-kluba": ["prodvizhenie-otelya-bazy-otdyha", "prodvizhenie-event-agentstva-yandex-direct", "prodvizhenie-sportivnyh-sektsiy"],
     "konsultatsiya-marketologa-online": ["uslugi-direktologa", "audit-yandex-direct", "prognoz-byudzheta-yandex-direct"],
     "prodvizhenie-tatu-salona": ["prodvizhenie-manikyurnogo-salona", "reklama-salona-krasoty-kosmetologii-yandex-direct", "kvalifikaciya-lidov-v-prodazhah"],
     "prodvizhenie-fasadnyh-rabot": ["prodvizhenie-krovelnyh-rabot-2027", "prodvizhenie-stroitelstva-fundamentov", "prodvizhenie-stroitelnoy-kompanii-v-2026-godu"],
+    "kakoy-sayt-nuzhen-biznesu": ["lending-v-yandex-direct", "struktura-lendinga", "primery-prodayushchih-saytov"],
     "tsifrovaya-naruzhnaya-reklama-yandex-direct": ["mediynaya-reklama-dlya-biznesa", "kolltreking-dlya-yandeks-direkt", "atributsiya-v-yandex-metrike"],
     "prodvizhenie-koucha": ["kvalifikaciya-lidov-v-prodazhah", "konversiya-lida-v-prodazhu", "stoimost-privlecheniya-klienta-cac"],
     "prodvizhenie-proektirovaniya-domov": ["yandex-direct-stroitelstvo-domov", "prodvizhenie-landshaftnogo-dizayna", "kvalifikaciya-lidov-v-prodazhah"],

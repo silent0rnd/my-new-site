@@ -273,7 +273,6 @@ function compose(pkg, prepared, existingRaw, cover, date, projectRoot = root) {
       return `<script type="application/ld+json">${data}</script>`;
     });
     raw = fill(raw, values);
-    raw = raw.replace(/<link rel="icon"[^>]*>/i, '<link rel="icon" href="/favicon.ico" sizes="any" />\n  <link rel="icon" href="/favicon-32x32.png" type="image/png" sizes="32x32" />');
   }
   return { raw: metadata(raw, pkg, cover, date, published), published };
 }

@@ -1,0 +1,24 @@
+{
+  "placements": [
+    {
+      "number": 1,
+      "before": "Розничному покупателю удобнее выбрать готовый товар",
+      "source": "C:\\Users\\user\\.codex\\generated_images\\01a2bc52-9d2a-73a1-b742-b022fd822cc0\\exec-d7d1d673-8bc4-4175-9023-f9947253eb3a.png"
+    },
+    {
+      "number": 2,
+      "before": "В опубликованном отчёте также фигурирует расход",
+      "source": "C:\\Users\\user\\.codex\\generated_images\\01a2bc52-9d2a-73a1-b742-b022fd822cc0\\exec-3edff008-cf7f-401c-84c7-d4e2b696feb4.png"
+    },
+    {
+      "number": 3,
+      "source": "C:\\Users\\user\\.codex\\generated_images\\01a2bc52-9d2a-73a1-b742-b022fd822cc0\\exec-3c2f79d3-353c-4309-a659-b89ac1456a9b.png",
+      "after": "Проверяйте фид после смены цен, фасовок, остатков и акций"
+    },
+    {
+      "number": 4,
+      "before": "Предельная стоимость заказа без покрытия постоянных расходов",
+      "source": "C:\\Users\\user\\.codex\\generated_images\\01a2bc52-9d2a-73a1-b742-b022fd822cc0\\exec-cd6040ba-3bb9-45de-803b-12c68a0ca869.png"
+    }
+  ]
+}

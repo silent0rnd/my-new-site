@@ -2,6 +2,53 @@
   "version": 1,
   "articles": [
     {
+      "slug": "prodvizhenie-chaynogo-magazina",
+      "topic": "marketing",
+      "topicLabel": "Маркетинг",
+      "tags": [
+        "economics",
+        "avito",
+        "seo",
+        "lead-generation"
+      ],
+      "intent": "instruction"
+    },
+    {
+      "slug": "prodvizhenie-uslug-evakuatora",
+      "topic": "marketing",
+      "topicLabel": "Маркетинг",
+      "tags": [
+        "economics",
+        "search",
+        "specialist",
+        "avito",
+        "lead-generation"
+      ],
+      "intent": "service"
+    },
+    {
+      "slug": "kakoy-sayt-nuzhen-biznesu",
+      "topic": "sites",
+      "topicLabel": "Сайты и конверсия",
+      "tags": [
+        "economics",
+        "website",
+        "seo"
+      ],
+      "intent": "instruction"
+    },
+    {
+      "slug": "prodvizhenie-yaht-kluba",
+      "topic": "marketing",
+      "topicLabel": "Маркетинг",
+      "tags": [
+        "economics",
+        "campaign-setup",
+        "lead-generation"
+      ],
+      "intent": "instruction"
+    },
+    {
       "slug": "konsultatsiya-marketologa-online",
       "topic": "education",
       "topicLabel": "Онлайн-образование",

@@ -55,13 +55,14 @@ $invalid = foreach ($page in $pages) {
   $head = [regex]::Match($html, '(?is)\A(?:\uFEFF)?<!doctype html>.*?<head\b[^>]*>(?<content>.*?)</head>')
   if ($doctypeOffset -lt 0 -or -not $head.Success -or
     $head.Groups['content'].Value -notmatch $faviconIcoTag -or
-    $head.Groups['content'].Value -notmatch $faviconPngTag) {
+    $head.Groups['content'].Value -notmatch $faviconPngTag -or
+    [regex]::Matches($head.Groups['content'].Value, '<link\s+rel="icon"(?=\s|/?>)', 'IgnoreCase').Count -ne 2) {
     $page.FullName.Substring($root.Length + 1)
   }
 }
 
 if ($invalid) {
-  throw "Every page must start with <!doctype html> and include the favicon in <head>:`n$($invalid -join "`n")"
+  throw "Every page must start with <!doctype html> and include exactly the ICO and PNG favicons in <head>:`n$($invalid -join "`n")"
 }
 
 Write-Host "Favicon check passed: $($pages.Count) pages"

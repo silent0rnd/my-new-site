@@ -43,7 +43,7 @@ ChatGPT в проекте SEO готовит исследование, конк�
 
 ## A. Новая статья по отдельному редакционному поручению
 1. По шаблонам из `templates/` создай `blog/<slug>/index.html` и карточку в `blog/index.html`. Замени все плейсхолдеры, сохрани оболочку, стили и скрипты; из других статей меняй только абзацы с предусмотренными планом обратными ссылками. Для изменённых страниц соблюдай применимые правила дат и проверок.
-2. Добавь один H1, логичные H2/H3, title/description, self-canonical, `index,follow`, Open Graph, favicon `/assets/avatar-donut.svg?v=2`, `BlogPosting` или `Article`, `BreadcrumbList`, автора и дату.
+2. Добавь один H1, логичные H2/H3, title/description, self-canonical, `index,follow`, Open Graph, favicon `/favicon.ico` и `/favicon-32x32.png`, `BlogPosting` или `Article`, `BreadcrumbList`, автора и дату.
 3. После текста добавь `.article-author`: `../../assets/author-avatar.jpg`, Максим Мирошников, «Специалист по платному трафику и Яндекс Директу», текст о 10-летнем опыте и ссылку `../../#about` с текстом «Подробнее обо мне». Сохрани автора в JSON-LD.
 4. Вставь только переданные изображения и один раз запусти `npm.cmd run optimize:blog-images -- --article <slug>`. Сохрани оригиналы; WebP 640/1080/1720 создавай без увеличения.
 5. Один раз запусти `npm.cmd run build:blog -- --article <slug>` для архива, sitemap, TOC, `.related-articles` и `scripts/blog-related-topics.json`. Сгенерированные блоки вручную не правь. Проверь, какие карточки выбрала штатная сборка, по редакционным критериям общей инструкции.
