@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>База статистики интернет-рекламы в России | Макет Naklikay.ru</title>
+  <link rel="stylesheet" href="../../styles.css">
+  <link rel="stylesheet" href="prototype.css">
+  <script defer src="prototype.js"></script>
+</head>
+<body class="utm-page promo">
+  <header class="wrap mast">
+    <div class="brand"><img src="../../assets/author-avatar.jpg" alt="" width="42" height="42">Максим Мирошников</div>
+    <div class="mock">Макет · Все цифры условные</div>
+    <nav><a href="#demo">Демонстрация</a><a href="#method">Методика</a><a href="#faq">Вопросы</a></nav>
+  </header>
+  <main class="wrap">
+    <section class="promo-intro">
+      <div>
+        <h1>Интерактивная база статистики интернет-рекламы <span class="mark">по нишам</span> в России</h1>
+        <p class="lead">Сравнивайте стоимость заявок, продаж и подписчиков на разных рекламных площадках. В базе собраны результаты кампаний за последние 18 месяцев.</p>
+        <button class="primary" data-act="access">Получить бесплатный доступ</button>
+        <p class="small">Для подписчиков моего канала в MAX</p>
+      </div>
+      <aside class="paper preview" aria-label="Пример статистики ниши">
+        <div class="under"><span>Динамика за полгода</span><span class="dot">Пример</span></div>
+        <div id="showcase"></div>
+        <a class="textlink" href="#demo">Изучить показатели</a>
+      </aside>
+    </section>
+    <div class="numbers rule" id="numbers"></div>
+    <section id="demo" class="rule">
+      <h2>Попробуйте на двух нишах</h2>
+      <p class="lead">Выберите площадку и регион. Посмотрите, из каких кампаний сложилась медиана и как менялась цена результата.</p>
+      <div id="topics"></div>
+      <div id="explore"></div>
+      <div class="invite"><div><h3>Откройте все ниши</h3><p>В полной базе можно сравнить до четырёх сегментов.</p></div><button class="primary" data-act="access">Получить доступ</button></div>
+    </section>
+    <section id="method" class="rule two">
+      <div><h2>Как я считаю показатели</h2><p class="lead">Цифры помогут оценить бюджет и подготовить медиаплан. Результат конкретной кампании зависит от продукта, региона и условий запуска.</p></div>
+      <div class="copy">
+        <h3>Что попадает в базу</h3><p>Я собираю результаты рекламы в России из собственных проектов, публикаций специалистов и агентств. Для каждого примера проверяю период размещения. Прогнозы в статистику не включаю.</p>
+        <h3>Как читать цифры</h3><p>Медиана делит упорядоченные значения пополам. Отдельно показываю разброс цен и число кампаний для каждого показателя. Пропуски не считаю нулями.</p>
+        <h3>Границы выборки</h3><p>В опубликованных кейсах могут преобладать удачные запуски. Цифры описывают выборку и не представляют весь рынок. Базу регулярно пополняю, а результаты старше 18 месяцев исключаю.</p>
+      </div>
+    </section>
+    <section class="rule two author">
+      <div><div class="brand"><img src="../../assets/author-avatar.jpg" width="72" height="72" alt="">Максим Мирошников</div><h2>Что в моём канале</h2></div>
+      <div><p class="lead">В MAX я разбираю новости рекламных систем, делюсь результатами кампаний и обсуждаю ситуации, с которыми сталкиваюсь в работе.</p>
+      <ol><li>Перейдите в мой канал в MAX.</li><li>Подпишитесь на канал.</li><li>Нажмите «Открыть базу» в закреплённом посте.</li></ol><button class="primary" data-act="access">Перейти в канал MAX</button></div>
+    </section>
+    <section class="rule two" id="faq">
+      <h2>Вопросы о базе</h2>
+      <div>
+        <details><summary>Сколько стоит доступ?</summary><p>Доступ бесплатный. Ссылку выдаёт кнопка в MAX после проверки подписки на мой канал.</p></details>
+        <details><summary>Что делать, если я уже подписан?</summary><p>Откройте закреплённый пост и нажмите «Открыть базу». Повторно подписываться не нужно.</p></details>
+        <details><summary>Что будет после отписки?</summary><p>Кнопка в посте снова предложит подписаться. Сохранённая прямая ссылка продолжит открываться. На сайте повторной проверки нет.</p></details>
+        <details><summary>Как часто меняются данные?</summary><p>Я проверяю новые материалы перед добавлением. Дата обновления меняется после публикации проверенной подборки.</p></details>
+        <details><summary>Почему у некоторых показателей нет значения?</summary><p>В источнике может не быть данных о продажах или квалификации. Когда сопоставимых цен меньше трёх, я показываю отдельные результаты без медианы.</p></details>
+        <details><summary>Как поделиться своими результатами?</summary><p>Напишите мне в MAX или Telegram. Укажите нишу, период, регион, площадку, расходы с пометкой об НДС и результаты без данных клиентов.</p><button class="utm-button" data-act="share">Поделиться результатами</button></details>
+      </div>
+    </section>
+  </main>
+  <footer class="wrap rule"><span>Максим Мирошников · Naklikay.ru</span><a href="#top">Наверх</a></footer>
+  <dialog id="modal" aria-labelledby="modal-heading">
+    <div class="dialog-top"><h2 id="modal-heading"></h2><button type="button" aria-label="Закрыть" data-act="close">×</button></div>
+    <div id="panel"></div>
+  </dialog>
+</body>
+</html>

@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>База статистики интернет-рекламы по нишам | Макет Naklikay.ru</title>
+  <link rel="stylesheet" href="../../styles.css">
+  <link rel="stylesheet" href="prototype.css">
+  <script defer src="prototype.js"></script>
+</head>
+<body class="utm-page database">
+  <header class="wrap mast">
+    <div class="brand"><img src="../../assets/author-avatar.jpg" alt="" width="42" height="42">Максим Мирошников</div>
+    <div class="mock">Макет · Все цифры условные</div>
+    <nav><a href="index.html">О базе</a><button type="button" class="utm-button" data-act="share">Поделиться результатами</button></nav>
+  </header>
+  <main class="wrap">
+    <section class="db-title">
+      <h1>База статистики <span class="mark">интернет-рекламы</span></h1>
+      <p id="totals"></p>
+    </section>
+    <div id="explore"></div>
+    <section class="rule notes">
+      <details><summary>Как читать показатели</summary>
+      <p>Период охватывает последние 18 месяцев. Цены показаны с НДС. Для каждого показателя указано число сопоставимых наблюдений. Пропуски исключаются отдельно. Сведения без уточнения НДС остаются в карточках.</p>
+      <p>При одном или двух наблюдениях доступны отдельные результаты. При 3-5 оценка предварительная. От 6 доступна сводка, от 16 - распределение. На графике месяцев без достаточных данных остаётся пробел.</p>
+      <p>Учитываю квалификацию по данным авторов. Продажа предполагает подтверждённую оплату. Заявки, подписки и запуски ботов считаю отдельно. Выборка опубликованных кейсов не отражает весь рынок.</p></details>
+      <div class="byline"><div class="brand"><img src="../../assets/author-avatar.jpg" width="52" height="52" alt="">Максим Мирошников</div><button class="textlink" data-act="share">Поделиться результатами</button></div>
+    </section>
+  </main>
+  <footer class="wrap rule"><span>Максим Мирошников · Naklikay.ru</span><a href="#top">Наверх</a></footer>
+  <dialog id="modal" aria-labelledby="modal-heading">
+    <div class="dialog-top"><h2 id="modal-heading"></h2><button type="button" aria-label="Закрыть" data-act="close">×</button></div>
+    <div id="panel"></div>
+  </dialog>
+</body>
+</html>
