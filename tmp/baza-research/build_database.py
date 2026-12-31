@@ -259,7 +259,7 @@ def public_case(record, group, demo):
     return row
 
 
-preview = ROOT.parent / "baza-prototype"
+site_baza = ROOT.parent.parent / "baza"
 companies = len({r["companyId"] for r in active if r["companyId"]})
 samples = ["Инфобизнес", "Банкротство физических лиц"]
 niches = samples + sorted({r["niche"] for r in active} - set(samples))
@@ -278,7 +278,8 @@ for demo, filename in [(False, "cases-local.js"), (True, "demo-local.js")]:
     data = json.dumps(payload, ensure_ascii=False, allow_nan=False, separators=(",", ":"))
     assert data.count("https:") == len(rows)
     assert all(x not in data.lower() for x in ("http:", "review", "companyid", "vatsource", "checkedat", "additionalsource"))
-    (preview / filename).write_text("const baza = " + data + ";\n", encoding="utf-8")
+    destination = site_baza if demo else site_baza / "statistika"
+    (destination / filename).write_text("const baza = " + data + ";\n", encoding="utf-8")
 
 report = [
     "# Первый выпуск данных базы",

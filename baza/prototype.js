@@ -359,7 +359,7 @@ function show(title,html,wide=false) {
   if(!modal.open)modal.showModal();
 }
 function access(niche) {
-  show('Доступ через MAX',`<p>${niche?esc(niche)+' входит в полную базу. ':''}Подпишитесь на мой канал и нажмите «Открыть базу» в закреплённом посте.</p><p class="note">Сейчас это демонстрация. Сервис «Откуда подписки» ещё не подключён. Переход ниже открывает макет без подписки.</p><a class="primary" href="statistika.html">Открыть макет базы</a>`);
+  show('Доступ через MAX',`<p>${niche?esc(niche)+' входит в полную базу. ':''}Подпишитесь на мой канал и нажмите «Открыть базу» в закреплённом посте.</p><p class="note">Сервис «Откуда подписки» ещё не подключён. Переход ниже открывает базу без подписки.</p><a class="primary" href="/baza/statistika/">Открыть базу</a>`);
 }
 function updateComparison() {
   $('[data-act="compare"]').textContent='Сравнение ('+compared.length+')';
