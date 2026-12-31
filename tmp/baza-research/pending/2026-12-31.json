@@ -1,0 +1,920 @@
+[
+  {
+    "id": "jaecoo-omsk-4pixels",
+    "companyId": "jaecoo-omsk-4pixels",
+    "title": "Официальный дилер JAECOO в Омске",
+    "niche": "Автосалоны",
+    "platform": "Яндекс Директ",
+    "geo": "Омск и Омская область",
+    "publishedAt": "2026-12-28",
+    "segment": "B2C",
+    "tags": [
+      "автомобили",
+      "дилер",
+      "MAX",
+      "ЕПК",
+      "РСЯ"
+    ],
+    "source": {
+      "url": "https://www.sostav.ru/blogs/276471/129117",
+      "checkedAt": "2026-12-31",
+      "kind": "primary",
+      "author": "4 Пикселя",
+      "title": "Как мы нашли дилеру JAECOO второй рекламный канал - обращения из MAX в 1,5 раза дешевле основной кампании",
+      "evidence": "Раздел «Результат», данные Директа и Calltouch за весь тест."
+    },
+    "status": "review",
+    "change": "new",
+    "reviewReason": "Два одновременных размещения одного дилера. Не усреднять цены без точных расходов и не считать проект дважды.",
+    "notes": "В одной учётной записи сравнили ЕПК в MAX и основную кампанию в РСЯ. Отдел продаж разметил целевые звонки и заявки. После увеличения недельного бюджета MAX до 20 000 ₽ цена в сентябре выросла до 6918 ₽ при 3731 ₽ в РСЯ.",
+    "currency": "RUB",
+    "observations": [
+      {
+        "start": "2026-07-15",
+        "end": "2026-09-30",
+        "tax": "included",
+        "spend": null,
+        "metrics": {
+          "qualified": 53,
+          "publishedCpql": 4346
+        },
+        "notes": "Размещение в MAX через ЕПК. Цена с НДС.",
+        "placement": "MAX"
+      },
+      {
+        "start": "2026-07-15",
+        "end": "2026-09-30",
+        "tax": "included",
+        "spend": null,
+        "metrics": {
+          "qualified": 79,
+          "publishedCpql": 4737
+        },
+        "notes": "Основная кампания в РСЯ. Цена с НДС.",
+        "placement": "РСЯ"
+      }
+    ],
+    "direction": "Заявки"
+  },
+  {
+    "id": "kit-sv-liven-pools",
+    "companyId": "kit-sv-liven-pools",
+    "title": "КИТ-СВ, строительство и обслуживание бетонных бассейнов",
+    "niche": "Строительство бассейнов",
+    "platform": "Яндекс Директ",
+    "geo": "Москва и Московская область",
+    "publishedAt": "2026-10-08",
+    "segment": null,
+    "tags": [
+      "бетонные бассейны",
+      "ремонт",
+      "оборудование",
+      "сервис"
+    ],
+    "source": {
+      "url": "https://workspace.ru/cases/yandeks-direkt-dlya-kit-sv-44-kvalificirovannyh-lidov-5-mesyacev/",
+      "checkedAt": "2026-12-31",
+      "kind": "primary",
+      "author": "Ливень",
+      "title": "Яндекс.Директ для КИТ-СВ: 44% квалифицированных лидов за 5 месяцев",
+      "evidence": "Начало кейса, итог сквозной квалификации и сводка за сезон по двум кабинетам."
+    },
+    "status": "review",
+    "change": "new",
+    "reviewReason": "Статус НДС не раскрыт. Уточнить пересечение с анонимным кейсом бассейнов. Квалификация известна только для части сезона.",
+    "notes": "Связали звонки Calltouch и заявки с CRM, передавали создание сделки в Метрику. Еженедельно разбирали отказы и перераспределяли расход между кабинетами.",
+    "currency": "RUB",
+    "observations": [
+      {
+        "start": "2026-05-08",
+        "end": "2026-09-26",
+        "tax": "unknown",
+        "spend": 1831593,
+        "metrics": {
+          "leads": 443,
+          "calls": 313,
+          "formLeads": 130,
+          "goalConversions": 496,
+          "publishedGoalCost": 3693
+        },
+        "notes": "В 496 действий входят также 46 кликов по адресу почты и 7 прохождений квиза. Для начала взята дата работы из текста. В подписи к графику целей указано 4 мая.",
+        "qualificationSlice": {
+          "start": "2026-07-20",
+          "end": "2026-09-26",
+          "tax": "unknown",
+          "spend": null,
+          "metrics": {
+            "leads": 152,
+            "qualified": 67,
+            "qualifiedRate": 44
+          },
+          "notes": "Часть 443 обращений. Не складывать с итогом. Создание сделки в CRM не означает оплату."
+        }
+      }
+    ],
+    "possibleDuplicate": "pools-lilia-moscow",
+    "direction": "Заявки"
+  },
+  {
+    "id": "pools-lilia-moscow",
+    "companyId": "pools-lilia-moscow",
+    "title": "Строительство премиальных бетонных бассейнов под ключ",
+    "niche": "Строительство бассейнов",
+    "platform": "Яндекс Директ",
+    "geo": "Москва и Московская область",
+    "publishedAt": "2026-07-28",
+    "segment": null,
+    "tags": [
+      "бассейн",
+      "премиум",
+      "под ключ"
+    ],
+    "source": {
+      "url": "https://max.ru/channel_lilimarceting/AZ-m-DtsESY",
+      "checkedAt": "2026-12-31",
+      "kind": "primary",
+      "author": "Лилия | Маркетинг",
+      "title": "Реклама строительства бетонных бассейнов премиум-сегмента",
+      "evidence": "Пост в MAX, результаты кампании и заключённый договор."
+    },
+    "status": "review",
+    "change": "new",
+    "reviewReason": "Клиент не назван. Сверить с КИТ-СВ из-за близких дат и региона. Не считать конверсии заявками, а сумму договора выручкой.",
+    "notes": "Сравнили поиск, РСЯ и Мастер кампаний. Последний дал наиболее низкую цену конверсии.",
+    "currency": "RUB",
+    "observations": [
+      {
+        "start": "2026-04-16",
+        "end": "2026-06-16",
+        "tax": "included",
+        "spend": 187011.27,
+        "metrics": {
+          "goalConversions": 1654,
+          "contracts": 1
+        },
+        "notes": "Опубликованные 92,68 ₽ за конверсию соответствуют сумме без НДС. При делении расхода с НДС на 1654 получается 113,07 ₽. Оплата договора не подтверждена.",
+        "taxRate": 22,
+        "spendExcludingVat": 153287.93,
+        "publishedGoalCostExcludingVat": 92.68,
+        "contractValue": 2500000
+      }
+    ],
+    "possibleDuplicate": "kit-sv-liven-pools",
+    "direction": "Заявки"
+  },
+  {
+    "id": "makbush-vk-tomat",
+    "companyId": "makbush-vk-tomat",
+    "title": "Подписчики сообщества обжарщика кофе MakBush",
+    "niche": "Продвижение сообществ ВКонтакте",
+    "platform": "VK Реклама",
+    "geo": "Вся Россия",
+    "publishedAt": null,
+    "segment": "B2B",
+    "tags": [
+      "кофе",
+      "обжарка",
+      "ВКонтакте",
+      "подписчики сообщества"
+    ],
+    "source": {
+      "url": "https://tomat.team/kejs-prodvizhenie-soobshchestva-vk-dlya-proizvodstva-i-obzharshchika-kofe",
+      "checkedAt": "2026-12-31",
+      "kind": "primary",
+      "author": "TOMAT",
+      "title": "Кейс: продвижение сообщества VK для производства и обжарщика кофе MakBush",
+      "evidence": "Настройки VK Ads и результаты за январь - март 2026 года."
+    },
+    "status": "review",
+    "change": "new",
+    "reviewReason": "НДС явно указан у плановой цены 80 ₽. Для фактического бюджета и цены он не подтверждён. Дата публикации не указана.",
+    "notes": "Компания поставляет кофе бизнесу. Для набора подписчиков тестировали более 40 сегментов по возрасту и разные изображения. Аудитория сообщества не ограничена закупщиками.",
+    "currency": "RUB",
+    "observations": [
+      {
+        "start": "2026-01-01",
+        "end": "2026-03-31",
+        "tax": "unknown",
+        "spend": 488790.66,
+        "metrics": {
+          "subscriptions": 8407,
+          "publishedSubscriptionCost": 58.14
+        },
+        "notes": "Указаны новые подписчики за квартал. Цена совпадает с делением расхода на число подписок."
+      }
+    ],
+    "direction": "Подписчики"
+  },
+  {
+    "id": "spa-moscow-ppc-agency",
+    "companyId": "spa-moscow-ppc-agency",
+    "title": "Премиальный СПА-салон в центре Москвы",
+    "niche": "СПА-салоны",
+    "platform": "Яндекс Директ",
+    "geo": "Москва",
+    "publishedAt": null,
+    "segment": "B2C",
+    "tags": [
+      "массаж",
+      "СПА",
+      "сертификаты",
+      "онлайн-запись"
+    ],
+    "source": {
+      "url": "https://ppc-agency.ru/cases/spa-salon",
+      "checkedAt": "2026-12-31",
+      "kind": "primary",
+      "author": "PPC Agency",
+      "title": "Привлечение клиентов в премиальный СПА-салон в Москве: запись в 2,6 раза дешевле, чем у прошлого подрядчика",
+      "evidence": "Исходная ситуация, результат Директа и таблица первого и последнего месяцев."
+    },
+    "status": "review",
+    "change": "new",
+    "reviewReason": "Заголовок сообщает о пяти месяцах при диапазоне май - октябрь, сентябрь и октябрь объединены. Уточнить конец периода и точную выручку. Дата публикации отсутствует.",
+    "notes": "Подключили учёт звонков, отслеживали записи и онлайн-продажи подарочных сертификатов. Яндекс Бизнес в расчёт не входит.",
+    "currency": "RUB",
+    "observations": [
+      {
+        "start": "2026-03-01",
+        "end": "2026-04-30",
+        "tax": "unknown",
+        "spend": 174912,
+        "metrics": {
+          "appointments": 54
+        },
+        "notes": "Предыдущий подрядчик. Звонки не отслеживали. Связь 13 покупок на сайте именно с Директом не установлена."
+      },
+      {
+        "start": "2026-05-01",
+        "end": "2026-10-31",
+        "tax": "included",
+        "spend": 373794,
+        "metrics": {
+          "appointments": 180,
+          "calls": 117,
+          "sales": 33
+        },
+        "notes": "Продажи относятся к сертификатам. Выручка по ним округлена до 516 000 ₽. Отдельно указаны 32 перехода в мессенджеры. Число уникальных заявок неизвестно.",
+        "periodPrecision": "month",
+        "certificateRevenueApprox": 516000,
+        "maySlice": {
+          "start": "2026-05-01",
+          "end": "2026-05-31",
+          "tax": "unknown",
+          "spend": 72390,
+          "metrics": {
+            "appointments": 23,
+            "calls": 21,
+            "sales": 10,
+            "revenue": 148640
+          },
+          "notes": "Часть общего итога. Продажи и выручка только по сертификатам. НДС отдельно за май не указан."
+        }
+      }
+    ],
+    "direction": "Заявки"
+  },
+  {
+    "id": "egz-townhouse-telegram",
+    "companyId": "egz-townhouse-telegram",
+    "title": "Таунхаусы в загородном посёлке",
+    "niche": "Коттеджные посёлки",
+    "platform": "Telegram Ads",
+    "geo": "Московская область",
+    "publishedAt": "2026-11-09",
+    "segment": "B2C",
+    "tags": [
+      "таунхаус",
+      "застройщик",
+      "Подмосковье"
+    ],
+    "source": {
+      "url": "https://www.sostav.ru/blogs/296357/119599",
+      "checkedAt": "2026-12-31",
+      "kind": "primary",
+      "author": "Вадим Сорокин, EGZ team",
+      "title": "Реклама для застройщиков: как мы получили 3000+ заявок на таунхаусы и 19 продаж за 9 месяцев",
+      "evidence": "Раздел о Telegram Ads, Авито и Циане."
+    },
+    "status": "review",
+    "change": "new",
+    "reviewReason": "Известен регион объекта, точный таргетинг не указан. НДС и сумма расхода неизвестны. 19 продаж по всем источникам нельзя приписать Telegram.",
+    "notes": "Размещения в каналах других посёлков, девелоперов и риелторов. Отдел продаж передавал статусы лидов для разбора качества.",
+    "currency": "RUB",
+    "observations": [
+      {
+        "start": "2025-07-01",
+        "end": "2026-02-28",
+        "tax": "unknown",
+        "spend": null,
+        "metrics": {
+          "leads": 445
+        },
+        "notes": "Опубликован только разброс CPL от 2100 до 4349 ₽. Не рассчитывать среднюю цену по границам.",
+        "publishedCplRange": [
+          2100,
+          4349
+        ]
+      }
+    ],
+    "direction": "Заявки"
+  },
+  {
+    "id": "gantry-cranes-paramonov",
+    "companyId": "gantry-cranes-paramonov",
+    "title": "Производитель козловых кранов",
+    "niche": "Промышленное оборудование",
+    "platform": "Яндекс Директ",
+    "geo": "Россия, кроме Дальнего Востока",
+    "publishedAt": "2026-05-04",
+    "segment": "B2B",
+    "tags": [
+      "козловые краны",
+      "производство",
+      "грузоподъёмное оборудование"
+    ],
+    "source": {
+      "url": "https://callibri.ru/blog/kak-vosstanovit-reklamu-v-yandeks-direkt-dlya-proizvoditelya-kozlovyh-kranov",
+      "checkedAt": "2026-12-31",
+      "kind": "primary",
+      "author": "Дмитрий Парамонов, Callibri",
+      "title": "Потеря аккаунта в Директе: грустная история со счастливым концом",
+      "evidence": "География поисковой кампании и итоговые показатели за февраль."
+    },
+    "status": "review",
+    "change": "new",
+    "reviewReason": "Регион указан для поиска на старте, охват остальных кампаний в феврале отдельно не раскрыт. Нет месячного расхода и данных о НДС.",
+    "notes": "Запустили поиск, подключили РСЯ и ретаргетинг с товарными фидами. Разделили обращения по лёгким и промышленным кранам.",
+    "currency": "RUB",
+    "observations": [
+      {
+        "start": "2026-02-01",
+        "end": "2026-02-28",
+        "tax": "unknown",
+        "spend": null,
+        "metrics": {
+          "qualified": 33
+        },
+        "notes": "Целевые лиды за февраль. Продажи и выручку за весь срок проекта не относить к этому месяцу."
+      }
+    ],
+    "direction": "Заявки"
+  },
+  {
+    "id": "nedyuk-village-mo",
+    "companyId": "nedyuk-village-mo",
+    "title": "Квалифицированные заявки на покупку коттеджей",
+    "niche": "Коттеджные посёлки",
+    "platform": "Яндекс Директ",
+    "geo": "Московская область",
+    "publishedAt": "2026-11-26",
+    "segment": "B2C",
+    "tags": [
+      "загородная недвижимость",
+      "коттеджный посёлок",
+      "CRM"
+    ],
+    "source": {
+      "url": "https://workspace.ru/cases/reklama-kottedzhnogo-poselka-88-kvalificirovannyh-lidov-pri-tom-zhe-byudzhete/",
+      "checkedAt": "2026-12-31",
+      "kind": "primary",
+      "author": "Сергей Недюк",
+      "title": "Коттеджный посёлок: +86 % квалифицированных лидов, цена квала -38 %",
+      "evidence": "Два периода в разделе «Результат» и месяц сдачи проекта."
+    },
+    "status": "review",
+    "change": "new",
+    "reviewReason": "Дни и месяцы есть в отчёте, год связан со сдачей проекта в июле 2026 года. География по расположению посёлка. Цены приблизительные, НДС неизвестен. Исключить из расчёта до подтверждения.",
+    "notes": "Пересобрали семантику, исключили нецелевые площадки РСЯ и перевели оптимизацию на квалификацию по CRM. С 10 июня добавили разметку посадочных страниц.",
+    "currency": "RUB",
+    "observations": [
+      {
+        "start": "2026-04-20",
+        "end": "2026-06-07",
+        "tax": "unknown",
+        "spend": null,
+        "metrics": {
+          "publishedCpql": 36800
+        },
+        "notes": "До изменений, в среднем 14 квалифицированных лидов в неделю. Точный итог не указан.",
+        "approximate": true
+      },
+      {
+        "start": "2026-06-08",
+        "end": "2026-07-05",
+        "tax": "unknown",
+        "spend": null,
+        "metrics": {
+          "publishedCpql": 22800
+        },
+        "notes": "После изменений, в среднем 26 квалифицированных лидов в неделю. Точный итог не указан.",
+        "approximate": true
+      }
+    ],
+    "direction": "Заявки"
+  },
+  {
+    "id": "podorozhnik-alteasy",
+    "companyId": "podorozhnik-alteasy",
+    "title": "Грузовое такси «Подорожник»",
+    "niche": "Грузоперевозки",
+    "platform": "Яндекс Директ",
+    "geo": "Москва и Московская область",
+    "publishedAt": "2026-06-30",
+    "segment": null,
+    "tags": [
+      "грузовое такси",
+      "перевозки",
+      "Подорожник"
+    ],
+    "source": {
+      "url": "https://workspace.ru/cases/reklama-rabotala-prodazh-ne-bylo-kak-my-podnyali-dolyu-celevyh-lidov-do-90/",
+      "checkedAt": "2026-12-31",
+      "kind": "primary",
+      "author": "Alteasy",
+      "title": "Реклама работала, продаж не было: как мы подняли долю целевых лидов до 90%",
+      "evidence": "Публикация агентства на Workspace, описание проекта и итоги квалификации за шесть месяцев.",
+      "additionalUrl": "https://alteasy.ru/cases/podorozhnik"
+    },
+    "status": "review",
+    "change": "new",
+    "reviewReason": "Цена округлена, расходы и НДС отсутствуют. Указана территория работы компании. Публикации агентства об одном проекте объединены.",
+    "notes": "Проверяли брендовые и поисковые кампании, Мастер кампаний и автостратегии. Квалификацию звонков и форм из таблицы заказчика связали с коллтрекингом.",
+    "currency": "RUB",
+    "observations": [
+      {
+        "start": "2025-07-01",
+        "end": "2025-12-31",
+        "tax": "unknown",
+        "spend": null,
+        "metrics": {
+          "leads": 1063,
+          "qualified": 959,
+          "publishedCpql": 1352
+        },
+        "notes": "Около 1352 ₽ за квалифицированный лид при планке 900 ₽. Расход из округлённой цены не восстанавливать.",
+        "approximateMetrics": [
+          "publishedCpql"
+        ]
+      }
+    ],
+    "direction": "Заявки"
+  },
+  {
+    "id": "dodo-tomat-orders",
+    "companyId": "dodo-tomat-smolensk",
+    "title": "Додо Пицца, онлайн-заказы",
+    "niche": "Готовая еда",
+    "platform": "Яндекс Директ",
+    "geo": "Смоленск и другие города франчайзи",
+    "publishedAt": null,
+    "segment": "B2C",
+    "tags": [
+      "доставка еды",
+      "пицца",
+      "онлайн-заказы"
+    ],
+    "source": {
+      "url": "https://tomat.team/kak-my-uvelichili-vyruchku-ot-reklamy-v-yandeks-direkt-na-90-dlya-dodo-piccy",
+      "checkedAt": "2026-12-31",
+      "kind": "primary",
+      "author": "TOMAT",
+      "title": "Как мы увеличили выручку от рекламы в Яндекс Директе на 90% для «Додо Пиццы»",
+      "evidence": "Сопоставление отчётов Метрики и Директа за февраль - май 2026 года."
+    },
+    "status": "review",
+    "change": "new",
+    "reviewReason": "Полный перечень городов, дата публикации и НДС не раскрыты. Проверить пересечение с продвижением приложения. Не суммировать разные системы атрибуции.",
+    "notes": "Перезапустили рекламу в новом кабинете. Разделили коммерческие запросы на группы, проверяли поисковые объявления под разные сценарии заказа.",
+    "currency": "RUB",
+    "observations": [
+      {
+        "start": "2025-09-01",
+        "end": "2025-12-31",
+        "tax": "unknown",
+        "spend": null,
+        "metrics": {
+          "orderGoalEvents": 957
+        },
+        "notes": "Метрика до смены подрядчика. 634 покупателя, выручка около 1,17 млн ₽. Нет отдельного расхода.",
+        "attribution": "Яндекс Метрика",
+        "buyers": 634,
+        "revenueApprox": 1170000
+      },
+      {
+        "start": "2026-02-01",
+        "end": "2026-05-31",
+        "tax": "unknown",
+        "spend": 162405,
+        "metrics": {
+          "goalConversions": 1189,
+          "publishedGoalCost": 136.6,
+          "revenue": 1897618
+        },
+        "notes": "Данные Директа. В Метрике за тот же период 1469 заказов от 912 покупателей, выручка около 2,22 млн ₽. Число оплат отдельно не указано.",
+        "attribution": "Яндекс Директ",
+        "metrika": {
+          "orders": 1469,
+          "buyers": 912,
+          "revenueApprox": 2220000
+        }
+      }
+    ],
+    "caseGroup": "dodo-tomat-smolensk",
+    "direction": null
+  },
+  {
+    "id": "dodo-tomat-app",
+    "companyId": "dodo-tomat-smolensk",
+    "title": "Додо Пицца, продвижение приложения",
+    "niche": "Готовая еда",
+    "platform": "Яндекс Директ",
+    "geo": "Смоленск",
+    "publishedAt": null,
+    "segment": "B2C",
+    "tags": [
+      "доставка еды",
+      "пицца",
+      "Android",
+      "iOS",
+      "приложение"
+    ],
+    "source": {
+      "url": "https://tomat.team/kak-my-privlekli-542-ustanovki-prilozheniya-dodo-picca-s-roas-313",
+      "checkedAt": "2026-12-31",
+      "kind": "primary",
+      "author": "TOMAT",
+      "title": "Как мы привлекли 542 установки приложения «Додо Пицца»",
+      "evidence": "Результаты Директа и сводка AppsFlyer для Android и iOS."
+    },
+    "status": "review",
+    "change": "new",
+    "reviewReason": "Не установлены НДС и дата публикации. В Директе и AppsFlyer расход отличается на 254 ₽. Проверить пересечение с веб-кампаниями. Установки не относятся к подпискам.",
+    "notes": "Разделили кампании по ОС, оптимизировали на установку, меняли креативы и отключали неэффективные площадки РСЯ.",
+    "currency": "RUB",
+    "observations": [
+      {
+        "start": "2026-02-01",
+        "end": "2026-05-31",
+        "tax": "unknown",
+        "spend": 75652,
+        "metrics": {
+          "goalConversions": 542,
+          "revenue": 237130
+        },
+        "notes": "AppsFlyer подтвердил 458 установок на Android и 84 на iOS. Доход по ОС 193 389 и 43 741 ₽. Директ за тот же период показывает 628 установок при бюджете 75 906 ₽.",
+        "attribution": "AppsFlyer",
+        "goal": "Установка приложения",
+        "direct": {
+          "spend": 75906,
+          "installs": 628
+        }
+      }
+    ],
+    "caseGroup": "dodo-tomat-smolensk",
+    "direction": null
+  },
+  {
+    "id": "media-insight-food-direct",
+    "companyId": "media-insight-food",
+    "title": "Доставка еды через приложение, Яндекс Директ",
+    "niche": "Готовая еда",
+    "platform": "Яндекс Директ",
+    "geo": "Москва и Санкт-Петербург",
+    "publishedAt": "2026-09-21",
+    "segment": "B2C",
+    "tags": [
+      "доставка еды",
+      "приложение",
+      "заказы",
+      "AppMetrica"
+    ],
+    "source": {
+      "url": "https://elama.ru/blog/kak-razdelit-roli-reklamnyh-kanalov-i-poluchit-415-roas-v-prodvizhenii-brenda-dostavki-edy/",
+      "checkedAt": "2026-12-31",
+      "kind": "primary",
+      "author": "Редакция eLama и Сергей Кочнев, Media Insight",
+      "title": "Как разделить роли рекламных каналов и получить 415% ROAS в продвижении бренда доставки еды",
+      "evidence": "Таблицы заказов по каналам и городам, окно атрибуции 30 дней."
+    },
+    "status": "review",
+    "change": "new",
+    "reviewReason": "Общий бюджет с НДС дан по нескольким площадкам. Отдельный расход и его НДС не раскрыты. Заказы не приравнены к оплаченным продажам. Пять площадок относятся к одному проекту.",
+    "notes": "Трафик из поиска и РСЯ в приложение. Сравнивали стоимость заказов по городам. По проекту в целом в июне потратили около 4,5 млн ₽ с НДС, в июле 3,9 млн ₽ с НДС. Эти суммы не распределены между площадками.",
+    "currency": "RUB",
+    "observations": [
+      {
+        "start": "2026-05-12",
+        "end": "2026-05-31",
+        "tax": "unknown",
+        "spend": null,
+        "metrics": {
+          "orderGoalEvents": 2033
+        },
+        "notes": "Предварительный отчёт за май. Итог за все площадки после закрытия окна атрибуции вырос с 2208 до 4452 заказов. Уточнённых данных по Директу нет.",
+        "installs": 9503,
+        "preliminary": true
+      },
+      {
+        "start": "2026-06-01",
+        "end": "2026-06-30",
+        "tax": "unknown",
+        "spend": null,
+        "metrics": {
+          "orderGoalEvents": 4576
+        },
+        "notes": "В Москве 1594 заказа по 619 ₽, в Санкт-Петербурге 2982 по 323 ₽.",
+        "installs": 14553,
+        "byCity": {
+          "Москва": {
+            "orders": 1594,
+            "cpa": 619
+          },
+          "Санкт-Петербург": {
+            "orders": 2982,
+            "cpa": 323
+          }
+        }
+      },
+      {
+        "start": "2026-07-01",
+        "end": "2026-07-31",
+        "tax": "unknown",
+        "spend": null,
+        "metrics": {
+          "orderGoalEvents": 4344
+        },
+        "notes": "Стоимость заказа в Москве 873 ₽, в Санкт-Петербурге 340 ₽.",
+        "installs": null,
+        "roasPercent": 494
+      }
+    ],
+    "caseGroup": "media-insight-food",
+    "direction": null
+  },
+  {
+    "id": "media-insight-food-vk",
+    "companyId": "media-insight-food",
+    "title": "Доставка еды через приложение, VK Реклама",
+    "niche": "Готовая еда",
+    "platform": "VK Реклама",
+    "geo": "Москва и Санкт-Петербург",
+    "publishedAt": "2026-09-21",
+    "segment": "B2C",
+    "tags": [
+      "доставка еды",
+      "приложение",
+      "заказы",
+      "AppMetrica"
+    ],
+    "source": {
+      "url": "https://elama.ru/blog/kak-razdelit-roli-reklamnyh-kanalov-i-poluchit-415-roas-v-prodvizhenii-brenda-dostavki-edy/",
+      "checkedAt": "2026-12-31",
+      "kind": "primary",
+      "author": "Редакция eLama и Сергей Кочнев, Media Insight",
+      "title": "Как разделить роли рекламных каналов и получить 415% ROAS в продвижении бренда доставки еды",
+      "evidence": "Таблицы заказов по каналам и городам, окно атрибуции 30 дней."
+    },
+    "status": "review",
+    "change": "new",
+    "reviewReason": "Общий бюджет с НДС дан по нескольким площадкам. Отдельный расход и его НДС не раскрыты. Заказы не приравнены к оплаченным продажам. Пять площадок относятся к одному проекту.",
+    "notes": "После невыполнения плана сократили холодные аудитории и оставили ретаргетинг и группы, которые приносили заказы.",
+    "currency": "RUB",
+    "observations": [
+      {
+        "start": "2026-06-01",
+        "end": "2026-06-30",
+        "tax": "unknown",
+        "spend": null,
+        "metrics": {
+          "orderGoalEvents": 970
+        },
+        "notes": "В Москве 489 заказов по 599 ₽, в Санкт-Петербурге 481 по 579 ₽.",
+        "installs": 1279,
+        "byCity": {
+          "Москва": {
+            "orders": 489,
+            "cpa": 599
+          },
+          "Санкт-Петербург": {
+            "orders": 481,
+            "cpa": 579
+          }
+        }
+      },
+      {
+        "start": "2026-07-01",
+        "end": "2026-07-31",
+        "tax": "unknown",
+        "spend": null,
+        "metrics": {
+          "orderGoalEvents": 760
+        },
+        "notes": "Результаты по двум городам за июль.",
+        "installs": 863,
+        "roasPercent": 675
+      }
+    ],
+    "caseGroup": "media-insight-food",
+    "direction": null
+  },
+  {
+    "id": "media-insight-food-2gis",
+    "companyId": "media-insight-food",
+    "title": "Доставка еды через приложение, 2ГИС",
+    "niche": "Готовая еда",
+    "platform": "2ГИС",
+    "geo": "Москва и Санкт-Петербург",
+    "publishedAt": "2026-09-21",
+    "segment": "B2C",
+    "tags": [
+      "доставка еды",
+      "приложение",
+      "заказы",
+      "AppMetrica"
+    ],
+    "source": {
+      "url": "https://elama.ru/blog/kak-razdelit-roli-reklamnyh-kanalov-i-poluchit-415-roas-v-prodvizhenii-brenda-dostavki-edy/",
+      "checkedAt": "2026-12-31",
+      "kind": "primary",
+      "author": "Редакция eLama и Сергей Кочнев, Media Insight",
+      "title": "Как разделить роли рекламных каналов и получить 415% ROAS в продвижении бренда доставки еды",
+      "evidence": "Таблицы заказов по каналам и городам, окно атрибуции 30 дней."
+    },
+    "status": "review",
+    "change": "new",
+    "reviewReason": "Общий бюджет с НДС дан по нескольким площадкам. Отдельный расход и его НДС не раскрыты. Заказы не приравнены к оплаченным продажам. Пять площадок относятся к одному проекту.",
+    "notes": "В июне заменили переходы на сайт ссылкой на приложение с трекером AppMetrica. Сравнили карточки по городам.",
+    "currency": "RUB",
+    "observations": [
+      {
+        "start": "2026-06-01",
+        "end": "2026-06-30",
+        "tax": "unknown",
+        "spend": null,
+        "metrics": {
+          "orderGoalEvents": 84
+        },
+        "notes": "В Москве 22 установки и 3 заказа, в Санкт-Петербурге 178 установок и 81 заказ.",
+        "installs": 200,
+        "byCity": {
+          "Москва": {
+            "orders": 3,
+            "installs": 22
+          },
+          "Санкт-Петербург": {
+            "orders": 81,
+            "installs": 178
+          }
+        }
+      },
+      {
+        "start": "2026-07-01",
+        "end": "2026-07-31",
+        "tax": "unknown",
+        "spend": null,
+        "metrics": {
+          "orderGoalEvents": 44
+        },
+        "notes": "Сохранили ограниченный объём размещений из-за низкой окупаемости.",
+        "installs": 75,
+        "roasPercent": 54
+      }
+    ],
+    "caseGroup": "media-insight-food",
+    "direction": null
+  },
+  {
+    "id": "media-insight-food-mobidriven",
+    "companyId": "media-insight-food",
+    "title": "Доставка еды через приложение, Mobidriven",
+    "niche": "Готовая еда",
+    "platform": "Mobidriven",
+    "geo": "Москва и Санкт-Петербург",
+    "publishedAt": "2026-09-21",
+    "segment": "B2C",
+    "tags": [
+      "доставка еды",
+      "приложение",
+      "заказы",
+      "AppMetrica"
+    ],
+    "source": {
+      "url": "https://elama.ru/blog/kak-razdelit-roli-reklamnyh-kanalov-i-poluchit-415-roas-v-prodvizhenii-brenda-dostavki-edy/",
+      "checkedAt": "2026-12-31",
+      "kind": "primary",
+      "author": "Редакция eLama и Сергей Кочнев, Media Insight",
+      "title": "Как разделить роли рекламных каналов и получить 415% ROAS в продвижении бренда доставки еды",
+      "evidence": "Таблицы заказов по каналам и городам, окно атрибуции 30 дней."
+    },
+    "status": "review",
+    "change": "new",
+    "reviewReason": "Общий бюджет с НДС дан по нескольким площадкам. Отдельный расход и его НДС не раскрыты. Заказы не приравнены к оплаченным продажам. Пять площадок относятся к одному проекту.",
+    "notes": "Медийная кампания с оптимизацией на переходы. Измеряли знание бренда в двух городах.",
+    "currency": "RUB",
+    "observations": [
+      {
+        "start": "2026-06-01",
+        "end": "2026-06-30",
+        "tax": "unknown",
+        "spend": null,
+        "metrics": {
+          "orderGoalEvents": 1
+        },
+        "notes": "Получен один атрибутированный заказ. Кампания предназначалась для охвата.",
+        "installs": 54
+      }
+    ],
+    "caseGroup": "media-insight-food",
+    "direction": null
+  },
+  {
+    "id": "media-insight-food-hybe",
+    "companyId": "media-insight-food",
+    "title": "Доставка еды через приложение, Hybe",
+    "niche": "Готовая еда",
+    "platform": "Hybe",
+    "geo": "Москва и Санкт-Петербург",
+    "publishedAt": "2026-09-21",
+    "segment": "B2C",
+    "tags": [
+      "доставка еды",
+      "приложение",
+      "заказы",
+      "AppMetrica"
+    ],
+    "source": {
+      "url": "https://elama.ru/blog/kak-razdelit-roli-reklamnyh-kanalov-i-poluchit-415-roas-v-prodvizhenii-brenda-dostavki-edy/",
+      "checkedAt": "2026-12-31",
+      "kind": "primary",
+      "author": "Редакция eLama и Сергей Кочнев, Media Insight",
+      "title": "Как разделить роли рекламных каналов и получить 415% ROAS в продвижении бренда доставки еды",
+      "evidence": "Таблицы заказов по каналам и городам, окно атрибуции 30 дней."
+    },
+    "status": "review",
+    "change": "new",
+    "reviewReason": "Общий бюджет с НДС дан по нескольким площадкам. Отдельный расход и его НДС не раскрыты. Заказы не приравнены к оплаченным продажам. Пять площадок относятся к одному проекту.",
+    "notes": "В июле тестировали баннеры в приложениях, нативные форматы и CTV. Оптимизировали рекламу на установки и заказы.",
+    "currency": "RUB",
+    "observations": [
+      {
+        "start": "2026-07-01",
+        "end": "2026-07-31",
+        "tax": "unknown",
+        "spend": null,
+        "metrics": {
+          "orderGoalEvents": 517
+        },
+        "notes": "В таблице канал назван programmatic. По разделу о распределении ролей в июле работал Hybe. CPA в Москве 5319 ₽, в Санкт-Петербурге 1306 ₽.",
+        "installs": 2042,
+        "roasPercent": 282
+      }
+    ],
+    "caseGroup": "media-insight-food",
+    "direction": null
+  },
+  {
+    "id": "moibiz-mordovia-vk",
+    "companyId": "moibiz-mordovia-vk",
+    "title": "Подписчики центра «Мой бизнес» в Мордовии",
+    "niche": "Продвижение сообществ ВКонтакте",
+    "platform": "VK Реклама",
+    "geo": "Республика Мордовия",
+    "publishedAt": "2026-03-06",
+    "segment": "B2B",
+    "tags": [
+      "предприниматели",
+      "поддержка бизнеса",
+      "форум",
+      "подписчики сообщества"
+    ],
+    "source": {
+      "url": "https://adpass.ru/targeting-gosuslug-v-vk-kejs-tsentra-moj-biznes-v-mordovii/",
+      "checkedAt": "2026-12-31",
+      "kind": "primary",
+      "author": "Агентство «В точку»",
+      "title": "Таргетинг госуслуг в VK: кейс Центра «Мой бизнес» в Мордовии",
+      "evidence": "Период и фактические показатели на ADPASS. Год подтверждён карточкой агентства на Yak Studio.",
+      "additionalUrl": "https://yak-studio.ru/agencies/v-tochku/case-centra-moi-biznes-targeting-na-predprinimatelei-v-mordovii-vk-ads"
+    },
+    "status": "review",
+    "change": "new",
+    "reviewReason": "Общий расход включает и продвижение форума. Проверить сопоставимость с кампаниями, у которых единственной целью была подписка.",
+    "notes": "Ограничили показы Мордовией и интересами предпринимателей. Проверяли объявления о льготных займах и форуме, еженедельно меняли ставки и распределение расходов.",
+    "currency": "RUB",
+    "observations": [
+      {
+        "start": "2025-11-10",
+        "end": "2025-12-10",
+        "tax": "included",
+        "spend": 58000,
+        "metrics": {
+          "subscriptions": 390,
+          "publishedSubscriptionCost": 148.72
+        },
+        "notes": "Цена с НДС совпадает с делением всего бюджета на число подписчиков. Выделенный расход на вступления отсутствует."
+      }
+    ],
+    "direction": "Подписчики"
+  }
+]

@@ -1,0 +1,6747 @@
+[
+  {
+    "id": "bfl-igm-2026",
+    "companyId": "bfl-igm-2026",
+    "title": "Банкротство физлиц, январь 2026",
+    "niche": "Банкротство физических лиц",
+    "platform": null,
+    "geo": "Москва",
+    "publishedAt": "2026-03-10",
+    "segment": "B2C",
+    "tags": [
+      "БФЛ",
+      "юридические услуги",
+      "списание долгов"
+    ],
+    "source": {
+      "url": "https://spark.ru/user/258530/blog/310369/kak-mi-priveli-492-tselevih-lida-dlya-kompanii-po-bankrotstvu-fizicheskih-lits-v-usloviyah-uzhestocheniya-reklamnogo-rinka",
+      "checkedAt": "2026-12-30",
+      "kind": "primary"
+    },
+    "status": "review",
+    "notes": "В названии целевые лиды, в итоговой таблице обычные лиды. Удалены дубли другого описания того же результата. География подтверждается повторным авторским кейсом. Рекламный кабинет в прочитанном тексте не назван.",
+    "observations": [
+      {
+        "start": "2026-01-01",
+        "end": "2026-01-31",
+        "tax": "included",
+        "spend": 511078,
+        "metrics": {
+          "leads": 492,
+          "contracts": 25,
+          "meetings": 130,
+          "consultations": 47
+        },
+        "notes": "Воронка: лиды, встречи, консультации, договоры. Договоры не приравнены к оплатам."
+      }
+    ],
+    "additionalSource": "https://spark.ru/user/258530/blog/414344/25-dogovorov-na-bankrotstvo-v-moskve-za-mesyats-kak-mi-perestali-schitat-lidi-i-nachali-schitat-dogovori"
+  },
+  {
+    "id": "dental-koroleva-2026",
+    "companyId": "dental-koroleva-2026",
+    "title": "Премиальная стоматология и имплантация",
+    "niche": "Стоматология",
+    "platform": "Яндекс Директ",
+    "geo": "Москва",
+    "publishedAt": "2026-06-04",
+    "segment": "B2C",
+    "tags": [
+      "имплантация",
+      "протезирование"
+    ],
+    "source": {
+      "url": "https://marketingolog.ru/kejs-po-totalnoj-implantacii-v-moskve-894-zayavki-iz-yandeks-direkta-po-3-551-rub/",
+      "checkedAt": "2026-12-30",
+      "kind": "primary"
+    },
+    "status": "ready",
+    "notes": "Использованы только отдельные итоги за 2026 год; 2025 год пересекает границу окна.",
+    "observations": [
+      {
+        "start": "2026-01-01",
+        "end": "2026-05-31",
+        "tax": "unknown",
+        "spend": 3174530,
+        "metrics": {
+          "leads": 894
+        },
+        "notes": ""
+      }
+    ]
+  },
+  {
+    "id": "svms-trade",
+    "companyId": "svms-trade",
+    "title": "Поставка щебня",
+    "niche": "Сыпучие материалы",
+    "platform": "Яндекс Директ",
+    "geo": null,
+    "publishedAt": null,
+    "segment": "B2B",
+    "tags": [
+      "щебень",
+      "стройматериалы"
+    ],
+    "source": {
+      "url": "https://bulava.studio/cases/svms-trade-sajt-i-lidogeneraciya-po-postavke-shchebnya/",
+      "checkedAt": "2026-12-30",
+      "kind": "primary"
+    },
+    "status": "review",
+    "notes": "Период и показатели подтверждены, география в просмотренных данных не установлена.",
+    "observations": [
+      {
+        "start": "2026-01-01",
+        "end": "2026-05-31",
+        "tax": "unknown",
+        "spend": 170088,
+        "metrics": {
+          "leads": 170
+        },
+        "notes": ""
+      }
+    ]
+  },
+  {
+    "id": "flanges-elama",
+    "companyId": "flanges-elama",
+    "title": "Оптовые поставки промышленных фланцев",
+    "niche": "Металлопрокат и металлообработка",
+    "platform": "Яндекс Директ",
+    "geo": "Вся Россия",
+    "publishedAt": "2026-09-15",
+    "segment": "B2B",
+    "tags": [
+      "фланцы",
+      "металлоизделия",
+      "опт"
+    ],
+    "source": {
+      "url": "https://elama.ru/blog/ne-kupit-flancy-a-flanec-du50-gost-kak-tochnaya-semantika-prinesla-56-optovyh-lidov-po-3514-rub/",
+      "checkedAt": "2026-12-30",
+      "kind": "primary"
+    },
+    "status": "ready",
+    "notes": "В объявлениях использовали характеристики фланцев. Отдел продаж разделял все обращения и оптовые заявки.",
+    "observations": [
+      {
+        "start": "2025-12-10",
+        "end": "2026-02-13",
+        "tax": "included",
+        "spend": 196829,
+        "metrics": {
+          "leads": 74,
+          "qualified": 56,
+          "goalConversions": 114
+        },
+        "notes": "Реальные обращения подтверждены отделом продаж; технические конверсии отдельно."
+      }
+    ]
+  },
+  {
+    "id": "pump-service",
+    "companyId": "pump-service",
+    "title": "Ремонт и обслуживание КНС и ЛОС",
+    "niche": "Промышленное оборудование",
+    "platform": "Яндекс Директ",
+    "geo": null,
+    "publishedAt": "2026-04-05",
+    "segment": "B2B",
+    "tags": [
+      "промышленный ремонт",
+      "насосы",
+      "канализация"
+    ],
+    "source": {
+      "url": "https://vc.ru/id1446693/2852722-remont-i-obsluzhivanie-kanalizatsionnykh-nasosnykh-stantsiy-i-los",
+      "checkedAt": "2026-12-30",
+      "kind": "primary"
+    },
+    "status": "review",
+    "notes": "География не установлена.",
+    "observations": [
+      {
+        "start": "2025-09-01",
+        "end": "2025-10-31",
+        "tax": "included",
+        "spend": 132625.49,
+        "metrics": {
+          "leads": 36
+        },
+        "notes": ""
+      }
+    ]
+  },
+  {
+    "id": "auto-detailing-avigrowth-05",
+    "companyId": "auto-detailing-avigrowth-05",
+    "title": "Студия детейлинга",
+    "niche": "Детейлинг",
+    "platform": "Авито продвижение объявлений",
+    "geo": null,
+    "publishedAt": null,
+    "segment": "B2C",
+    "tags": [
+      "авто",
+      "полировка",
+      "оклейка"
+    ],
+    "source": {
+      "url": "https://cases.avigrowth.ru/detailing/05/",
+      "checkedAt": "2026-12-30",
+      "kind": "primary"
+    },
+    "status": "review",
+    "notes": "Указаны обращения в Авито Про. Город в источнике обезличен, страна размещения не подтверждена отдельно.",
+    "observations": [
+      {
+        "start": "2026-02-24",
+        "end": "2026-03-25",
+        "tax": "unknown",
+        "spend": 38866,
+        "metrics": {
+          "leads": 18
+        },
+        "notes": ""
+      },
+      {
+        "start": "2026-03-26",
+        "end": "2026-04-24",
+        "tax": "unknown",
+        "spend": 35293,
+        "metrics": {
+          "leads": 55
+        },
+        "notes": ""
+      }
+    ]
+  },
+  {
+    "id": "auto-detailing-avigrowth-02",
+    "companyId": "auto-detailing-avigrowth-02",
+    "title": "Студия детейлинга",
+    "niche": "Детейлинг",
+    "platform": "Авито продвижение объявлений",
+    "geo": null,
+    "publishedAt": null,
+    "segment": "B2C",
+    "tags": [
+      "авто",
+      "полировка"
+    ],
+    "source": {
+      "url": "https://cases.avigrowth.ru/detailing/02/",
+      "checkedAt": "2026-12-30",
+      "kind": "primary"
+    },
+    "status": "review",
+    "notes": "Два непересекающихся периода одного проекта; география не установлена.",
+    "observations": [
+      {
+        "start": "2026-06-14",
+        "end": "2026-07-13",
+        "tax": "unknown",
+        "spend": 31705,
+        "metrics": {
+          "leads": 17
+        },
+        "notes": ""
+      },
+      {
+        "start": "2026-07-14",
+        "end": "2026-08-12",
+        "tax": "unknown",
+        "spend": 28275,
+        "metrics": {
+          "leads": 44
+        },
+        "notes": ""
+      }
+    ]
+  },
+  {
+    "id": "krasnoyarsk-vk",
+    "companyId": null,
+    "title": "Агентство недвижимости в Красноярске",
+    "niche": "Агентства недвижимости",
+    "platform": "VK Реклама",
+    "geo": "Красноярск",
+    "publishedAt": "2026-07-30",
+    "segment": "B2C",
+    "tags": [
+      "новостройки",
+      "ипотека"
+    ],
+    "source": {
+      "url": "https://elama.ru/blog/kak-poluchat-zayavki-po-1276-rub-s-nds-v-nedvizhimosti-keys-prodvizheniya-zastroyschika-vo-vk-reklame/",
+      "checkedAt": "2026-12-30",
+      "kind": "primary"
+    },
+    "status": "ready",
+    "notes": "Уточнить совпадение рекламодателя с авито-кейсом того же автора.",
+    "publicNotes": "Доля квалифицированных заявок указана автором в процентах.",
+    "observations": [
+      {
+        "start": "2026-06-01",
+        "end": "2026-06-30",
+        "tax": "included",
+        "spend": 47224,
+        "metrics": {
+          "leads": 37,
+          "qualifiedRate": 57
+        },
+        "notes": "57% квалифицированных, абсолютное число не выводится из округлённого процента."
+      }
+    ]
+  },
+  {
+    "id": "krasnoyarsk-avito",
+    "companyId": null,
+    "title": "Новостройки в Красноярске",
+    "niche": "Новостройки",
+    "platform": "Авито Реклама",
+    "geo": "Красноярск",
+    "publishedAt": "2026-08-11",
+    "segment": "B2C",
+    "tags": [
+      "недвижимость",
+      "ипотека"
+    ],
+    "source": {
+      "url": "https://elama.ru/blog/zayavki-iz-avito-reklamy-po-396-rub-pri-plane-10001300-rub-keys-prodvizheniya-nedvizhimosti-v-krasnoyarske/amp/",
+      "checkedAt": "2026-12-30",
+      "kind": "primary"
+    },
+    "status": "ready",
+    "notes": "В мае два отдельных оффера включены в общий итог. Уточнить НДС июня и совпадение рекламодателя с VK-кейсом.",
+    "publicNotes": "В мае два предложения вошли в общий результат. НДС подтверждён только для мая.",
+    "observations": [
+      {
+        "start": "2026-05-01",
+        "end": "2026-05-31",
+        "tax": "included",
+        "spend": 42494,
+        "metrics": {
+          "leads": 58
+        },
+        "notes": ""
+      },
+      {
+        "start": "2026-06-01",
+        "end": "2026-06-30",
+        "tax": "unknown",
+        "spend": 253117,
+        "metrics": {
+          "leads": 219
+        },
+        "notes": ""
+      }
+    ]
+  },
+  {
+    "id": "valuation-ramenskoye",
+    "companyId": "valuation-ramenskoye",
+    "title": "Оценка недвижимости",
+    "niche": "Оценка недвижимости",
+    "platform": "Яндекс Директ",
+    "geo": "Раменский район, Московская область",
+    "publishedAt": "2026-08-28",
+    "segment": "B2C",
+    "tags": [
+      "оценка",
+      "недвижимость"
+    ],
+    "source": {
+      "url": "https://visualweb.ru/blog/kejs-kak-my-snizili-stoimost-zayavki-na-uslugi-otsenki-nedvizhimosti/",
+      "checkedAt": "2026-12-30",
+      "kind": "primary"
+    },
+    "status": "ready",
+    "notes": "Заявки по форме; данные звонков не включены.",
+    "observations": [
+      {
+        "start": "2026-01-01",
+        "end": "2026-07-31",
+        "tax": "unknown",
+        "spend": 48686,
+        "metrics": {
+          "leads": 11
+        },
+        "notes": ""
+      }
+    ]
+  },
+  {
+    "id": "fitness-ramenskoye",
+    "companyId": "fitness-ramenskoye",
+    "title": "Фитнес-клуб в Раменском",
+    "niche": "Фитнес",
+    "platform": "Яндекс Директ",
+    "geo": "Московская область",
+    "publishedAt": "2026-08-21",
+    "segment": "B2C",
+    "tags": [
+      "спорт",
+      "фитнес-клуб",
+      "абонемент"
+    ],
+    "source": {
+      "url": "https://visualweb.ru/blog/kejs-kak-kontekstnaya-reklama-v-yandeks-direkt-uvelichila-potok-zayavok-fitnes-kluba-v-ramenskom-v-4-raza/",
+      "checkedAt": "2026-12-30",
+      "kind": "primary"
+    },
+    "status": "ready",
+    "notes": "Совокупная реклама по Раменскому и области; не относить к Москве.",
+    "observations": [
+      {
+        "start": "2026-01-01",
+        "end": "2026-07-31",
+        "tax": "unknown",
+        "spend": 40154,
+        "metrics": {
+          "leads": 49
+        },
+        "notes": ""
+      }
+    ]
+  },
+  {
+    "id": "nedalniy-vostok",
+    "companyId": "nedalniy-vostok",
+    "title": "Ресторан в центре Москвы",
+    "niche": "Рестораны",
+    "platform": "Яндекс Директ",
+    "geo": "Москва",
+    "publishedAt": "2026-12-07",
+    "segment": "B2C",
+    "tags": [
+      "ресторан",
+      "доставка",
+      "банкеты"
+    ],
+    "source": {
+      "url": "https://seo-gravity.ru/project/nedalniy-vostok/kontekstnaya-reklama/",
+      "checkedAt": "2026-12-30",
+      "kind": "primary"
+    },
+    "status": "ready",
+    "notes": "Дата публикации подтверждена повторным авторским кейсом на Workspace.",
+    "publicNotes": "",
+    "observations": [
+      {
+        "start": "2026-01-01",
+        "end": "2026-10-31",
+        "tax": "unknown",
+        "spend": 882054,
+        "metrics": {
+          "leads": 138,
+          "qualified": 98,
+          "sales": 39,
+          "revenue": 859020,
+          "newCustomers": 31
+        },
+        "notes": "Заявки включают бронь и звонок. Оплаты - оплаченные заказы; выручка после возвратов. Расход как в кабинете."
+      }
+    ],
+    "additionalSource": "https://workspace.ru/cases/restoran-nedalniy-vostok-zayavok-iz-direkta-v-2-3-raza-bolshe-zayavka-deshevle-na-54/"
+  },
+  {
+    "id": "gas-equipment",
+    "companyId": "gas-equipment",
+    "title": "Производство газового оборудования",
+    "niche": "Газовое оборудование",
+    "platform": "Яндекс Директ",
+    "geo": null,
+    "publishedAt": null,
+    "segment": "B2B",
+    "tags": [
+      "производство",
+      "промышленность"
+    ],
+    "source": {
+      "url": "https://vc.ru/id1446693/2852736-keis-reklama-gazovogo-oborudovaniya",
+      "checkedAt": "2026-12-30",
+      "kind": "primary"
+    },
+    "status": "review",
+    "notes": "Территория рекламы не установлена.",
+    "observations": [
+      {
+        "start": "2026-02-01",
+        "end": "2026-03-31",
+        "tax": "included",
+        "spend": 114881.22,
+        "metrics": {
+          "leads": 57
+        },
+        "notes": ""
+      }
+    ]
+  },
+  {
+    "id": "machines-vendor",
+    "companyId": "machines-vendor",
+    "title": "Производство и поставка промышленных станков",
+    "niche": "Промышленное оборудование",
+    "platform": "Яндекс Директ",
+    "geo": null,
+    "publishedAt": "2026-04-05",
+    "segment": "B2B",
+    "tags": [
+      "станки",
+      "производство"
+    ],
+    "source": {
+      "url": "https://xn----dtbhbmckifqmeunficdd3o4a.xn--p1ai/cases/proizvodstvo-stankov",
+      "checkedAt": "2026-12-30",
+      "kind": "primary"
+    },
+    "status": "review",
+    "additionalSource": "https://vc.ru/id1446693/2852693-keis-po-privlecheniyu-klientov-dlya-proizvodstva-promyshlennykh-stankov",
+    "notes": "Расход с НДС подтверждён повторной публикацией. Территория рекламы пока неизвестна.",
+    "observations": [
+      {
+        "start": "2026-01-01",
+        "end": "2026-03-31",
+        "tax": "included",
+        "spend": 257946.9,
+        "metrics": {
+          "leads": 98
+        },
+        "notes": ""
+      }
+    ]
+  },
+  {
+    "id": "reservoirs-elama",
+    "companyId": "reservoirs-elama",
+    "title": "Стальные резервуары",
+    "niche": "Металлоконструкции",
+    "platform": "Яндекс Директ",
+    "geo": "Россия, регион не указан",
+    "publishedAt": "2026-06-24",
+    "segment": "B2B",
+    "tags": [
+      "резервуары",
+      "производство"
+    ],
+    "source": {
+      "url": "https://elama.ru/blog/69-kachestvennyh-lidov-v-promyshlennom-b2b-opyt-i-fishki-prodvizheniya-v-yandeks-direkte/",
+      "checkedAt": "2026-12-30",
+      "kind": "primary"
+    },
+    "status": "ready",
+    "notes": "Промышленное строительство в России. По данным отдела продаж отобраны квалифицированные обращения. Деления по регионам нет.",
+    "observations": [
+      {
+        "start": "2025-11-21",
+        "end": "2026-05-14",
+        "tax": "included",
+        "spend": 613811,
+        "metrics": {
+          "leads": 222,
+          "qualified": 153,
+          "goalConversions": 274
+        },
+        "notes": "Технические цели не приравнены к контактам; стоимость технического лида указана с НДС."
+      }
+    ]
+  },
+  {
+    "id": "astrakhan-max",
+    "companyId": "astrakhan-max",
+    "title": "Жилой квартал в Астрахани",
+    "niche": "Новостройки",
+    "platform": "Посевы MAX",
+    "geo": "Астрахань",
+    "publishedAt": "2026-07-07",
+    "segment": "B2C",
+    "tags": [
+      "недвижимость",
+      "MAX"
+    ],
+    "source": {
+      "url": "https://elama.ru/blog/kak-posevy-v-max-pomogli-snizit-stoimost-lida-na-36-keys-prodvizheniya-nedvizhimosti-v-mae-2026-goda/amp/",
+      "checkedAt": "2026-12-30",
+      "kind": "primary"
+    },
+    "status": "ready",
+    "notes": "",
+    "observations": [
+      {
+        "start": "2026-05-12",
+        "end": "2026-05-22",
+        "tax": "unknown",
+        "spend": 76693,
+        "metrics": {
+          "leads": 24
+        },
+        "notes": "Валовые лиды, не квалифицированные."
+      }
+    ]
+  },
+  {
+    "id": "renovation-rostov",
+    "companyId": "renovation-rostov",
+    "title": "Ремонт квартир",
+    "niche": "Ремонт квартир",
+    "platform": "Яндекс Директ",
+    "geo": "Ростов-на-Дону",
+    "publishedAt": null,
+    "segment": "B2C",
+    "tags": [
+      "ремонт",
+      "отделка"
+    ],
+    "source": {
+      "url": "https://vc.ru/id5799526/2807739-remont-kvartir-v-rostove-na-donu-keys-po-yandeks-direkt",
+      "checkedAt": "2026-12-30",
+      "kind": "primary"
+    },
+    "status": "ready",
+    "notes": "",
+    "observations": [
+      {
+        "start": "2026-03-01",
+        "end": "2026-03-31",
+        "tax": "unknown",
+        "spend": 57629.22,
+        "metrics": {
+          "leads": 36
+        },
+        "notes": "В месячном итоге налоговый статус прямо не указан; в других срезах источник указывает НДС."
+      }
+    ]
+  },
+  {
+    "id": "driving-school-penza",
+    "companyId": "driving-school-penza",
+    "title": "Автошкола в Пензе",
+    "niche": "Автошколы",
+    "platform": "Яндекс Директ",
+    "geo": "Пенза",
+    "publishedAt": null,
+    "segment": "B2C",
+    "tags": [
+      "обучение вождению",
+      "курсы"
+    ],
+    "source": {
+      "url": "https://traffic-v-kassu.ru/cases/avtoshkola-penza-yandex-direct.php",
+      "checkedAt": "2026-12-30",
+      "kind": "primary"
+    },
+    "status": "ready",
+    "notes": "",
+    "observations": [
+      {
+        "start": "2026-03-01",
+        "end": "2026-07-16",
+        "tax": "unknown",
+        "spend": null,
+        "metrics": {
+          "leads": 251,
+          "publishedCpl": 1115.29
+        },
+        "notes": "Составная цель заявки. Расход на скриншоте скрыт, расчётный ориентир не переносится как факт."
+      }
+    ]
+  },
+  {
+    "id": "ege-vk-2026",
+    "companyId": "ege-vk-2026",
+    "title": "Онлайн-школа подготовки к ОГЭ и ЕГЭ",
+    "niche": "Подготовка к экзаменам",
+    "platform": "VK Реклама",
+    "geo": "Россия, регион не указан",
+    "publishedAt": "2026-09-17",
+    "segment": "B2C",
+    "tags": [
+      "онлайн-школа",
+      "курсы",
+      "ЕГЭ",
+      "ОГЭ"
+    ],
+    "source": {
+      "url": "https://workspace.ru/cases/kak-reklama-vkontakte-privela-shkole-oge-i-ege-99-uchenikov-po-7-303-keys-target-vkontakte/",
+      "checkedAt": "2026-12-30",
+      "kind": "primary"
+    },
+    "status": "review",
+    "notes": "Источник приводит результат за год и дату сдачи проекта в июле 2026. Начало указанного интервала предполагается; до подтверждения точных месяцев не включать в статистику.",
+    "observations": [
+      {
+        "start": null,
+        "end": null,
+        "tax": "unknown",
+        "spend": 722974.2,
+        "metrics": {
+          "leads": 880,
+          "sales": 99
+        },
+        "notes": "Автор сообщает «за год» и дату сдачи проекта в июле 2026 года; точные границы не подтверждены."
+      }
+    ]
+  },
+  {
+    "id": "ege-telegram-2025",
+    "companyId": "ege-telegram-2025",
+    "title": "Онлайн-школа ЕГЭ",
+    "niche": "Продвижение каналов в Telegram",
+    "platform": "Telegram Ads",
+    "geo": "Россия, регион не указан",
+    "publishedAt": "2026-02-09",
+    "segment": "B2C",
+    "tags": [
+      "ЕГЭ",
+      "образование",
+      "онлайн-школа",
+      "курсы"
+    ],
+    "source": {
+      "url": "https://au-agency.ru/portfolio/kejs-zapusk-onlajn-shkoly-ege-v-razgar-sezona-cherez-telegram-ads-dinamika-ceny-podpischika-ot-225-do-312-rublej/",
+      "checkedAt": "2026-12-30",
+      "kind": "primary"
+    },
+    "status": "ready",
+    "notes": "",
+    "observations": [
+      {
+        "start": "2025-08-26",
+        "end": "2025-09-14",
+        "tax": "unknown",
+        "spend": null,
+        "metrics": {
+          "subscriptions": 90,
+          "publishedSubscriptionCost": 312.08,
+          "botStarts": 6,
+          "publishedBotStartCost": 134.09
+        },
+        "notes": "Суммарные расходы включают несколько целей; не использовать их для пересчёта цены отдельного результата."
+      }
+    ]
+  },
+  {
+    "id": "dance-spb-vk",
+    "companyId": "dance-spb-vk",
+    "title": "Детские танцевальные студии Санкт-Петербурга",
+    "niche": "Студии танцев",
+    "platform": "VK Реклама",
+    "geo": "Санкт-Петербург",
+    "publishedAt": null,
+    "segment": "B2C",
+    "tags": [
+      "танцы",
+      "детские студии"
+    ],
+    "source": {
+      "url": "https://makarovm.ru/detskie-tancy",
+      "checkedAt": "2026-12-30",
+      "kind": "primary"
+    },
+    "status": "ready",
+    "notes": "Точная цена отсутствует, запись полезна как карточка с объёмом.",
+    "publicNotes": "Детские студии продвигались через лид-формы.",
+    "observations": [
+      {
+        "start": "2026-08-01",
+        "end": "2026-09-30",
+        "tax": "unknown",
+        "spend": null,
+        "metrics": {
+          "leads": 319
+        },
+        "notes": "Автор указывает диапазон цен 1000-1500 ₽, точный медианный либо средний CPL не раскрыт."
+      }
+    ],
+    "caseGroup": "dance-spb"
+  },
+  {
+    "id": "dance-spb-direct",
+    "companyId": "dance-spb-vk",
+    "title": "Детские танцевальные студии Санкт-Петербурга",
+    "niche": "Студии танцев",
+    "platform": "Яндекс Директ",
+    "geo": "Санкт-Петербург",
+    "publishedAt": null,
+    "segment": "B2C",
+    "tags": [
+      "танцы",
+      "детские студии"
+    ],
+    "source": {
+      "url": "https://makarovm.ru/detskie-tancy",
+      "checkedAt": "2026-12-30",
+      "kind": "primary"
+    },
+    "status": "ready",
+    "notes": "Источник тот же, что у записи VK, поэтому компания учитывается только один раз.",
+    "publicNotes": "Тот же проект продвигали во ВКонтакте. В Директе цели включали отправку формы и нажатие на номер телефона.",
+    "observations": [
+      {
+        "start": "2026-08-01",
+        "end": "2026-09-30",
+        "tax": "unknown",
+        "spend": 127865,
+        "metrics": {
+          "formLeads": 100,
+          "phoneClicks": 117,
+          "goalConversions": 217
+        },
+        "notes": "Нет отдельного расхода для формы, клики по телефону нельзя считать подтверждёнными звонками."
+      }
+    ],
+    "caseGroup": "dance-spb"
+  },
+  {
+    "id": "metal-callibri",
+    "companyId": "metal-callibri",
+    "title": "Металлообрабатывающее производство",
+    "niche": "Металлопрокат и металлообработка",
+    "platform": "Яндекс Директ",
+    "geo": null,
+    "publishedAt": null,
+    "segment": "B2B",
+    "tags": [
+      "металлообработка",
+      "производство"
+    ],
+    "source": {
+      "url": "https://callibri.ru/blog/keis-yandex-direkt-metalloobrabotka",
+      "checkedAt": "2026-12-30",
+      "kind": "primary"
+    },
+    "status": "review",
+    "notes": "География не установлена; два периода одного проекта.",
+    "observations": [
+      {
+        "start": "2026-07-01",
+        "end": "2026-07-31",
+        "tax": "unknown",
+        "spend": 159119,
+        "metrics": {
+          "qualified": 25
+        },
+        "notes": ""
+      },
+      {
+        "start": "2026-09-01",
+        "end": "2026-09-30",
+        "tax": "unknown",
+        "spend": 79326,
+        "metrics": {
+          "qualified": 41
+        },
+        "notes": ""
+      }
+    ]
+  },
+  {
+    "id": "metal-leadstream",
+    "companyId": "metal-leadstream",
+    "title": "Металлообрабатывающее производство",
+    "niche": "Металлопрокат и металлообработка",
+    "platform": "Яндекс Директ",
+    "geo": "Россия, регион не указан",
+    "publishedAt": "2026-11-19",
+    "segment": "B2B",
+    "tags": [
+      "металлообработка",
+      "металлопрокат",
+      "производство"
+    ],
+    "source": {
+      "url": "https://leadstream.marketing/cases/metalloobrabotka-yandex-direct",
+      "checkedAt": "2026-12-30",
+      "kind": "primary"
+    },
+    "status": "ready",
+    "notes": "В CRM исключили повторные обращения. Поиск дал 44 договора, РСЯ - 18. Сумма договоров не учитывается как полученная выручка.",
+    "observations": [
+      {
+        "start": "2026-05-01",
+        "end": "2026-10-31",
+        "tax": "unknown",
+        "spend": 2641521.57,
+        "metrics": {
+          "leads": 982,
+          "qualified": 620,
+          "contracts": 62,
+          "goalConversions": 843
+        },
+        "notes": "Договоры и рекламные конверсии сохраняются раздельно."
+      }
+    ]
+  },
+  {
+    "id": "own-wickerwork-max",
+    "companyId": "wickerwork",
+    "title": "Канал онлайн-школы лозоплетения",
+    "niche": "Продвижение каналов в MAX",
+    "platform": "Яндекс Директ",
+    "geo": "Вся Россия",
+    "publishedAt": "2023-09-01",
+    "segment": "B2C",
+    "tags": [
+      "лозоплетение",
+      "плетение из бумажной лозы",
+      "онлайн-школа",
+      "инфобизнес",
+      "курсы",
+      "MAX"
+    ],
+    "source": {
+      "url": "https://naklikay.ru/cases/wickerwork-course-yandex-direct/",
+      "checkedAt": "2026-12-31",
+      "kind": "own"
+    },
+    "status": "ready",
+    "notes": "Реклама вела напрямую в канал школы в MAX. Кампанию оптимизировал на подписку. В расчёт вошли только результаты с 26 октября по 29 ноября.",
+    "observations": [
+      {
+        "start": "2026-10-26",
+        "end": "2026-11-29",
+        "tax": "included",
+        "spend": 176947.7,
+        "metrics": {
+          "subscriptions": 1913
+        },
+        "notes": ""
+      }
+    ]
+  },
+  {
+    "id": "own-photoschool",
+    "companyId": "own-photoschool",
+    "title": "Бесплатный урок онлайн-фотошколы",
+    "niche": "Инфобизнес",
+    "platform": "Яндекс Директ",
+    "geo": "Вся Россия",
+    "publishedAt": "2022-04-01",
+    "segment": "B2C",
+    "tags": [
+      "онлайн-школа",
+      "фотография",
+      "фотошкола",
+      "бесплатный урок",
+      "курсы"
+    ],
+    "source": {
+      "url": "https://naklikay.ru/cases/photoschool-scaling-yandex-direct/",
+      "checkedAt": "2026-12-31",
+      "kind": "own"
+    },
+    "status": "ready",
+    "notes": "Заявкой считал отправку контактов для получения бесплатного урока фотографии.",
+    "observations": [
+      {
+        "start": "2025-08-01",
+        "end": "2026-01-31",
+        "tax": "included",
+        "spend": 776322.7,
+        "metrics": {
+          "leads": 1851
+        },
+        "notes": ""
+      }
+    ]
+  },
+  {
+    "id": "own-advokat-krasnodar",
+    "companyId": "own-advokat-krasnodar",
+    "title": "Звонки адвокату по уголовным и гражданским делам",
+    "niche": "Юридический консалтинг",
+    "platform": "Яндекс Директ",
+    "geo": "Краснодар",
+    "publishedAt": "2026-10-23",
+    "segment": "B2C",
+    "tags": ["адвокат", "юрист", "юридические услуги", "уголовные дела", "гражданские дела", "звонки"],
+    "source": {
+      "url": "https://naklikay.ru/cases/advokat-krasnodar-yandex-direct/",
+      "checkedAt": "2026-12-31",
+      "kind": "own"
+    },
+    "status": "ready",
+    "notes": "За 30 дней поиск дал 24 звонка, Мастер кампаний - 27. Около 83% звонков были целевыми. В отчёте выбран период «Последние 30 дней», месяц указан по памяти.",
+    "observations": [
+      {
+        "start": "2026-11-01",
+        "end": "2026-11-30",
+        "approximate": true,
+        "tax": "included",
+        "spend": 55333.27,
+        "metrics": {"calls": 51},
+        "notes": ""
+      }
+    ]
+  },
+  {
+    "id": "own-sensitive-telegram",
+    "companyId": "own-sensitive-telegram",
+    "title": "Курсы об отношениях 18+ с бесплатной книгой в Telegram",
+    "niche": "Инфобизнес",
+    "platform": "Яндекс Директ",
+    "geo": "Вся Россия",
+    "publishedAt": "2025-03-01",
+    "segment": "B2C",
+    "tags": ["18+", "курсы", "отношения", "Telegram", "телеграм", "запуск бота", "PDF-книга", "лид-магнит"],
+    "source": {
+      "url": "https://naklikay.ru/cases/sensitive-18-funnel-yandex-direct/",
+      "checkedAt": "2026-12-31",
+      "kind": "own"
+    },
+    "status": "ready",
+    "notes": "После формы на сайте человек запускал Telegram-бота и получал книгу. Кампании оптимизировал на запуск бота. Оба отчёта относятся к осени 2025 года, месяцы указаны условно. Цену считаю по расходу с НДС.",
+    "observations": [
+      {
+        "start": "2025-09-01",
+        "end": "2025-10-31",
+        "approximate": true,
+        "tax": "included",
+        "spend": 44961.41,
+        "metrics": {"botStarts": 542},
+        "notes": "Первый период длился около двух месяцев."
+      },
+      {
+        "start": "2025-11-01",
+        "end": "2025-11-14",
+        "approximate": true,
+        "tax": "included",
+        "spend": 7169.14,
+        "metrics": {"botStarts": 108},
+        "notes": "Следующие две недели."
+      }
+    ]
+  },
+  {
+    "id": "own-legal-consulting",
+    "companyId": "own-legal-consulting",
+    "title": "Юридический консалтинг",
+    "niche": "Юридический консалтинг",
+    "platform": "Яндекс Директ",
+    "geo": "Россия, регион не указан",
+    "publishedAt": "2019-04-01",
+    "segment": "B2B",
+    "tags": [
+      "консалтинг",
+      "Федресурс",
+      "Роскомнадзор",
+      "юридические услуги"
+    ],
+    "source": {
+      "url": "https://naklikay.ru/cases/legal-consulting-yandex-direct/",
+      "checkedAt": "2026-12-31",
+      "kind": "own"
+    },
+    "status": "ready",
+    "notes": "Три направления с отдельными расходами. В Директе настроены разные цели, поэтому показываю только число и стоимость конверсий.",
+    "observations": [
+      {
+        "start": "2025-12-17",
+        "end": "2026-12-16",
+        "tax": "included",
+        "spend": 3360395.98,
+        "metrics": {
+          "goalConversions": 4328
+        },
+        "notes": "Федресурс"
+      },
+      {
+        "start": "2025-12-17",
+        "end": "2026-12-16",
+        "tax": "included",
+        "spend": 3376420.79,
+        "metrics": {
+          "goalConversions": 7037
+        },
+        "notes": "Вестник государственной регистрации"
+      },
+      {
+        "start": "2025-12-17",
+        "end": "2026-12-16",
+        "tax": "included",
+        "spend": 4632621.14,
+        "metrics": {
+          "goalConversions": 8039
+        },
+        "notes": "Роскомнадзор"
+      }
+    ]
+  },
+  {
+    "id": "own-norilsk",
+    "companyId": "own-norilsk",
+    "title": "Грузоперевозки в Норильск",
+    "niche": "Грузоперевозки",
+    "platform": "Яндекс Директ",
+    "geo": "Красноярский край, направление Норильск",
+    "publishedAt": "2025-03-01",
+    "segment": "B2B",
+    "tags": [
+      "логистика",
+      "Норильск",
+      "Дудинка",
+      "Хатанга"
+    ],
+    "source": {
+      "url": "https://naklikay.ru/cases/norilsk-cargo-transport-yandex-direct/",
+      "checkedAt": "2026-12-31",
+      "kind": "own"
+    },
+    "status": "ready",
+    "notes": "Доставка в Норильск. В поисковой кампании использовал автоцель отправки формы. Показываю конверсии отдельно от заявок. Регион указан по направлению перевозки.",
+    "observations": [
+      {
+        "start": "2026-04-01",
+        "end": "2026-06-30",
+        "tax": "included",
+        "spend": null,
+        "metrics": {
+          "goalConversions": 268,
+          "publishedGoalCost": 3324.42
+        },
+        "notes": ""
+      },
+      {
+        "start": "2026-07-01",
+        "end": "2026-09-30",
+        "tax": "included",
+        "spend": null,
+        "metrics": {
+          "goalConversions": 195,
+          "publishedGoalCost": 6401.22
+        },
+        "notes": ""
+      }
+    ]
+  },
+  {
+    "id": "bfl-ze",
+    "companyId": "bfl-ze",
+    "title": "Банкротство физлиц в Краснодаре",
+    "niche": "Банкротство физических лиц",
+    "platform": "Яндекс Директ",
+    "geo": "Краснодар и Краснодарский край",
+    "publishedAt": "2026-08-18",
+    "segment": "B2C",
+    "tags": [
+      "БФЛ",
+      "юридические услуги"
+    ],
+    "source": {
+      "url": "https://ze.media/cases/yandex-direct/bankrotstvo-fizlic-24-zayavki",
+      "checkedAt": "2026-12-30",
+      "kind": "primary"
+    },
+    "status": "ready",
+    "notes": "Первый тест; предыдущие результаты VK не имеют точного периода.",
+    "observations": [
+      {
+        "start": "2026-05-28",
+        "end": "2026-06-18",
+        "tax": "included",
+        "spend": 60000,
+        "metrics": {
+          "leads": 24
+        },
+        "notes": ""
+      }
+    ]
+  },
+  {
+    "id": "school-psychology-verga",
+    "companyId": "school-psychology-verga",
+    "title": "Академия современной психологии",
+    "niche": "Инфобизнес",
+    "platform": "Яндекс Директ",
+    "geo": null,
+    "publishedAt": "2026-08-14",
+    "segment": "B2C",
+    "tags": [
+      "психология",
+      "онлайн-школа",
+      "курсы"
+    ],
+    "source": {
+      "url": "https://ppc.world/articles/onlayn-shkola-perestala-zaviset-ot-zapuskov-i-poluchila-predskazuemuyu-vyruchku-v-3-mln-rubley-v-mesyac-keys/",
+      "checkedAt": "2026-12-30",
+      "kind": "primary"
+    },
+    "status": "review",
+    "notes": "Нужно подтвердить территорию рекламы.",
+    "observations": [
+      {
+        "start": "2026-03-01",
+        "end": "2026-03-31",
+        "tax": "unknown",
+        "spend": 430000,
+        "metrics": {
+          "leads": 136,
+          "revenue": 3130000
+        },
+        "notes": "Выручка включает оплату ранее поданных заявок; не считать ROI без подтверждённых затрат и атрибуции."
+      }
+    ]
+  },
+  {
+    "id": "interior-school-avito",
+    "companyId": "interior-school-avito",
+    "title": "Школа дизайна интерьеров",
+    "niche": "Инфобизнес",
+    "platform": "Авито Реклама",
+    "geo": null,
+    "publishedAt": "2026-11-03",
+    "segment": "B2C",
+    "tags": [
+      "дизайн",
+      "онлайн-школа",
+      "курсы"
+    ],
+    "source": {
+      "url": "https://landing.onespot.one/all-posts/383-zayavki-i-393-062-vyruchki-za-mesyac-keys-shkoly-dizayna-intererov-v-avito-reklame",
+      "checkedAt": "2026-12-30",
+      "kind": "primary"
+    },
+    "status": "review",
+    "notes": "Школа продаёт в России и за рубежом; требуется подтверждение ограниченного РФ рекламного охвата.",
+    "observations": [
+      {
+        "start": "2026-02-01",
+        "end": "2026-02-28",
+        "tax": "unknown",
+        "spend": 259812,
+        "metrics": {
+          "leads": 383,
+          "revenue": 393062
+        },
+        "notes": "Заявки на вебинар, выручка по сквозной аналитике."
+      }
+    ]
+  },
+  {
+    "id": "fitness-house-avito",
+    "companyId": "fitness-house-avito",
+    "title": "Fitness House, тест Авито Рекламы",
+    "niche": "Фитнес",
+    "platform": "Авито Реклама",
+    "geo": "Россия, несколько городов",
+    "publishedAt": "2026-11-23",
+    "segment": "B2C",
+    "tags": [
+      "фитнес-клуб",
+      "абонементы"
+    ],
+    "source": {
+      "url": "https://elama.ru/blog/1900-romi-i-drugie-rezultaty-prodvizheniya-v-avito-reklame-pyat-keysov-iz-raznyh-otrasley/",
+      "checkedAt": "2026-12-30",
+      "kind": "primary"
+    },
+    "status": "ready",
+    "notes": "Бюджет не раскрыт, цена приведена автором.",
+    "observations": [
+      {
+        "start": "2026-04-01",
+        "end": "2026-04-30",
+        "tax": "unknown",
+        "spend": null,
+        "metrics": {
+          "leads": 261,
+          "publishedCpl": 2411
+        },
+        "notes": "Совокупные результаты 12 городов, не распределять по отдельным регионам."
+      }
+    ]
+  },
+  {
+    "id": "teuton-parts-avito",
+    "companyId": "teuton-parts-avito",
+    "title": "Teuton Parts, подбор тормозных комплектов",
+    "niche": "Автозапчасти",
+    "platform": "Авито Реклама",
+    "geo": "Россия, городская подборка",
+    "publishedAt": "2026-11-23",
+    "segment": "B2C",
+    "tags": [
+      "авто",
+      "тормозные системы",
+      "запчасти"
+    ],
+    "source": {
+      "url": "https://elama.ru/blog/1900-romi-i-drugie-rezultaty-prodvizheniya-v-avito-reklame-pyat-keysov-iz-raznyh-otrasley/",
+      "checkedAt": "2026-12-30",
+      "kind": "primary"
+    },
+    "status": "ready",
+    "notes": "Авторский кейс агрегатора eLama.",
+    "observations": [
+      {
+        "start": "2026-04-14",
+        "end": "2026-05-03",
+        "tax": "unknown",
+        "spend": 21213,
+        "metrics": {
+          "leads": 60
+        },
+        "notes": "Заявки на подбор комплектов; показы ограничены городами доставки."
+      }
+    ]
+  },
+  {
+    "id": "sanatorium-baygolov",
+    "companyId": "sanatorium-baygolov",
+    "title": "Продвижение санатория",
+    "niche": "Санатории",
+    "platform": "Яндекс Директ",
+    "geo": "Вся Россия",
+    "publishedAt": "2026-10-17",
+    "segment": "B2C",
+    "tags": [
+      "санаторий",
+      "туризм",
+      "бронирование"
+    ],
+    "source": {
+      "url": "https://baygolov.ru/keysy/prodvizhenie-sanatoriya/",
+      "checkedAt": "2026-12-30",
+      "kind": "primary"
+    },
+    "status": "ready",
+    "notes": "Цена по совокупности событий не считается ценой уникальной заявки.",
+    "observations": [
+      {
+        "start": "2026-07-01",
+        "end": "2026-09-30",
+        "tax": "unknown",
+        "spend": 207761,
+        "metrics": {
+          "calls": 221,
+          "formLeads": 22,
+          "goalConversions": 243
+        },
+        "notes": "Формы и звонки могут пересекаться. НДС не указан."
+      }
+    ]
+  },
+  {
+    "id": "izhs-nutex",
+    "companyId": "izhs-nutex",
+    "title": "Продажа участков ИЖС",
+    "niche": "Земельные участки",
+    "platform": "Яндекс Директ",
+    "geo": "Московская область",
+    "publishedAt": null,
+    "segment": "B2C",
+    "tags": [
+      "ИЖС",
+      "недвижимость",
+      "участки"
+    ],
+    "source": {
+      "url": "https://nutex-digital.ru/cases/uchastki-izhs-26/",
+      "checkedAt": "2026-12-30",
+      "kind": "primary"
+    },
+    "status": "ready",
+    "notes": "Результат одного тестового месяца.",
+    "observations": [
+      {
+        "start": "2026-04-01",
+        "end": "2026-04-30",
+        "tax": "unknown",
+        "spend": 244599,
+        "metrics": {
+          "leads": 66,
+          "qualified": 49
+        },
+        "notes": "Число переданных в отдел продаж отличается между заголовком и подписью, не переносится."
+      }
+    ]
+  },
+  {
+    "id": "rentiks",
+    "companyId": "rentiks",
+    "title": "Прокат автомобилей",
+    "niche": "Прокат автомобилей",
+    "platform": "Яндекс Директ",
+    "geo": "Россия, несколько городов",
+    "publishedAt": null,
+    "segment": "B2C",
+    "tags": [
+      "прокат авто",
+      "аренда",
+      "Ростов-на-Дону",
+      "Краснодар",
+      "Минеральные Воды"
+    ],
+    "source": {
+      "url": "https://seo-gravity.ru/project/rentiks/kontekstnaya-reklama/",
+      "checkedAt": "2026-12-30",
+      "kind": "primary"
+    },
+    "status": "ready",
+    "notes": "Совокупный срез по нескольким городам, не распределять по одному городу.",
+    "observations": [
+      {
+        "start": "2026-08-01",
+        "end": "2026-10-31",
+        "tax": "unknown",
+        "spend": 572139,
+        "metrics": {
+          "leads": 135,
+          "qualified": 98,
+          "sales": 39,
+          "newCustomers": 33
+        },
+        "notes": ""
+      }
+    ]
+  },
+  {
+    "id": "3d-print-baygolov",
+    "companyId": "3d-print-baygolov",
+    "title": "Услуги 3D-печати",
+    "niche": "3D-печать",
+    "platform": "Яндекс Директ",
+    "geo": "Москва",
+    "publishedAt": "2026-10-17",
+    "segment": null,
+    "tags": [
+      "3D-печать",
+      "производство",
+      "прототипирование"
+    ],
+    "source": {
+      "url": "https://baygolov.ru/keysy/reklama-3d-pechati/",
+      "checkedAt": "2026-12-30",
+      "kind": "primary"
+    },
+    "status": "ready",
+    "notes": "Цели не приравнены к уникальным заявкам.",
+    "observations": [
+      {
+        "start": "2026-03-01",
+        "end": "2026-10-17",
+        "tax": "unknown",
+        "spend": 517355,
+        "metrics": {
+          "goalConversions": 201
+        },
+        "notes": "Четыре цели с возможными повторами, июль и август были паузой."
+      }
+    ]
+  },
+  {
+    "id": "credit-card-baygolov",
+    "companyId": "credit-card-baygolov",
+    "title": "Помощь в получении кредитных карт",
+    "niche": "Финансовые услуги",
+    "platform": "Яндекс Директ",
+    "geo": "Вся Россия",
+    "publishedAt": null,
+    "segment": "B2C",
+    "tags": [
+      "кредитные карты",
+      "кредиты",
+      "посредник"
+    ],
+    "source": {
+      "url": "https://baygolov.ru/keysy/pomoshch-v-poluchenii-kreditnyh-kart/",
+      "checkedAt": "2026-12-30",
+      "kind": "primary"
+    },
+    "status": "ready",
+    "notes": "Налоговый статус указан без НДС, ставка не раскрыта.",
+    "observations": [
+      {
+        "start": "2026-09-01",
+        "end": "2026-09-27",
+        "tax": "excluded",
+        "spend": 193580.15,
+        "vatRate": 22,
+        "vatSource": "https://yandex.ru/support/direct/ru/statistics/new-reports-wizard/settings/tax",
+        "metrics": {
+          "leads": 715
+        },
+        "notes": "Полностью заполненные заявки. Срез после изменения настройки; данные другого сайта-копии не суммировать."
+      }
+    ]
+  },
+  {
+    "id": "high-level-dance",
+    "companyId": "high-level-dance",
+    "title": "Танцы для взрослых в Москва-Сити",
+    "niche": "Студии танцев",
+    "platform": "Яндекс Директ",
+    "geo": "Москва",
+    "publishedAt": null,
+    "segment": "B2C",
+    "tags": [
+      "танцы",
+      "йога",
+      "фитнес"
+    ],
+    "source": {
+      "url": "https://seo-gravity.ru/project/high-level/kontekstnaya-reklama/",
+      "checkedAt": "2026-12-30",
+      "kind": "primary"
+    },
+    "status": "ready",
+    "notes": "Расход без НДС.",
+    "observations": [
+      {
+        "start": "2026-08-01",
+        "end": "2026-08-31",
+        "tax": "excluded",
+        "spend": 12640,
+        "vatRate": 22,
+        "vatSource": "https://yandex.ru/support/direct/ru/statistics/new-reports-wizard/settings/tax",
+        "metrics": {
+          "leads": 5,
+          "qualified": 3,
+          "sales": 1
+        },
+        "notes": "Отдельное направление танцев, не общий итог клуба. Квалификация 60% от 5 заявок."
+      }
+    ]
+  },
+  {
+    "id": "taezhny-parkhotel",
+    "companyId": "taezhny-parkhotel",
+    "title": "Парк-отель Таёжный",
+    "niche": "Отели и базы отдыха",
+    "platform": "Яндекс Директ",
+    "geo": "Московская область",
+    "publishedAt": null,
+    "segment": "B2C",
+    "tags": [
+      "гостиница",
+      "отель",
+      "бронирование"
+    ],
+    "source": {
+      "url": "https://seo-gravity.ru/project/park-otel-taezhnyj/kontekstnaya-reklama/",
+      "checkedAt": "2026-12-30",
+      "kind": "primary"
+    },
+    "status": "ready",
+    "notes": "Расход без НДС.",
+    "observations": [
+      {
+        "start": "2026-08-01",
+        "end": "2026-10-31",
+        "tax": "excluded",
+        "spend": 141433,
+        "vatRate": 22,
+        "vatSource": "https://yandex.ru/support/direct/ru/statistics/new-reports-wizard/settings/tax",
+        "metrics": {
+          "leads": 86,
+          "qualified": 60,
+          "sales": 23
+        },
+        "notes": "Заявка на бронь и оплаченная бронь учитываются отдельно."
+      }
+    ]
+  },
+  {
+    "id": "headway-workspace",
+    "companyId": "headway-workspace",
+    "title": "Коворкинг HEADWAY в Москва-Сити",
+    "niche": "Коворкинги и гибкие офисы",
+    "platform": "Яндекс Директ",
+    "geo": "Москва",
+    "publishedAt": null,
+    "segment": "B2B",
+    "tags": [
+      "офисы",
+      "переговорные",
+      "аренда"
+    ],
+    "source": {
+      "url": "https://seo-gravity.ru/project/headway/kontekstnaya-reklama/",
+      "checkedAt": "2026-12-30",
+      "kind": "primary"
+    },
+    "status": "ready",
+    "notes": "Расход без НДС.",
+    "observations": [
+      {
+        "start": "2026-01-01",
+        "end": "2026-10-31",
+        "tax": "excluded",
+        "spend": 319155,
+        "vatRate": 22,
+        "vatSource": "https://yandex.ru/support/direct/ru/statistics/new-reports-wizard/settings/tax",
+        "metrics": {
+          "leads": 144,
+          "qualified": 102,
+          "sales": 36
+        },
+        "notes": "Форма просмотра кабинета или брони переговорной. Отдельно оплаченные заказы."
+      }
+    ]
+  },
+  {
+    "id": "highlights-ad",
+    "companyId": "highlights-ad",
+    "title": "Оператор медиафасадов в Москва-Сити",
+    "niche": "Наружная реклама",
+    "platform": "Яндекс Директ",
+    "geo": "Москва",
+    "publishedAt": null,
+    "segment": "B2B",
+    "tags": [
+      "медиафасады",
+      "рекламные конструкции",
+      "реклама"
+    ],
+    "source": {
+      "url": "https://seo-gravity.ru/project/highlights/kontekstnaya-reklama/",
+      "checkedAt": "2026-12-30",
+      "kind": "primary"
+    },
+    "status": "ready",
+    "notes": "Не объединять периоды с общим итогом источника.",
+    "publicNotes": "Показаны отдельные периоды работы. Общий итог за всё время не прибавлен к результатам этих периодов.",
+    "observations": [
+      {
+        "start": "2025-10-01",
+        "end": "2026-07-31",
+        "tax": "unknown",
+        "spend": 122590,
+        "metrics": {
+          "leads": 7,
+          "qualified": 5
+        },
+        "notes": "Отдельный датированный итог проекта."
+      },
+      {
+        "start": "2026-10-01",
+        "end": "2026-10-31",
+        "tax": "unknown",
+        "spend": 14886,
+        "metrics": {
+          "leads": 0,
+          "sales": 0
+        },
+        "notes": "Опубликован месячный срез без заявок."
+      }
+    ]
+  },
+  {
+    "id": "ai-baygolov",
+    "companyId": "ai-baygolov",
+    "title": "Агрегатор нейросетей",
+    "niche": "IT-сервисы",
+    "platform": "Яндекс Директ",
+    "geo": "Вся Россия",
+    "publishedAt": "2026-11-18",
+    "segment": null,
+    "tags": [
+      "SaaS",
+      "нейросети",
+      "AI"
+    ],
+    "source": {
+      "url": "https://baygolov.ru/keysy/agregator-neyrosetey/",
+      "checkedAt": "2026-12-30",
+      "kind": "primary"
+    },
+    "status": "ready",
+    "notes": "Период включает недели с превышением целевого ДРР.",
+    "observations": [
+      {
+        "start": "2026-08-17",
+        "end": "2026-10-25",
+        "tax": "unknown",
+        "spend": 1594525.48,
+        "metrics": {
+          "sales": 6600,
+          "registrations": 23987,
+          "publishedDrr": 39.9
+        },
+        "notes": "Покупки в рекламной аналитике, не уникальные покупатели. Регистрации отдельно."
+      }
+    ]
+  },
+  {
+    "id": "honda-baygolov",
+    "companyId": "honda-baygolov",
+    "title": "Автосервис Honda",
+    "niche": "Автосервисы",
+    "platform": "Яндекс Директ",
+    "geo": "Москва",
+    "publishedAt": "2026-11-18",
+    "segment": "B2C",
+    "tags": [
+      "ремонт автомобилей",
+      "Honda"
+    ],
+    "source": {
+      "url": "https://baygolov.ru/keysy/avtoservis-honda/",
+      "checkedAt": "2026-12-30",
+      "kind": "primary"
+    },
+    "status": "ready",
+    "notes": "Сумма целей не считается уникальными лидами.",
+    "observations": [
+      {
+        "start": "2026-03-02",
+        "end": "2026-06-28",
+        "tax": "unknown",
+        "spend": 578054.75,
+        "metrics": {
+          "calls": 243,
+          "formLeads": 26,
+          "goalConversions": 269
+        },
+        "notes": "Между звонками и формами возможны пересечения."
+      }
+    ]
+  },
+  {
+    "id": "generators-baygolov",
+    "companyId": "generators-baygolov",
+    "title": "Магазин генераторов ДП-ТУЛС",
+    "niche": "Генераторы и энергетическое оборудование",
+    "platform": "Яндекс Директ",
+    "geo": "Юг России",
+    "publishedAt": "2026-12-04",
+    "segment": null,
+    "tags": [
+      "генераторы",
+      "оборудование"
+    ],
+    "source": {
+      "url": "https://baygolov.ru/keysy/prodazha-generatorov-yug-rossii/",
+      "checkedAt": "2026-12-30",
+      "kind": "primary"
+    },
+    "status": "ready",
+    "notes": "Неполная неделя, без экстраполяции.",
+    "observations": [
+      {
+        "start": "2026-11-30",
+        "end": "2026-12-04",
+        "tax": "unknown",
+        "spend": 44060.53,
+        "metrics": {
+          "leads": 7,
+          "goalConversions": 15
+        },
+        "notes": "Заявки только с подтверждённой меткой кампании; два вида технических действий отдельно."
+      }
+    ]
+  },
+  {
+    "id": "heat-exchangers-baygolov",
+    "companyId": "heat-exchangers-baygolov",
+    "title": "Теплообменники",
+    "niche": "Промышленное оборудование",
+    "platform": "Яндекс Директ",
+    "geo": "Вся Россия",
+    "publishedAt": "2026-10-15",
+    "segment": "B2B",
+    "tags": [
+      "теплообменники",
+      "производство",
+      "оборудование"
+    ],
+    "source": {
+      "url": "https://baygolov.ru/keysy/teploobmenniki/",
+      "checkedAt": "2026-12-30",
+      "kind": "primary"
+    },
+    "status": "ready",
+    "notes": "Половина месяца, не сравнивать с месячным бюджетом.",
+    "observations": [
+      {
+        "start": "2026-10-01",
+        "end": "2026-10-15",
+        "tax": "included",
+        "spend": 100567.4,
+        "metrics": {
+          "leads": 77,
+          "contactEvents": 104
+        },
+        "notes": "Уникальные обращения из Calltouch, 104 обращения всего."
+      }
+    ]
+  },
+  {
+    "id": "windows-tver-baygolov",
+    "companyId": "windows-tver-baygolov",
+    "title": "Установка пластиковых окон в Твери",
+    "niche": "Окна",
+    "platform": "Яндекс Директ",
+    "geo": "Тверь",
+    "publishedAt": "2026-10-17",
+    "segment": "B2C",
+    "tags": [
+      "пластиковые окна",
+      "установка",
+      "ремонт"
+    ],
+    "source": {
+      "url": "https://baygolov.ru/keysy/okna-tver/",
+      "checkedAt": "2026-12-30",
+      "kind": "primary"
+    },
+    "status": "ready",
+    "notes": "Включены только результаты Директа.",
+    "observations": [
+      {
+        "start": "2026-01-01",
+        "end": "2026-09-30",
+        "tax": "unknown",
+        "spend": 583761,
+        "metrics": {
+          "formLeads": 57,
+          "calls": 133,
+          "contactEvents": 190
+        },
+        "notes": "Формы и звонки могут пересекаться."
+      }
+    ]
+  },
+  {
+    "id": "metal-furniture-baygolov",
+    "companyId": "metal-furniture-baygolov",
+    "title": "Металлическая мебель для бизнеса",
+    "niche": "Металлическая мебель",
+    "platform": "Яндекс Директ",
+    "geo": null,
+    "publishedAt": "2026-11-14",
+    "segment": "B2B",
+    "tags": [
+      "шкафы",
+      "стеллажи",
+      "сейфы",
+      "производство"
+    ],
+    "source": {
+      "url": "https://baygolov.ru/keysy/metallicheskaya-mebel-b2b/",
+      "checkedAt": "2026-12-30",
+      "kind": "primary"
+    },
+    "status": "review",
+    "notes": "Не подтверждена территория показов.",
+    "observations": [
+      {
+        "start": "2026-11-01",
+        "end": "2026-11-13",
+        "tax": "included",
+        "spend": 29817.49,
+        "metrics": {
+          "calls": 8,
+          "orderGoalEvents": 5
+        },
+        "notes": "Достижения цели заказа не подтверждают оплату; возможны повторы."
+      }
+    ]
+  },
+  {
+    "id": "hotel-hourly-baygolov",
+    "companyId": "hotel-hourly-baygolov",
+    "title": "Отель с почасовой арендой",
+    "niche": "Отели и базы отдыха",
+    "platform": "Яндекс Директ",
+    "geo": null,
+    "publishedAt": "2026-11-07",
+    "segment": "B2C",
+    "tags": [
+      "отель",
+      "гостиница",
+      "аренда"
+    ],
+    "source": {
+      "url": "https://baygolov.ru/keysy/otel-pochasovo-posutochno/",
+      "checkedAt": "2026-12-30",
+      "kind": "primary"
+    },
+    "status": "review",
+    "notes": "Не подтверждена территория показов.",
+    "observations": [
+      {
+        "start": "2026-01-01",
+        "end": "2026-04-30",
+        "tax": "unknown",
+        "spend": 177148,
+        "metrics": {
+          "goalConversions": 142
+        },
+        "notes": "Сумма событий по целям Директа."
+      }
+    ]
+  },
+  {
+    "id": "bfl-fcb-bash",
+    "companyId": "bfl-fcb-bash",
+    "title": "Офис юридической компании в Башкортостане",
+    "niche": "Банкротство физических лиц",
+    "platform": "Яндекс Директ",
+    "geo": "Республика Башкортостан",
+    "publishedAt": null,
+    "segment": "B2C",
+    "tags": [
+      "БФЛ",
+      "юристы",
+      "списание долгов",
+      "ФЦБ"
+    ],
+    "source": {
+      "url": "https://ivmaksimov.ru/reklama-bankrotstva-v-yandeks-direkt-dlya-fcb",
+      "checkedAt": "2026-12-30",
+      "kind": "primary"
+    },
+    "status": "ready",
+    "notes": "Отдельная страница франчайзи. За первый месяц известны расходы и договоры. Число оплат и заявок не раскрыто.",
+    "observations": [
+      {
+        "start": "2026-04-20",
+        "end": "2026-05-19",
+        "spend": 29811.46,
+        "metrics": {
+          "contracts": 2
+        },
+        "tax": "included",
+        "notes": ""
+      }
+    ]
+  },
+  {
+    "id": "bfl-yakushev",
+    "companyId": "bfl-yakushev",
+    "title": "Банкротство физлиц с квалификацией в CRM",
+    "niche": "Банкротство физических лиц",
+    "platform": "Яндекс Директ",
+    "geo": "Россия, регион не указан",
+    "publishedAt": null,
+    "segment": "B2C",
+    "tags": [
+      "БФЛ",
+      "банкротство",
+      "списание долгов",
+      "юристы"
+    ],
+    "source": {
+      "url": "https://vc.ru/marketing/3223966-svyazka-sayta-i-yandeks-direkta-bankrotstvo",
+      "checkedAt": "2026-12-30",
+      "kind": "primary"
+    },
+    "status": "ready",
+    "notes": "В марте кампании оптимизировали по данным CRM. В годовом итоге расход и цена заявки расходятся, поэтому здесь только март. Расход округлён автором.",
+    "observations": [
+      {
+        "start": "2026-03-01",
+        "end": "2026-03-31",
+        "spend": 216000,
+        "metrics": {
+          "leads": 481,
+          "qualified": 168
+        },
+        "tax": "unknown",
+        "notes": ""
+      }
+    ]
+  },
+  {
+    "id": "ze-coding-avito",
+    "companyId": "ze-coding-avito",
+    "title": "Детская онлайн-школа программирования",
+    "niche": "Инфобизнес",
+    "platform": "Авито Реклама",
+    "geo": "Россия, несколько округов",
+    "publishedAt": null,
+    "segment": "B2C",
+    "tags": [
+      "онлайн-школа",
+      "IT",
+      "курсы",
+      "программирование",
+      "образование",
+      "дети"
+    ],
+    "source": {
+      "url": "https://ze.media/cases/click-out-iz-avito-trafik-na-sayt-dlya-onlayn-shkoly-programmirovaniya",
+      "checkedAt": "2026-12-30",
+      "kind": "primary"
+    },
+    "status": "ready",
+    "notes": "Недельный тест с переходом на сайт. Кампании разделили по округам, Москву и Петербург выделили отдельно.",
+    "observations": [
+      {
+        "start": "2025-08-20",
+        "end": "2025-08-26",
+        "spend": 181379,
+        "metrics": {
+          "leads": 33
+        },
+        "tax": "unknown",
+        "notes": ""
+      }
+    ]
+  },
+  {
+    "id": "ze-beauty-school",
+    "companyId": "ze-beauty-school",
+    "title": "Онлайн-школа косметологии",
+    "niche": "Инфобизнес",
+    "platform": "Авито Реклама",
+    "geo": "Вся Россия",
+    "publishedAt": "2026-07-27",
+    "segment": "B2C",
+    "tags": [
+      "онлайн-школа",
+      "курсы",
+      "образование",
+      "косметология",
+      "вебинар"
+    ],
+    "source": {
+      "url": "https://ze.media/cases/avito/avito-beauty-case",
+      "checkedAt": "2026-12-30",
+      "kind": "primary"
+    },
+    "status": "ready",
+    "notes": "Тест двух форматов. Сайт дал 30 заявок при расходе 47 376 ₽, объявления внутри Авито дали 39 при расходе 17 623 ₽. Уникальность людей между форматами не проверена.",
+    "observations": [
+      {
+        "start": "2026-05-12",
+        "end": "2026-07-02",
+        "spend": 64999,
+        "metrics": {
+          "leads": 69
+        },
+        "tax": "unknown",
+        "notes": ""
+      }
+    ]
+  },
+  {
+    "id": "max-media-vk",
+    "companyId": "max-media-vk",
+    "title": "Каналы региональных СМИ в MAX",
+    "niche": "Продвижение каналов в MAX",
+    "platform": "VK Реклама",
+    "geo": "Россия, 44 города",
+    "publishedAt": "2026-09-21",
+    "segment": null,
+    "tags": [
+      "подписчики",
+      "новости",
+      "СМИ",
+      "МАКС"
+    ],
+    "source": {
+      "url": "https://ppc.world/articles/prodvizhenie-kanala-v-max-7-platnyh-i-besplatnyh-sposobov-keysy/",
+      "checkedAt": "2026-12-30",
+      "kind": "primary"
+    },
+    "status": "ready",
+    "notes": "Сеть региональных изданий. Цель в VK Рекламе - переходы по рекламе. Бюджет указан приблизительно, опубликована цена подписки.",
+    "observations": [
+      {
+        "start": "2026-03-01",
+        "end": "2026-03-18",
+        "spend": null,
+        "metrics": {
+          "subscriptions": 143246,
+          "publishedSubscriptionCost": 22.41
+        },
+        "tax": "unknown",
+        "notes": "Расход около 3,21 млн ₽."
+      }
+    ]
+  },
+  {
+    "id": "rent-premium-ppc",
+    "companyId": "rent-premium-ppc",
+    "title": "Прокат премиальных автомобилей",
+    "niche": "Прокат автомобилей",
+    "platform": "Яндекс Директ",
+    "geo": "Москва",
+    "publishedAt": "2026-11-07",
+    "segment": "B2C",
+    "tags": [
+      "аренда авто",
+      "кабриолеты",
+      "спорткары"
+    ],
+    "source": {
+      "url": "https://workspace.ru/cases/reklama-arendy-premium-avto-v-yandeks-direkte-obraschenie-deshevle-v-2-3-raza-za-3-mesyaca/",
+      "checkedAt": "2026-12-30",
+      "kind": "primary"
+    },
+    "status": "ready",
+    "notes": "После исправления цели отдельно посчитали заявки с сайта и звонки. В отчёте ещё 261 переход в мессенджеры. Подтверждения переписки нет.",
+    "observations": [
+      {
+        "start": "2026-07-13",
+        "end": "2026-10-11",
+        "spend": 647003,
+        "metrics": {
+          "formLeads": 44,
+          "calls": 92
+        },
+        "tax": "included",
+        "notes": ""
+      }
+    ]
+  },
+  {
+    "id": "windows-dmitrov",
+    "companyId": "windows-dmitrov",
+    "title": "Установка окон в Дмитрове",
+    "niche": "Окна",
+    "platform": "Яндекс Директ",
+    "geo": "Дмитров, Московская область",
+    "publishedAt": null,
+    "segment": "B2C",
+    "tags": [
+      "пластиковые окна",
+      "ПВХ",
+      "остекление",
+      "Calltouch"
+    ],
+    "source": {
+      "url": "https://vc.ru/marketing/3230793-reklama-okonnoj-kompanii-iz-dmitrova-v-yandeks-direkt",
+      "checkedAt": "2026-12-30",
+      "kind": "primary"
+    },
+    "status": "ready",
+    "notes": "В статистике только уникальные целевые обращения по данным коллтрекинга. Число всех заявок не указано.",
+    "observations": [
+      {
+        "start": "2026-04-01",
+        "end": "2026-04-30",
+        "spend": 185342,
+        "metrics": {
+          "qualified": 86
+        },
+        "tax": "included",
+        "notes": ""
+      },
+      {
+        "start": "2026-05-01",
+        "end": "2026-05-31",
+        "spend": 317733,
+        "metrics": {
+          "qualified": 163
+        },
+        "tax": "included",
+        "notes": ""
+      },
+      {
+        "start": "2026-06-01",
+        "end": "2026-06-30",
+        "spend": 341755,
+        "metrics": {
+          "qualified": 169
+        },
+        "tax": "included",
+        "notes": ""
+      },
+      {
+        "start": "2026-07-01",
+        "end": "2026-07-31",
+        "spend": 348749,
+        "metrics": {
+          "qualified": 177
+        },
+        "tax": "included",
+        "notes": ""
+      },
+      {
+        "start": "2026-08-01",
+        "end": "2026-08-31",
+        "spend": 406569,
+        "metrics": {
+          "qualified": 181
+        },
+        "tax": "included",
+        "notes": ""
+      }
+    ]
+  },
+  {
+    "id": "housing-bekerman",
+    "companyId": "housing-bekerman",
+    "title": "Строительство каркасных домов и домов из СИП-панелей",
+    "niche": "Строительство домов",
+    "platform": "Яндекс Директ",
+    "geo": "Юг России",
+    "publishedAt": "2026-12-08",
+    "segment": "B2C",
+    "tags": [
+      "ИЖС",
+      "дома",
+      "СИП",
+      "каркасные дома"
+    ],
+    "source": {
+      "url": "https://workspace.ru/cases/kak-perestroili-reklamu-stroitelnoy-kompanii-i-vyshli-na-108-zayavok/",
+      "checkedAt": "2026-12-30",
+      "kind": "primary"
+    },
+    "status": "ready",
+    "notes": "Отдельные сайты для двух технологий. СИП-панели дали 42 заявки с учётом шести звонков, каркасные дома - 66.",
+    "observations": [
+      {
+        "start": "2025-11-01",
+        "end": "2025-12-11",
+        "spend": 181602,
+        "metrics": {
+          "leads": 108
+        },
+        "tax": "unknown",
+        "notes": ""
+      }
+    ]
+  },
+  {
+    "id": "kazan-apartment",
+    "companyId": "kazan-apartment",
+    "title": "Ремонт квартир в Казани",
+    "niche": "Ремонт квартир",
+    "platform": "Яндекс Директ",
+    "geo": "Казань",
+    "publishedAt": null,
+    "segment": "B2C",
+    "tags": [
+      "отделка",
+      "квартиры",
+      "новостройки"
+    ],
+    "source": {
+      "url": "https://vc.ru/id5799526/2881344-prodvizhenie-remonta-kvartir-v-kazani-cherez-yandeks-direkt",
+      "checkedAt": "2026-12-30",
+      "kind": "primary"
+    },
+    "status": "ready",
+    "notes": "Помесячные данные из отчёта до смены подрядчика. Расход не восстановлен из округлённых цен.",
+    "observations": [
+      {
+        "start": "2025-11-01",
+        "end": "2025-11-30",
+        "spend": null,
+        "metrics": {
+          "leads": 15,
+          "publishedCpl": 1370
+        },
+        "tax": "included",
+        "notes": ""
+      },
+      {
+        "start": "2025-12-01",
+        "end": "2025-12-31",
+        "spend": null,
+        "metrics": {
+          "leads": 62,
+          "publishedCpl": 1018
+        },
+        "tax": "included",
+        "notes": ""
+      },
+      {
+        "start": "2026-01-01",
+        "end": "2026-01-31",
+        "spend": null,
+        "metrics": {
+          "leads": 52,
+          "publishedCpl": 1031
+        },
+        "tax": "included",
+        "notes": ""
+      },
+      {
+        "start": "2026-02-01",
+        "end": "2026-02-28",
+        "spend": null,
+        "metrics": {
+          "leads": 23,
+          "publishedCpl": 2015
+        },
+        "tax": "included",
+        "notes": ""
+      },
+      {
+        "start": "2026-03-01",
+        "end": "2026-03-15",
+        "spend": null,
+        "metrics": {
+          "leads": 15,
+          "publishedCpl": 2400
+        },
+        "tax": "included",
+        "notes": ""
+      }
+    ]
+  },
+  {
+    "id": "repair-callibri",
+    "companyId": "repair-callibri",
+    "title": "Отделка квартир и домов под ключ",
+    "niche": "Ремонт квартир",
+    "platform": "Яндекс Директ",
+    "geo": "Московская область",
+    "publishedAt": "2026-03-23",
+    "segment": "B2C",
+    "tags": [
+      "ремонт домов",
+      "отделка",
+      "таунхаус",
+      "новостройки"
+    ],
+    "source": {
+      "url": "https://callibri.ru/blog/keys-reklamy-remonta-kvartir-i-domov-pod-klyuch-v-yandeks-direkt-6-stabilnyh-obektov-v-mesyac",
+      "checkedAt": "2026-12-30",
+      "kind": "primary"
+    },
+    "status": "ready",
+    "notes": "Учитывались звонки и заявки. Уточнили запросы и географию, на сайт добавили примеры смет и сроков.",
+    "observations": [
+      {
+        "start": "2025-07-01",
+        "end": "2025-07-31",
+        "spend": 144000,
+        "metrics": {
+          "leads": 84
+        },
+        "tax": "unknown",
+        "notes": ""
+      },
+      {
+        "start": "2025-08-01",
+        "end": "2025-08-31",
+        "spend": 136500,
+        "metrics": {
+          "leads": 95
+        },
+        "tax": "unknown",
+        "notes": ""
+      },
+      {
+        "start": "2025-09-01",
+        "end": "2025-09-30",
+        "spend": 132000,
+        "metrics": {
+          "leads": 114
+        },
+        "tax": "unknown",
+        "notes": ""
+      },
+      {
+        "start": "2025-10-01",
+        "end": "2025-10-31",
+        "spend": 114000,
+        "metrics": {
+          "leads": 114
+        },
+        "tax": "unknown",
+        "notes": ""
+      },
+      {
+        "start": "2025-11-01",
+        "end": "2025-11-30",
+        "spend": 108000,
+        "metrics": {
+          "leads": 117
+        },
+        "tax": "unknown",
+        "notes": ""
+      }
+    ]
+  },
+  {
+    "id": "ent-clinic-spb",
+    "companyId": "ent-clinic-spb",
+    "title": "Приём ЛОР-врача в многопрофильном центре",
+    "niche": "Медицинские центры",
+    "platform": "Яндекс Директ",
+    "geo": "Санкт-Петербург",
+    "publishedAt": null,
+    "segment": "B2C",
+    "tags": [
+      "ЛОР",
+      "медицина",
+      "клиника",
+      "отоларинголог"
+    ],
+    "source": {
+      "url": "https://kirill-gushchin.ru/cases/medcentr-spb/",
+      "checkedAt": "2026-12-30",
+      "kind": "primary"
+    },
+    "status": "ready",
+    "notes": "Только поисковая кампания по ЛОР-услугам. Заявками считали звонки, обращения через формы и запись на приём.",
+    "observations": [
+      {
+        "start": "2025-09-01",
+        "end": "2026-07-31",
+        "spend": 350837.33,
+        "metrics": {
+          "leads": 100
+        },
+        "tax": "included",
+        "notes": ""
+      }
+    ]
+  },
+  {
+    "id": "rehab-saratov",
+    "companyId": "rehab-saratov",
+    "title": "Клиника восстановительного лечения",
+    "niche": "Медицинские центры",
+    "platform": "Яндекс Директ",
+    "geo": "Саратов",
+    "publishedAt": "2026-10-01",
+    "segment": "B2C",
+    "tags": [
+      "медицина",
+      "ЛФК",
+      "реабилитация",
+      "массаж",
+      "клиника"
+    ],
+    "source": {
+      "url": "https://callibri.ru/blog/keis-kak-prodvigat-kliniku-v-yandeks-direkte",
+      "checkedAt": "2026-12-30",
+      "kind": "primary"
+    },
+    "status": "ready",
+    "notes": "Прямые обращения из Директа. В ноябре добавили отдельные страницы врачей. В отчёте есть выручка от рекламных лидов.",
+    "observations": [
+      {
+        "start": "2025-09-01",
+        "end": "2025-09-30",
+        "spend": 60758,
+        "metrics": {
+          "leads": 42,
+          "revenue": 78980
+        },
+        "tax": "unknown",
+        "notes": ""
+      },
+      {
+        "start": "2025-10-01",
+        "end": "2025-10-31",
+        "spend": 69239,
+        "metrics": {
+          "leads": 54,
+          "revenue": 136800
+        },
+        "tax": "unknown",
+        "notes": ""
+      },
+      {
+        "start": "2025-11-01",
+        "end": "2025-11-30",
+        "spend": 60001,
+        "metrics": {
+          "leads": 53,
+          "revenue": 18300
+        },
+        "tax": "unknown",
+        "notes": ""
+      }
+    ]
+  },
+  {
+    "id": "ivf-ufa",
+    "companyId": "ivf-ufa",
+    "title": "Клиника репродуктологии в Уфе",
+    "niche": "Медицинские центры",
+    "platform": "Яндекс Директ",
+    "geo": "Уфа и Республика Башкортостан",
+    "publishedAt": "2026-02-16",
+    "segment": "B2C",
+    "tags": [
+      "ЭКО",
+      "медицина",
+      "клиника",
+      "репродуктология"
+    ],
+    "source": {
+      "url": "https://elama.ru/blog/ot-15-000-do-1500-za-lid-kak-master-kampaniy-stal-alternativoy-poiskovym-kampaniyam-v-prodvizhenii-uslug-eko/",
+      "checkedAt": "2026-12-30",
+      "kind": "primary"
+    },
+    "status": "ready",
+    "notes": "Мастер кампаний. Цель - контакт через форму. Автор приводит цену за полгода без числа заявок.",
+    "observations": [
+      {
+        "start": "2025-07-01",
+        "end": "2025-12-31",
+        "spend": null,
+        "metrics": {
+          "publishedCpl": 1505
+        },
+        "tax": "unknown",
+        "notes": ""
+      }
+    ]
+  },
+  {
+    "id": "dental-hotheads",
+    "companyId": "dental-hotheads",
+    "title": "Имплантация и протезирование в Москве",
+    "niche": "Стоматология",
+    "platform": "Яндекс Директ",
+    "geo": "Москва",
+    "publishedAt": "2026-03-26",
+    "segment": "B2C",
+    "tags": [
+      "имплантация",
+      "протезирование",
+      "квиз"
+    ],
+    "source": {
+      "url": "https://workspace.ru/cases/reklama-dlya-stomatologicheskoy-kliniki-v-yandeks-direkt-272-zayavki-na-implantaciyu-po-4057-rubley/",
+      "checkedAt": "2026-12-30",
+      "kind": "primary"
+    },
+    "status": "ready",
+    "notes": "Поиск и РСЯ. На посадочной странице предлагали пройти опрос. В объявлениях показывали врачей клиники.",
+    "observations": [
+      {
+        "start": "2025-09-01",
+        "end": "2026-02-28",
+        "spend": null,
+        "metrics": {
+          "leads": 272,
+          "publishedCpl": 4057
+        },
+        "tax": "unknown",
+        "notes": ""
+      }
+    ]
+  },
+  {
+    "id": "dental-spb-click",
+    "companyId": "dental-spb-click",
+    "title": "Имплантация зубов в сети клиник",
+    "niche": "Стоматология",
+    "platform": "Яндекс Директ",
+    "geo": "Санкт-Петербург",
+    "publishedAt": null,
+    "segment": "B2C",
+    "tags": [
+      "имплантация",
+      "медицина",
+      "РСЯ"
+    ],
+    "source": {
+      "url": "https://blog.click.ru/case-study/kejs-kak-reklama-v-rsya-prinesla-stomatologii-27-mln-za-8-nedel/",
+      "checkedAt": "2026-12-30",
+      "kind": "primary"
+    },
+    "status": "ready",
+    "notes": "Трафик из РСЯ. Взяты абсолютные значения из воронки. Проценты автора расходятся с ними. Цена заявки округлена.",
+    "observations": [
+      {
+        "start": "2025-12-08",
+        "end": "2026-01-31",
+        "spend": null,
+        "metrics": {
+          "leads": 225,
+          "qualified": 63,
+          "consultations": 23,
+          "contracts": 8,
+          "revenue": 2756145,
+          "publishedCpl": 2104
+        },
+        "tax": "unknown",
+        "notes": ""
+      }
+    ]
+  },
+  {
+    "id": "bfl-rodion-small",
+    "companyId": null,
+    "title": "Федеральная кампания с расходом до 160 000 ₽ в месяц",
+    "niche": "Банкротство физических лиц",
+    "platform": "Яндекс Директ",
+    "geo": "Вся Россия",
+    "publishedAt": null,
+    "segment": "B2C",
+    "tags": [
+      "БФЛ",
+      "банкротство",
+      "юристы",
+      "списание долгов"
+    ],
+    "source": {
+      "url": "https://vc.ru/id6204038/3296835-tsena-zayavki-na-bankrotstvo-v-direkte",
+      "checkedAt": "2026-12-30",
+      "kind": "primary"
+    },
+    "status": "ready",
+    "notes": "Заявка - конверсия по цели заявки в Директе. Автор не приводит число договоров и квалифицированных лидов по этому кабинету.",
+    "observations": [
+      {
+        "start": "2026-10-01",
+        "end": "2026-10-31",
+        "spend": 71218,
+        "metrics": {
+          "leads": 270
+        },
+        "tax": "included",
+        "notes": ""
+      },
+      {
+        "start": "2026-11-01",
+        "end": "2026-11-30",
+        "spend": 159809,
+        "metrics": {
+          "leads": 421
+        },
+        "tax": "included",
+        "notes": ""
+      }
+    ]
+  },
+  {
+    "id": "bfl-rodion-large",
+    "companyId": null,
+    "title": "Федеральная кампания с бюджетом около 2,2 млн ₽ в месяц",
+    "niche": "Банкротство физических лиц",
+    "platform": "Яндекс Директ",
+    "geo": "Вся Россия",
+    "publishedAt": null,
+    "segment": "B2C",
+    "tags": [
+      "БФЛ",
+      "банкротство",
+      "юристы",
+      "списание долгов"
+    ],
+    "source": {
+      "url": "https://vc.ru/id6204038/3296835-tsena-zayavki-na-bankrotstvo-v-direkte",
+      "checkedAt": "2026-12-30",
+      "kind": "primary"
+    },
+    "status": "ready",
+    "notes": "Заявка - конверсия по цели заявки в Директе. Автор не приводит число договоров и квалифицированных лидов по этому кабинету.",
+    "observations": [
+      {
+        "start": "2026-10-01",
+        "end": "2026-10-31",
+        "spend": 2194534,
+        "metrics": {
+          "leads": 2441
+        },
+        "tax": "included",
+        "notes": ""
+      },
+      {
+        "start": "2026-11-01",
+        "end": "2026-11-30",
+        "spend": 2205450,
+        "metrics": {
+          "leads": 2603
+        },
+        "tax": "included",
+        "notes": ""
+      }
+    ]
+  },
+  {
+    "id": "bfl-rodion-combined",
+    "companyId": null,
+    "title": "Реклама банкротства в двух городах",
+    "niche": "Банкротство физических лиц",
+    "platform": "Яндекс Директ",
+    "geo": "Москва и Краснодар",
+    "publishedAt": null,
+    "segment": "B2C",
+    "tags": [
+      "БФЛ",
+      "банкротство",
+      "юристы",
+      "списание долгов"
+    ],
+    "source": {
+      "url": "https://vc.ru/id6204038/3296835-tsena-zayavki-na-bankrotstvo-v-direkte",
+      "checkedAt": "2026-12-30",
+      "kind": "primary"
+    },
+    "status": "ready",
+    "notes": "Заявка - конверсия по цели заявки в Директе. Автор не приводит число договоров и квалифицированных лидов по этому кабинету.",
+    "observations": [
+      {
+        "start": "2026-10-01",
+        "end": "2026-10-31",
+        "spend": 124729,
+        "metrics": {
+          "leads": 135
+        },
+        "tax": "included",
+        "notes": ""
+      },
+      {
+        "start": "2026-11-01",
+        "end": "2026-11-30",
+        "spend": 160045,
+        "metrics": {
+          "leads": 185
+        },
+        "tax": "included",
+        "notes": ""
+      }
+    ]
+  },
+  {
+    "id": "bfl-rodion-moscow",
+    "companyId": null,
+    "title": "Банкротство физлиц в Москве",
+    "niche": "Банкротство физических лиц",
+    "platform": "Яндекс Директ",
+    "geo": "Москва",
+    "publishedAt": null,
+    "segment": "B2C",
+    "tags": [
+      "БФЛ",
+      "банкротство",
+      "юристы",
+      "списание долгов"
+    ],
+    "source": {
+      "url": "https://vc.ru/id6204038/3296835-tsena-zayavki-na-bankrotstvo-v-direkte",
+      "checkedAt": "2026-12-30",
+      "kind": "primary"
+    },
+    "status": "ready",
+    "notes": "Заявка - конверсия по цели заявки в Директе. Автор не приводит число договоров и квалифицированных лидов по этому кабинету.",
+    "observations": [
+      {
+        "start": "2026-10-01",
+        "end": "2026-10-31",
+        "spend": 157395,
+        "metrics": {
+          "leads": 135
+        },
+        "tax": "included",
+        "notes": ""
+      },
+      {
+        "start": "2026-11-01",
+        "end": "2026-11-30",
+        "spend": 181348,
+        "metrics": {
+          "leads": 166
+        },
+        "tax": "included",
+        "notes": ""
+      }
+    ]
+  },
+  {
+    "id": "law-krasnodar",
+    "companyId": "law-krasnodar",
+    "title": "Семейные, наследственные и судебные споры",
+    "niche": "Юридический консалтинг",
+    "platform": "Яндекс Директ",
+    "geo": "Краснодар",
+    "publishedAt": null,
+    "segment": "B2C",
+    "tags": [
+      "юрист",
+      "адвокат",
+      "консалтинг",
+      "недвижимость",
+      "наследство"
+    ],
+    "source": {
+      "url": "https://vc.ru/marketing/3098450-oshibki-v-reklame-yuristov-i-keyc-yandeks-direkt",
+      "checkedAt": "2026-12-30",
+      "kind": "primary"
+    },
+    "status": "ready",
+    "notes": "Количество заявок взято из CRM. Рекламный кабинет также учитывал другие цели. Автор сообщает долю целевых заявок без точного количества.",
+    "observations": [
+      {
+        "start": "2026-05-18",
+        "end": "2026-08-25",
+        "spend": 274701,
+        "metrics": {
+          "leads": 135,
+          "qualifiedRate": 80
+        },
+        "tax": "included",
+        "notes": ""
+      }
+    ]
+  },
+  {
+    "id": "penza-repair",
+    "companyId": "penza-repair",
+    "title": "Частичный ремонт и отделка санузлов",
+    "niche": "Ремонт квартир",
+    "platform": "Яндекс Директ",
+    "geo": "Пенза",
+    "publishedAt": null,
+    "segment": "B2C",
+    "tags": [
+      "ремонт ванной",
+      "отделка",
+      "санузлы"
+    ],
+    "source": {
+      "url": "https://vc.ru/marketing/3136173-keis-yandeks-direkt-remont-sanuzlov-v-penze",
+      "checkedAt": "2026-12-30",
+      "kind": "primary"
+    },
+    "status": "ready",
+    "notes": "Сначала запустили поиск. Из 55 заявок четыре оказались спамом, ещё по четырём не дозвонились. Состоялось шесть замеров.",
+    "observations": [
+      {
+        "start": "2026-08-08",
+        "end": "2026-09-13",
+        "spend": 61358.83,
+        "metrics": {
+          "leads": 55,
+          "contracts": 1
+        },
+        "tax": "included",
+        "notes": ""
+      }
+    ]
+  },
+  {
+    "id": "krasnodar-city",
+    "companyId": "krasnodar-city",
+    "title": "Жилой комплекс бизнес-класса",
+    "niche": "Новостройки",
+    "platform": "Посевы Telegram",
+    "geo": "Краснодар",
+    "publishedAt": "2026-04-10",
+    "segment": "B2C",
+    "tags": [
+      "недвижимость",
+      "ЖК",
+      "застройщик",
+      "посевы",
+      "телеграм"
+    ],
+    "source": {
+      "url": "https://elama.ru/blog/kvallidy-s-posevov-v-telegram-po-cene-v-6-raz-nizhe-kpi-svezhiy-keys-krasnodarskogo-zastroyschika/",
+      "checkedAt": "2026-12-30",
+      "kind": "primary"
+    },
+    "status": "ready",
+    "notes": "Размещения в городских каналах. Указаны две сделки, статус оплаты неизвестен. Ставка НДС в расходе на посевы не подтверждена.",
+    "observations": [
+      {
+        "start": "2026-03-01",
+        "end": "2026-03-15",
+        "spend": 35244.72,
+        "metrics": {
+          "leads": 12,
+          "qualified": 7,
+          "deals": 2
+        },
+        "tax": "excluded",
+        "notes": ""
+      }
+    ]
+  },
+  {
+    "id": "argnord-clothes",
+    "companyId": "argnord-clothes",
+    "title": "Интернет-магазин льняной одежды",
+    "niche": "Одежда",
+    "platform": "Яндекс Директ",
+    "geo": "Россия, регион не указан",
+    "publishedAt": "2026-12-12",
+    "segment": "B2C",
+    "tags": [
+      "интернет-магазин",
+      "лен",
+      "мода",
+      "женская одежда"
+    ],
+    "source": {
+      "url": "https://workspace.ru/cases/kak-internet-magazin-odezhdy-uvelichil-dohod-s-2-6-do-5-2-mln/",
+      "checkedAt": "2026-12-30",
+      "kind": "primary"
+    },
+    "status": "ready",
+    "notes": "Использованы расходы с НДС и покупки с доходом из сравнительной таблицы, отдельно за каждый месяц.",
+    "observations": [
+      {
+        "start": "2025-12-01",
+        "end": "2025-12-31",
+        "spend": 280134,
+        "metrics": {
+          "sales": 54,
+          "revenue": 424604
+        },
+        "tax": "included",
+        "notes": ""
+      },
+      {
+        "start": "2026-01-01",
+        "end": "2026-01-31",
+        "spend": 304177,
+        "metrics": {
+          "sales": 189,
+          "revenue": 1727292
+        },
+        "tax": "included",
+        "notes": ""
+      }
+    ]
+  },
+  {
+    "id": "sany-spares",
+    "companyId": "sany-spares",
+    "title": "Запчасти для складской техники",
+    "niche": "Промышленное оборудование",
+    "platform": "Яндекс Директ",
+    "geo": "Россия, регион не указан",
+    "publishedAt": "2026-12-14",
+    "segment": "B2B",
+    "tags": [
+      "запчасти",
+      "погрузчики",
+      "складская техника",
+      "штабелёры"
+    ],
+    "source": {
+      "url": "https://workspace.ru/cases/na-44-bolshe-kvalificirovannyh-obrascheniy-iz-direkta/",
+      "checkedAt": "2026-12-30",
+      "kind": "primary"
+    },
+    "status": "ready",
+    "notes": "Только поисковая кампания по запчастям. Автор объединил квалифицированные обращения с сайта и по телефону.",
+    "observations": [
+      {
+        "start": "2026-05-13",
+        "end": "2026-06-12",
+        "spend": null,
+        "metrics": {
+          "qualified": 4,
+          "publishedCpql": 20652.42
+        },
+        "tax": "included",
+        "notes": ""
+      },
+      {
+        "start": "2026-06-13",
+        "end": "2026-07-13",
+        "spend": null,
+        "metrics": {
+          "qualified": 9,
+          "publishedCpql": 8682.48
+        },
+        "tax": "included",
+        "notes": ""
+      }
+    ]
+  },
+  {
+    "id": "phones-chelyabinsk",
+    "companyId": "phones-chelyabinsk",
+    "title": "Ремонт ноутбуков, телефонов и планшетов",
+    "niche": "Ремонт электроники",
+    "platform": "Яндекс Директ",
+    "geo": "Челябинск",
+    "publishedAt": "2026-12-25",
+    "segment": "B2C",
+    "tags": [
+      "телефоны",
+      "ноутбуки",
+      "сервисный центр",
+      "планшеты"
+    ],
+    "source": {
+      "url": "https://workspace.ru/cases/yandeks-direkt-dlya-servisnogo-centra-oplachennyy-zakaz-na-44-deshevle-zakazov-v-2-3-raza-bolshe/",
+      "checkedAt": "2026-12-30",
+      "kind": "primary"
+    },
+    "status": "ready",
+    "notes": "Заявки из отчёта сквозной аналитики. Отдельный отчёт по оплатам охватывает другой период.",
+    "observations": [
+      {
+        "start": "2025-12-15",
+        "end": "2026-12-14",
+        "spend": null,
+        "metrics": {
+          "leads": 1021,
+          "publishedCpl": 1142
+        },
+        "tax": "unknown",
+        "notes": ""
+      }
+    ]
+  },
+  {
+    "id": "dez-moscow",
+    "companyId": "dez-moscow",
+    "title": "Обработка помещений от насекомых и грызунов",
+    "niche": "Дезинсекция и дератизация",
+    "platform": "Яндекс Директ",
+    "geo": "Москва и Московская область",
+    "publishedAt": null,
+    "segment": null,
+    "tags": [
+      "СЭС",
+      "дезинфекция",
+      "клопы",
+      "тараканы"
+    ],
+    "source": {
+      "url": "https://zagoff.ru/keysy/dezgrupp/",
+      "checkedAt": "2026-12-30",
+      "kind": "primary"
+    },
+    "status": "ready",
+    "notes": "Отдельные объявления по видам вредителей. Учтены только отправленные формы. Оценочные звонки исключены.",
+    "observations": [
+      {
+        "start": "2026-03-01",
+        "end": "2026-07-31",
+        "spend": 319221,
+        "metrics": {
+          "leads": 285,
+          "formLeads": 285
+        },
+        "tax": "unknown",
+        "notes": ""
+      }
+    ]
+  },
+  {
+    "id": "wells-moscow",
+    "companyId": "wells-moscow",
+    "title": "Обслуживание, чистка и ремонт скважин",
+    "niche": "Ремонт скважин",
+    "platform": "Яндекс Директ",
+    "geo": "Москва и Московская область",
+    "publishedAt": null,
+    "segment": "B2C",
+    "tags": [
+      "скважины",
+      "водоснабжение",
+      "ремонт"
+    ],
+    "source": {
+      "url": "https://zagoff.ru/keysy/skvazhiny/",
+      "checkedAt": "2026-12-30",
+      "kind": "primary"
+    },
+    "status": "ready",
+    "notes": "В сводке автора объединены 137 сделок CRM, 95 заявок с сайта, 49 диалогов и 28 звонков. Уникальность обращений не подтверждена.",
+    "observations": [
+      {
+        "start": "2026-03-01",
+        "end": "2026-09-30",
+        "spend": 785775,
+        "metrics": {
+          "contactEvents": 309,
+          "formLeads": 95,
+          "calls": 28
+        },
+        "tax": "excluded",
+        "vatRate": 22,
+        "vatSource": "https://yandex.ru/support/direct/ru/statistics/new-reports-wizard/settings/tax",
+        "notes": ""
+      }
+    ]
+  },
+  {
+    "id": "catering-ekb",
+    "companyId": "catering-ekb",
+    "title": "Выездной кейтеринг",
+    "niche": "Кейтеринг",
+    "platform": "Яндекс Директ",
+    "geo": "Екатеринбург",
+    "publishedAt": "2026-07-30",
+    "segment": null,
+    "tags": [
+      "мероприятия",
+      "питание",
+      "выездной банкет"
+    ],
+    "source": {
+      "url": "https://ze.media/cases/yandex-direct/keitering-ekaterinburg",
+      "checkedAt": "2026-12-30",
+      "kind": "primary"
+    },
+    "status": "ready",
+    "notes": "Часть клиентов написала в мессенджеры. Самый крупный оплаченный заказ составил 45 300 ₽.",
+    "observations": [
+      {
+        "start": "2026-05-07",
+        "end": "2026-06-07",
+        "spend": 67511.64,
+        "metrics": {
+          "leads": 8,
+          "sales": 3,
+          "revenue": 69750
+        },
+        "tax": "included",
+        "notes": ""
+      }
+    ]
+  },
+  {
+    "id": "fridge-moscow",
+    "companyId": "fridge-moscow",
+    "title": "Ремонт холодильников на дому",
+    "niche": "Ремонт бытовой техники",
+    "platform": "Яндекс Директ",
+    "geo": "Москва и Московская область",
+    "publishedAt": null,
+    "segment": "B2C",
+    "tags": [
+      "холодильники",
+      "мастер",
+      "ремонт техники",
+      "чат-лендинг"
+    ],
+    "source": {
+      "url": "https://24bylinkin.ru/cases/remont-holodilnikov-moskva-yandex-direct-65-konversiy/",
+      "checkedAt": "2026-12-30",
+      "kind": "primary"
+    },
+    "status": "ready",
+    "notes": "Все 65 конверсий по цели обращения через чат-лендинг получены на поиске. В сетях потрачено 1457 ₽ без конверсий.",
+    "observations": [
+      {
+        "start": "2026-08-02",
+        "end": "2026-09-01",
+        "spend": 233091.14,
+        "metrics": {
+          "goalConversions": 65
+        },
+        "tax": "included",
+        "notes": ""
+      }
+    ]
+  },
+  {
+    "id": "tours-murmansk",
+    "companyId": "tours-murmansk",
+    "title": "Туры в Мурманск",
+    "niche": "Туризм",
+    "platform": "Яндекс Директ",
+    "geo": "Вся Россия",
+    "publishedAt": "2026-07-23",
+    "segment": "B2C",
+    "tags": [
+      "туры",
+      "экскурсии",
+      "путешествия",
+      "Мурманск"
+    ],
+    "source": {
+      "url": "https://ze.media/cases/yandex-direct/tury-v-murmansk-57-zayavok",
+      "checkedAt": "2026-12-30",
+      "kind": "primary"
+    },
+    "status": "ready",
+    "notes": "После периода фиктивных обращений перезапустили рекламу. На конец среза есть девять броней на 752 000 ₽, статус оплаты не указан.",
+    "observations": [
+      {
+        "start": "2026-05-04",
+        "end": "2026-06-21",
+        "spend": 276055,
+        "metrics": {
+          "leads": 57,
+          "bookings": 9
+        },
+        "tax": "unknown",
+        "notes": ""
+      }
+    ]
+  },
+  {
+    "id": "frozen-noyabrsk",
+    "companyId": "frozen-noyabrsk",
+    "title": "Регистрация в программе лояльности магазина готовой еды",
+    "niche": "Готовая еда",
+    "platform": "Авито Реклама",
+    "geo": "Ноябрьск",
+    "publishedAt": "2026-04-20",
+    "segment": "B2C",
+    "tags": [
+      "продукты",
+      "полуфабрикаты",
+      "замороженные продукты"
+    ],
+    "source": {
+      "url": "https://ze.media/cases/avito-ads-local-business-case",
+      "checkedAt": "2026-12-30",
+      "kind": "primary"
+    },
+    "status": "ready",
+    "notes": "Трафик вели на сайт производителя. Учитывали отправку формы регистрации постоянного покупателя.",
+    "observations": [
+      {
+        "start": "2026-02-10",
+        "end": "2026-02-28",
+        "spend": 4336,
+        "metrics": {
+          "registrations": 7
+        },
+        "tax": "unknown",
+        "notes": ""
+      }
+    ]
+  },
+  {
+    "id": "skating-petersburg",
+    "companyId": "skating-petersburg",
+    "title": "Набор детей в секции фигурного катания",
+    "niche": "Детские спортивные секции",
+    "platform": "Яндекс Директ",
+    "geo": "Санкт-Петербург",
+    "publishedAt": null,
+    "segment": "B2C",
+    "tags": [
+      "дети",
+      "фигурное катание",
+      "спорт",
+      "кружки",
+      "чат-лендинг"
+    ],
+    "source": {
+      "url": "https://24bylinkin.ru/cases/figurnoe-katanie-dlya-detej-spb-yandex-direct-203-konversii/",
+      "checkedAt": "2026-12-30",
+      "kind": "primary"
+    },
+    "status": "ready",
+    "notes": "Кампания сразу для десяти ледовых арен. Показаны достижения цели заявки в чат-лендинге. Фактическая запись в секцию не подтверждена.",
+    "observations": [
+      {
+        "start": "2026-08-25",
+        "end": "2026-09-26",
+        "spend": 225690,
+        "metrics": {
+          "goalConversions": 203
+        },
+        "tax": "included",
+        "notes": ""
+      }
+    ]
+  },
+  {
+    "id": "sup-oredezh",
+    "companyId": "sup-oredezh",
+    "title": "Сплавы на сапах по Оредежу",
+    "niche": "Активный отдых",
+    "platform": "Яндекс Директ",
+    "geo": "Санкт-Петербург",
+    "publishedAt": null,
+    "segment": "B2C",
+    "tags": [
+      "SUP",
+      "прогулки",
+      "Ленинградская область",
+      "сапы"
+    ],
+    "source": {
+      "url": "https://24bylinkin.ru/cases/splavy-na-sapah-spb-yandex-direct-173-konversii/",
+      "checkedAt": "2026-12-30",
+      "kind": "primary"
+    },
+    "status": "ready",
+    "notes": "Посадочная страница с описанием прогулки в Ленобласти. Включена последняя неделя сезона с подорожанием конверсии до 2289 ₽.",
+    "observations": [
+      {
+        "start": "2026-07-08",
+        "end": "2026-08-30",
+        "spend": 111137,
+        "metrics": {
+          "goalConversions": 173
+        },
+        "tax": "included",
+        "notes": ""
+      }
+    ]
+  },
+  {
+    "id": "cargo-kontekster",
+    "companyId": "cargo-kontekster",
+    "title": "Междугородние грузоперевозки",
+    "niche": "Грузоперевозки",
+    "platform": "Яндекс Директ",
+    "geo": "Россия, регион не указан",
+    "publishedAt": null,
+    "segment": null,
+    "tags": [
+      "доставка",
+      "транспортная компания",
+      "межгород",
+      "логистика"
+    ],
+    "source": {
+      "url": "https://contextera.ru/case-yandex-direct-gruzoperevozki",
+      "checkedAt": "2026-12-30",
+      "kind": "primary"
+    },
+    "status": "ready",
+    "notes": "Учтены обращения по данным коллтрекинга. Поиск дал 215 лидов, товарная кампания ещё 59.",
+    "observations": [
+      {
+        "start": "2026-06-01",
+        "end": "2026-07-31",
+        "spend": 321450,
+        "metrics": {
+          "leads": 274
+        },
+        "tax": "unknown",
+        "notes": ""
+      }
+    ]
+  },
+  {
+    "id": "transfer-caucasus",
+    "companyId": "transfer-caucasus",
+    "title": "Трансферы на курорты Северного Кавказа",
+    "niche": "Трансферы",
+    "platform": "Яндекс Директ",
+    "geo": "Северный Кавказ",
+    "publishedAt": null,
+    "segment": "B2C",
+    "tags": [
+      "такси",
+      "перевозки",
+      "трансфер",
+      "туризм"
+    ],
+    "source": {
+      "url": "https://baygolov.ru/keysy/transfer-severnyy-kavkaz/",
+      "checkedAt": "2026-12-30",
+      "kind": "primary"
+    },
+    "status": "ready",
+    "notes": "Звонки и формы с поисковой рекламы. За неполный октябрь нет точной даты окончания, в выборку вошёл только сентябрь.",
+    "observations": [
+      {
+        "start": "2026-09-01",
+        "end": "2026-09-30",
+        "spend": 73812,
+        "metrics": {
+          "goalConversions": 42
+        },
+        "tax": "unknown",
+        "notes": ""
+      }
+    ]
+  },
+  {
+    "id": "moving-izhevsk",
+    "companyId": "moving-izhevsk",
+    "title": "Переезды, грузчики и вывоз мусора",
+    "niche": "Грузоперевозки",
+    "platform": "Яндекс Директ",
+    "geo": "Ижевск",
+    "publishedAt": "2026-10-15",
+    "segment": "B2C",
+    "tags": [
+      "переезды",
+      "грузчики",
+      "вывоз мусора"
+    ],
+    "source": {
+      "url": "https://baygolov.ru/keysy/pereezdy-gruzchiki-izhevsk/",
+      "checkedAt": "2026-12-30",
+      "kind": "primary"
+    },
+    "status": "ready",
+    "notes": "Звонки по рекламе сайта, включая пропущенные. Карты учитывались отдельно.",
+    "observations": [
+      {
+        "start": "2026-09-01",
+        "end": "2026-09-30",
+        "spend": 226212,
+        "metrics": {
+          "calls": 127
+        },
+        "tax": "unknown",
+        "notes": ""
+      }
+    ]
+  },
+  {
+    "id": "buyout-apple",
+    "companyId": "buyout-apple",
+    "title": "Выкуп техники Apple и игровых консолей",
+    "niche": "Выкуп электроники",
+    "platform": "Яндекс Директ",
+    "geo": "Москва и Московская область",
+    "publishedAt": "2026-10-23",
+    "segment": "B2C",
+    "tags": [
+      "смартфоны",
+      "приставки",
+      "Apple",
+      "PS5"
+    ],
+    "source": {
+      "url": "https://baygolov.ru/keysy/vykup-apple-moskva/",
+      "checkedAt": "2026-12-30",
+      "kind": "primary"
+    },
+    "status": "ready",
+    "notes": "По отчёту на 28 октября. Среди уникальных обращений 69 заявок с сайта, 18 диалогов в мессенджерах и 29 звонков.",
+    "observations": [
+      {
+        "start": "2026-10-01",
+        "end": "2026-10-28",
+        "spend": 97299.25,
+        "metrics": {
+          "leads": 116,
+          "formLeads": 69,
+          "calls": 29
+        },
+        "tax": "excluded",
+        "vatRate": 22,
+        "vatSource": "https://yandex.ru/support/direct/ru/statistics/new-reports-wizard/settings/tax",
+        "notes": ""
+      }
+    ]
+  },
+  {
+    "id": "wash-tver",
+    "companyId": "wash-tver",
+    "title": "Автомойка и шиномонтаж",
+    "niche": "Автомойки",
+    "platform": "Яндекс Директ",
+    "geo": "Тверь",
+    "publishedAt": "2026-10-28",
+    "segment": "B2C",
+    "tags": [
+      "шиномонтаж",
+      "мойка",
+      "авто"
+    ],
+    "source": {
+      "url": "https://baygolov.ru/keysy/avtomoyka-shinomontazh-tver/",
+      "checkedAt": "2026-12-30",
+      "kind": "primary"
+    },
+    "status": "ready",
+    "notes": "Промежуточный отчёт на 28 октября. Включены только конверсии из Директа. В коллтрекинге 49 обращений из разных источников.",
+    "observations": [
+      {
+        "start": "2026-10-01",
+        "end": "2026-10-28",
+        "spend": 70000,
+        "metrics": {
+          "goalConversions": 35
+        },
+        "tax": "included",
+        "notes": ""
+      }
+    ]
+  },
+  {
+    "id": "brakes-msk",
+    "companyId": "brakes-msk",
+    "title": "Подбор и установка тормозных систем",
+    "niche": "Автосервисы",
+    "platform": "Яндекс Директ",
+    "geo": "Москва и Московская область",
+    "publishedAt": null,
+    "segment": "B2C",
+    "tags": [
+      "тюнинг",
+      "тормоза",
+      "автотюнинг"
+    ],
+    "source": {
+      "url": "https://adsflow.ru/kontekstnaya-reklama-tyuninga-tormozov-v-yandeks-direkt",
+      "checkedAt": "2026-12-30",
+      "kind": "primary"
+    },
+    "status": "ready",
+    "notes": "Кампании вели на чат-лендинг и сайт. После ручной проверки качества обращений от самой дешёвой связки отказались.",
+    "observations": [
+      {
+        "start": "2026-06-08",
+        "end": "2026-09-11",
+        "spend": null,
+        "metrics": {
+          "goalConversions": 75,
+          "publishedGoalCost": 1848
+        },
+        "tax": "included",
+        "notes": ""
+      }
+    ]
+  },
+  {
+    "id": "auto-msk-0",
+    "companyId": "auto-msk",
+    "title": "Многопрофильный автосервис в Москве",
+    "niche": "Автосервисы",
+    "platform": "Яндекс Директ",
+    "geo": "Москва",
+    "publishedAt": null,
+    "segment": "B2C",
+    "tags": [
+      "кузовной ремонт",
+      "слесарный ремонт",
+      "автомобили"
+    ],
+    "source": {
+      "url": "https://vc.ru/marketing/2912855-kak-avtoservisu-effektivno-privlekat-klientov",
+      "checkedAt": "2026-12-30",
+      "kind": "primary"
+    },
+    "status": "ready",
+    "notes": "Один сервис и один квартал. Показатели по каналам приведены раздельно. Продажи учитывались по первому заезду.",
+    "observations": [
+      {
+        "start": "2026-01-01",
+        "end": "2026-03-31",
+        "spend": 910474,
+        "metrics": {
+          "leads": 285,
+          "sales": 27
+        },
+        "tax": "unknown",
+        "notes": ""
+      }
+    ],
+    "caseGroup": "auto-msk"
+  },
+  {
+    "id": "auto-msk-1",
+    "companyId": "auto-msk",
+    "title": "Многопрофильный автосервис в Москве",
+    "niche": "Автосервисы",
+    "platform": "Яндекс Бизнес",
+    "geo": "Москва",
+    "publishedAt": null,
+    "segment": "B2C",
+    "tags": [
+      "кузовной ремонт",
+      "слесарный ремонт",
+      "автомобили",
+      "Яндекс Карты"
+    ],
+    "source": {
+      "url": "https://vc.ru/marketing/2912855-kak-avtoservisu-effektivno-privlekat-klientov",
+      "checkedAt": "2026-12-30",
+      "kind": "primary"
+    },
+    "status": "ready",
+    "notes": "Один сервис и один квартал. Показатели по каналам приведены раздельно. Продажи учитывались по первому заезду.",
+    "observations": [
+      {
+        "start": "2026-01-01",
+        "end": "2026-03-31",
+        "spend": 32066,
+        "metrics": {
+          "leads": 277,
+          "sales": 52
+        },
+        "tax": "unknown",
+        "notes": ""
+      }
+    ],
+    "caseGroup": "auto-msk"
+  },
+  {
+    "id": "auto-msk-2",
+    "companyId": "auto-msk",
+    "title": "Многопрофильный автосервис в Москве",
+    "niche": "Автосервисы",
+    "platform": "Посевы Telegram",
+    "geo": "Москва",
+    "publishedAt": null,
+    "segment": "B2C",
+    "tags": [
+      "кузовной ремонт",
+      "слесарный ремонт",
+      "автомобили"
+    ],
+    "source": {
+      "url": "https://vc.ru/marketing/2912855-kak-avtoservisu-effektivno-privlekat-klientov",
+      "checkedAt": "2026-12-30",
+      "kind": "primary"
+    },
+    "status": "ready",
+    "notes": "Один сервис и один квартал. Показатели по каналам приведены раздельно. Продажи учитывались по первому заезду.",
+    "observations": [
+      {
+        "start": "2026-01-01",
+        "end": "2026-03-31",
+        "spend": 150000,
+        "metrics": {
+          "leads": 298,
+          "sales": 19
+        },
+        "tax": "unknown",
+        "notes": ""
+      }
+    ],
+    "caseGroup": "auto-msk"
+  },
+  {
+    "id": "kaifuso-msk",
+    "companyId": "kaifuso-msk",
+    "title": "Азиатский ресторан-клуб Kaifuso",
+    "niche": "Рестораны",
+    "platform": "Яндекс Директ",
+    "geo": "Москва",
+    "publishedAt": null,
+    "segment": "B2C",
+    "tags": [
+      "банкет",
+      "ресторан",
+      "мероприятия"
+    ],
+    "source": {
+      "url": "https://seo-gravity.ru/project/kaifuso/kontekstnaya-reklama/",
+      "checkedAt": "2026-12-30",
+      "kind": "primary"
+    },
+    "status": "ready",
+    "notes": "Раздельные кампании на ужины, вечеринки и банкеты. Данные об оплатах и квалификации приведены за сентябрь.",
+    "observations": [
+      {
+        "start": "2026-07-01",
+        "end": "2026-07-31",
+        "spend": 4238.63,
+        "metrics": {
+          "leads": 1,
+          "revenue": 0
+        },
+        "tax": "unknown",
+        "notes": ""
+      },
+      {
+        "start": "2026-08-01",
+        "end": "2026-08-31",
+        "spend": 89579.42,
+        "metrics": {
+          "leads": 11,
+          "revenue": 78640
+        },
+        "tax": "unknown",
+        "notes": ""
+      },
+      {
+        "start": "2026-09-01",
+        "end": "2026-09-30",
+        "spend": 66137.95,
+        "metrics": {
+          "leads": 16,
+          "revenue": 104380,
+          "qualified": 11,
+          "sales": 4,
+          "newCustomers": 3
+        },
+        "tax": "unknown",
+        "notes": ""
+      },
+      {
+        "start": "2026-10-01",
+        "end": "2026-10-31",
+        "spend": 75509.64,
+        "metrics": {
+          "leads": 16,
+          "revenue": 101920
+        },
+        "tax": "unknown",
+        "notes": ""
+      }
+    ]
+  },
+  {
+    "id": "brasserie-msk",
+    "companyId": "brasserie-msk",
+    "title": "Французский ресторан в центре Москвы",
+    "niche": "Рестораны",
+    "platform": "Яндекс Директ",
+    "geo": "Москва",
+    "publishedAt": null,
+    "segment": "B2C",
+    "tags": [
+      "банкет",
+      "ресторан",
+      "брассери",
+      "Кузнецкий Мост"
+    ],
+    "source": {
+      "url": "https://seo-gravity.ru/project/brasserie-most/kontekstnaya-reklama/",
+      "checkedAt": "2026-12-30",
+      "kind": "primary"
+    },
+    "status": "ready",
+    "notes": "На старте использовали поиск по бренду и кухне. В сентябре добавили РСЯ. В этом месяце бронирований с рекламы не было.",
+    "observations": [
+      {
+        "start": "2026-05-01",
+        "end": "2026-05-31",
+        "spend": 71150.87,
+        "metrics": {
+          "leads": 6,
+          "revenue": 48760
+        },
+        "tax": "unknown",
+        "notes": ""
+      },
+      {
+        "start": "2026-06-01",
+        "end": "2026-06-30",
+        "spend": 88545.54,
+        "metrics": {
+          "leads": 7,
+          "revenue": 51340
+        },
+        "tax": "unknown",
+        "notes": ""
+      },
+      {
+        "start": "2026-07-01",
+        "end": "2026-07-31",
+        "spend": 100530.39,
+        "metrics": {
+          "leads": 6,
+          "revenue": 47910
+        },
+        "tax": "unknown",
+        "notes": ""
+      },
+      {
+        "start": "2026-08-01",
+        "end": "2026-08-31",
+        "spend": 33638.75,
+        "metrics": {
+          "leads": 1,
+          "revenue": 0
+        },
+        "tax": "unknown",
+        "notes": ""
+      },
+      {
+        "start": "2026-09-01",
+        "end": "2026-09-30",
+        "spend": 28212.88,
+        "metrics": {
+          "leads": 0,
+          "revenue": 0
+        },
+        "tax": "unknown",
+        "notes": ""
+      },
+      {
+        "start": "2026-10-01",
+        "end": "2026-10-31",
+        "spend": 43653.66,
+        "metrics": {
+          "leads": 7,
+          "revenue": 53280,
+          "qualified": 5,
+          "sales": 2,
+          "newCustomers": 2
+        },
+        "tax": "unknown",
+        "notes": ""
+      }
+    ]
+  },
+  {
+    "id": "zhukovka-rest",
+    "companyId": "zhukovka-rest",
+    "title": "Загородный ресторан в Жуковке",
+    "niche": "Рестораны",
+    "platform": "Яндекс Директ",
+    "geo": "Жуковка, Московская область",
+    "publishedAt": null,
+    "segment": "B2C",
+    "tags": [
+      "банкеты",
+      "ресторан",
+      "Подмосковные вечера"
+    ],
+    "source": {
+      "url": "https://seo-gravity.ru/project/podmoskovnye-vechera/kontekstnaya-reklama/",
+      "checkedAt": "2026-12-30",
+      "kind": "primary"
+    },
+    "status": "ready",
+    "notes": "Заявки на бронирование столика и расчёт банкета. Звонки считали отдельно. В декабре основной акцент перенесли на расчёт стоимости.",
+    "observations": [
+      {
+        "start": "2025-07-01",
+        "end": "2025-07-31",
+        "spend": 145210,
+        "metrics": {
+          "leads": 23,
+          "revenue": 392800
+        },
+        "tax": "excluded",
+        "vatRate": 20,
+        "vatSource": "https://yandex.ru/support/direct/ru/payments/faq",
+        "notes": ""
+      },
+      {
+        "start": "2025-08-01",
+        "end": "2025-08-31",
+        "spend": 155420,
+        "metrics": {
+          "leads": 26,
+          "revenue": 468300
+        },
+        "tax": "excluded",
+        "vatRate": 20,
+        "vatSource": "https://yandex.ru/support/direct/ru/payments/faq",
+        "notes": ""
+      },
+      {
+        "start": "2025-09-01",
+        "end": "2025-09-30",
+        "spend": 163930,
+        "metrics": {
+          "leads": 28,
+          "revenue": 551900
+        },
+        "tax": "excluded",
+        "vatRate": 20,
+        "vatSource": "https://yandex.ru/support/direct/ru/payments/faq",
+        "notes": ""
+      },
+      {
+        "start": "2025-10-01",
+        "end": "2025-10-31",
+        "spend": 177680,
+        "metrics": {
+          "leads": 32,
+          "revenue": 643200
+        },
+        "tax": "excluded",
+        "vatRate": 20,
+        "vatSource": "https://yandex.ru/support/direct/ru/payments/faq",
+        "notes": ""
+      },
+      {
+        "start": "2025-11-01",
+        "end": "2025-11-30",
+        "spend": 191310,
+        "metrics": {
+          "leads": 37,
+          "revenue": 812600
+        },
+        "tax": "excluded",
+        "vatRate": 20,
+        "vatSource": "https://yandex.ru/support/direct/ru/payments/faq",
+        "notes": ""
+      },
+      {
+        "start": "2025-12-01",
+        "end": "2025-12-31",
+        "spend": 206590,
+        "metrics": {
+          "leads": 44,
+          "revenue": 1046700,
+          "qualified": 33,
+          "sales": 12,
+          "newCustomers": 11
+        },
+        "tax": "excluded",
+        "vatRate": 20,
+        "vatSource": "https://yandex.ru/support/direct/ru/payments/faq",
+        "notes": ""
+      }
+    ]
+  },
+  {
+    "id": "billiards-msk",
+    "companyId": "billiards-msk",
+    "title": "Клуб русского бильярда",
+    "niche": "Бильярдные клубы",
+    "platform": "Яндекс Директ",
+    "geo": "Москва",
+    "publishedAt": null,
+    "segment": "B2C",
+    "tags": [
+      "бильярд",
+      "турнир",
+      "досуг"
+    ],
+    "source": {
+      "url": "https://seo-gravity.ru/project/dom-russkogo-bilyarda/kontekstnaya-reklama/",
+      "checkedAt": "2026-12-30",
+      "kind": "primary"
+    },
+    "status": "ready",
+    "notes": "Продвигали игру, турниры и ужины. Учтены заявки на бронь и звонки. Воронка до оплаты дана за июнь.",
+    "observations": [
+      {
+        "start": "2025-09-01",
+        "end": "2025-09-30",
+        "spend": 22963,
+        "metrics": {
+          "leads": 6,
+          "revenue": 19280
+        },
+        "tax": "unknown",
+        "notes": ""
+      },
+      {
+        "start": "2025-10-01",
+        "end": "2025-10-31",
+        "spend": 121482,
+        "metrics": {
+          "leads": 37,
+          "revenue": 108740
+        },
+        "tax": "unknown",
+        "notes": ""
+      },
+      {
+        "start": "2025-11-01",
+        "end": "2025-11-30",
+        "spend": 146271,
+        "metrics": {
+          "leads": 51,
+          "revenue": 162380
+        },
+        "tax": "unknown",
+        "notes": ""
+      },
+      {
+        "start": "2025-12-01",
+        "end": "2025-12-31",
+        "spend": 104736,
+        "metrics": {
+          "leads": 43,
+          "revenue": 231560
+        },
+        "tax": "unknown",
+        "notes": ""
+      },
+      {
+        "start": "2026-01-01",
+        "end": "2026-01-31",
+        "spend": 72918,
+        "metrics": {
+          "leads": 27,
+          "revenue": 86920
+        },
+        "tax": "unknown",
+        "notes": ""
+      },
+      {
+        "start": "2026-02-01",
+        "end": "2026-02-28",
+        "spend": 66340,
+        "metrics": {
+          "leads": 26,
+          "revenue": 79150
+        },
+        "tax": "unknown",
+        "notes": ""
+      },
+      {
+        "start": "2026-03-01",
+        "end": "2026-03-31",
+        "spend": 64915,
+        "metrics": {
+          "leads": 27,
+          "revenue": 91340
+        },
+        "tax": "unknown",
+        "notes": ""
+      },
+      {
+        "start": "2026-04-01",
+        "end": "2026-04-30",
+        "spend": 49802,
+        "metrics": {
+          "leads": 22,
+          "revenue": 68270
+        },
+        "tax": "unknown",
+        "notes": ""
+      },
+      {
+        "start": "2026-05-01",
+        "end": "2026-05-31",
+        "spend": 33117,
+        "metrics": {
+          "leads": 15,
+          "revenue": 47810
+        },
+        "tax": "unknown",
+        "notes": ""
+      },
+      {
+        "start": "2026-06-01",
+        "end": "2026-06-30",
+        "spend": 26409,
+        "metrics": {
+          "leads": 12,
+          "revenue": 44960,
+          "qualified": 9,
+          "sales": 4,
+          "newCustomers": 3
+        },
+        "tax": "unknown",
+        "notes": ""
+      }
+    ]
+  },
+  {
+    "id": "friendly-inn",
+    "companyId": "friendly-inn",
+    "title": "Сеть бутик-отелей в центре Москвы",
+    "niche": "Отели и базы отдыха",
+    "platform": "Яндекс Директ",
+    "geo": "Москва",
+    "publishedAt": null,
+    "segment": "B2C",
+    "tags": [
+      "отель",
+      "гостиница",
+      "туризм",
+      "Friendly Inn"
+    ],
+    "source": {
+      "url": "https://seo-gravity.ru/project/friendly-inn/kontekstnaya-reklama/",
+      "checkedAt": "2026-12-30",
+      "kind": "primary"
+    },
+    "status": "ready",
+    "notes": "Кампании по брендам трёх отелей. В выборку входит только июль, предыдущие месяцы выходят за границы 18 месяцев.",
+    "observations": [
+      {
+        "start": "2025-07-01",
+        "end": "2025-07-31",
+        "spend": 134962,
+        "metrics": {
+          "leads": 69,
+          "revenue": 332430,
+          "qualified": 52,
+          "sales": 21,
+          "newCustomers": 19
+        },
+        "tax": "excluded",
+        "vatRate": 20,
+        "vatSource": "https://yandex.ru/support/direct/ru/payments/faq",
+        "notes": ""
+      }
+    ]
+  },
+  {
+    "id": "premier-cars",
+    "companyId": "premier-cars",
+    "title": "Прокат премиальных авто с водителем и без",
+    "niche": "Прокат автомобилей",
+    "platform": "Яндекс Директ",
+    "geo": "Москва",
+    "publishedAt": null,
+    "segment": "B2C",
+    "tags": [
+      "аренда автомобилей",
+      "свадьба",
+      "трансфер",
+      "Premier Cars"
+    ],
+    "source": {
+      "url": "https://seo-gravity.ru/project/premier-cars/kontekstnaya-reklama/",
+      "checkedAt": "2026-12-30",
+      "kind": "primary"
+    },
+    "status": "ready",
+    "notes": "Раздельные кампании по классам машин и поводам аренды. Подробная воронка оплат дана за июнь.",
+    "observations": [
+      {
+        "start": "2025-07-01",
+        "end": "2025-07-31",
+        "spend": 511952,
+        "metrics": {
+          "leads": 89,
+          "revenue": 907940
+        },
+        "tax": "excluded",
+        "vatRate": 20,
+        "vatSource": "https://yandex.ru/support/direct/ru/payments/faq",
+        "notes": ""
+      },
+      {
+        "start": "2025-08-01",
+        "end": "2025-08-31",
+        "spend": 669060,
+        "metrics": {
+          "leads": 131,
+          "revenue": 1390950
+        },
+        "tax": "excluded",
+        "vatRate": 20,
+        "vatSource": "https://yandex.ru/support/direct/ru/payments/faq",
+        "notes": ""
+      },
+      {
+        "start": "2025-09-01",
+        "end": "2025-09-30",
+        "spend": 701720,
+        "metrics": {
+          "leads": 146,
+          "revenue": 1549930
+        },
+        "tax": "excluded",
+        "vatRate": 20,
+        "vatSource": "https://yandex.ru/support/direct/ru/payments/faq",
+        "notes": ""
+      },
+      {
+        "start": "2025-10-01",
+        "end": "2025-10-31",
+        "spend": 649064,
+        "metrics": {
+          "leads": 139,
+          "revenue": 1426600
+        },
+        "tax": "excluded",
+        "vatRate": 20,
+        "vatSource": "https://yandex.ru/support/direct/ru/payments/faq",
+        "notes": ""
+      },
+      {
+        "start": "2025-11-01",
+        "end": "2025-11-30",
+        "spend": 427035,
+        "metrics": {
+          "leads": 92,
+          "revenue": 916320
+        },
+        "tax": "excluded",
+        "vatRate": 20,
+        "vatSource": "https://yandex.ru/support/direct/ru/payments/faq",
+        "notes": ""
+      },
+      {
+        "start": "2025-12-01",
+        "end": "2025-12-31",
+        "spend": 292193,
+        "metrics": {
+          "leads": 66,
+          "revenue": 758540
+        },
+        "tax": "excluded",
+        "vatRate": 20,
+        "vatSource": "https://yandex.ru/support/direct/ru/payments/faq",
+        "notes": ""
+      },
+      {
+        "start": "2026-01-01",
+        "end": "2026-01-31",
+        "spend": 223146,
+        "metrics": {
+          "leads": 52,
+          "revenue": 521950
+        },
+        "tax": "excluded",
+        "vatRate": 22,
+        "vatSource": "https://yandex.ru/support/direct/ru/statistics/new-reports-wizard/settings/tax",
+        "notes": ""
+      },
+      {
+        "start": "2026-02-01",
+        "end": "2026-02-28",
+        "spend": 240590,
+        "metrics": {
+          "leads": 57,
+          "revenue": 584220
+        },
+        "tax": "excluded",
+        "vatRate": 22,
+        "vatSource": "https://yandex.ru/support/direct/ru/statistics/new-reports-wizard/settings/tax",
+        "notes": ""
+      },
+      {
+        "start": "2026-03-01",
+        "end": "2026-03-31",
+        "spend": 275022,
+        "metrics": {
+          "leads": 65,
+          "revenue": 695640
+        },
+        "tax": "excluded",
+        "vatRate": 22,
+        "vatSource": "https://yandex.ru/support/direct/ru/statistics/new-reports-wizard/settings/tax",
+        "notes": ""
+      },
+      {
+        "start": "2026-04-01",
+        "end": "2026-04-30",
+        "spend": 304212,
+        "metrics": {
+          "leads": 71,
+          "revenue": 748080
+        },
+        "tax": "excluded",
+        "vatRate": 22,
+        "vatSource": "https://yandex.ru/support/direct/ru/statistics/new-reports-wizard/settings/tax",
+        "notes": ""
+      },
+      {
+        "start": "2026-05-01",
+        "end": "2026-05-31",
+        "spend": 349582,
+        "metrics": {
+          "leads": 80,
+          "revenue": 847600
+        },
+        "tax": "excluded",
+        "vatRate": 22,
+        "vatSource": "https://yandex.ru/support/direct/ru/statistics/new-reports-wizard/settings/tax",
+        "notes": ""
+      },
+      {
+        "start": "2026-06-01",
+        "end": "2026-06-30",
+        "spend": 359424,
+        "metrics": {
+          "leads": 82,
+          "revenue": 904470,
+          "qualified": 57,
+          "sales": 21,
+          "newCustomers": 17
+        },
+        "tax": "excluded",
+        "vatRate": 22,
+        "vatSource": "https://yandex.ru/support/direct/ru/statistics/new-reports-wizard/settings/tax",
+        "notes": ""
+      }
+    ]
+  },
+  {
+    "id": "assunta-msk",
+    "companyId": "assunta-msk",
+    "title": "Премиальный рыбный ресторан",
+    "niche": "Рестораны",
+    "platform": "Яндекс Директ",
+    "geo": "Москва",
+    "publishedAt": null,
+    "segment": "B2C",
+    "tags": [
+      "рыбный ресторан",
+      "Ассунта Мадре",
+      "ужины",
+      "морепродукты"
+    ],
+    "source": {
+      "url": "https://seo-gravity.ru/project/assunta-madre/kontekstnaya-reklama/",
+      "checkedAt": "2026-12-30",
+      "kind": "primary"
+    },
+    "status": "ready",
+    "notes": "Реклама по центру Москвы, отдельные группы под бренд и кухню. В заявках учитывались бронирования и звонки.",
+    "observations": [
+      {
+        "start": "2026-01-01",
+        "end": "2026-10-31",
+        "spend": 684416,
+        "metrics": {
+          "leads": 42,
+          "qualified": 30,
+          "sales": 12,
+          "newCustomers": 6
+        },
+        "tax": "unknown",
+        "notes": ""
+      }
+    ]
+  },
+  {
+    "id": "temu-msk",
+    "companyId": "temu-msk",
+    "title": "Панорамный ресторан и банкетный зал",
+    "niche": "Рестораны",
+    "platform": "Яндекс Директ",
+    "geo": "Москва",
+    "publishedAt": null,
+    "segment": "B2C",
+    "tags": [
+      "ТЭМУ",
+      "банкеты",
+      "свадьбы",
+      "фуршет",
+      "корпоративы"
+    ],
+    "source": {
+      "url": "https://seo-gravity.ru/project/temu/kontekstnaya-reklama/",
+      "checkedAt": "2026-12-30",
+      "kind": "primary"
+    },
+    "status": "ready",
+    "notes": "Бронь столика и заявка на мероприятие. Звонки считали отдельно. Три мероприятия с предоплатой.",
+    "observations": [
+      {
+        "start": "2026-10-20",
+        "end": "2026-11-15",
+        "spend": 71016,
+        "metrics": {
+          "leads": 14,
+          "qualified": 11,
+          "sales": 3,
+          "revenue": 506500
+        },
+        "tax": "excluded",
+        "vatRate": 22,
+        "vatSource": "https://yandex.ru/support/direct/ru/statistics/new-reports-wizard/settings/tax",
+        "notes": ""
+      }
+    ]
+  },
+  {
+    "id": "own-trade-in",
+    "companyId": "own-trade-in",
+    "title": "Обмен старых квартир на новостройки",
+    "niche": "Агентства недвижимости",
+    "platform": "Яндекс Директ",
+    "geo": "Екатеринбург",
+    "publishedAt": "2025-05-12",
+    "segment": "B2C",
+    "tags": [
+      "трейд-ин",
+      "trade-in",
+      "квартиры",
+      "риелтор",
+      "обмен квартир"
+    ],
+    "source": {
+      "kind": "own",
+      "url": "https://naklikay.ru/cases/real-estate-agency-trade-in-yandex-direct/",
+      "checkedAt": "2026-12-31"
+    },
+    "status": "ready",
+    "notes": "Отдельная страница и квиз. Взята только июльская цена. Общий расход и число заявок за май и июль не распределялись.",
+    "observations": [
+      {
+        "start": "2025-07-01",
+        "end": "2025-07-31",
+        "spend": null,
+        "metrics": {
+          "publishedCpl": 1709
+        },
+        "tax": "included",
+        "notes": ""
+      }
+    ]
+  },
+  {
+    "id": "visa-two-cities",
+    "companyId": "visa-two-cities",
+    "title": "Оформление виз в Москве и Петербурге",
+    "niche": "Визовые центры",
+    "platform": "Яндекс Директ",
+    "geo": "Москва, Санкт-Петербург и области",
+    "publishedAt": null,
+    "segment": "B2C",
+    "tags": [
+      "визы",
+      "шенген",
+      "туризм",
+      "визовый центр"
+    ],
+    "source": {
+      "url": "https://kirill-gushchin.ru/cases/vizy-msk-spb/",
+      "checkedAt": "2026-12-30",
+      "kind": "primary"
+    },
+    "status": "ready",
+    "notes": "После перераспределения бюджета между поиском и РСЯ. Автор даёт цену по трём целям Метрики за шесть месяцев, без точного числа заявок.",
+    "observations": [
+      {
+        "start": "2026-02-01",
+        "end": "2026-07-31",
+        "spend": 2427390,
+        "metrics": {
+          "publishedCpl": 1604
+        },
+        "tax": "included",
+        "notes": ""
+      }
+    ]
+  },
+  {
+    "id": "curtains-south",
+    "companyId": "curtains-south",
+    "title": "Римские и рулонные шторы на заказ",
+    "niche": "Шторы и текстиль",
+    "platform": "Яндекс Директ",
+    "geo": "Юг России",
+    "publishedAt": null,
+    "segment": "B2C",
+    "tags": [
+      "шторы",
+      "жалюзи",
+      "Краснодар",
+      "Ростов-на-Дону",
+      "Сочи",
+      "Анапа",
+      "Геленджик",
+      "Новороссийск"
+    ],
+    "source": {
+      "url": "https://kirill-gushchin.ru/cases/shtory-yug/",
+      "checkedAt": "2026-12-30",
+      "kind": "primary"
+    },
+    "status": "ready",
+    "notes": "Заявки из форм, квиза и коллтрекинга. Квалификация и предоплаты из CRM. Во втором срезе автор указывает доход клиента за период.",
+    "observations": [
+      {
+        "start": "2025-12-01",
+        "end": "2025-12-31",
+        "spend": 49697,
+        "metrics": {
+          "leads": 21
+        },
+        "tax": "included",
+        "notes": ""
+      },
+      {
+        "start": "2026-06-15",
+        "end": "2026-07-14",
+        "spend": 256119,
+        "metrics": {
+          "leads": 90,
+          "qualified": 64,
+          "prepayments": 34,
+          "revenue": 1031748
+        },
+        "tax": "included",
+        "notes": ""
+      }
+    ]
+  },
+  {
+    "id": "caviar-online",
+    "companyId": "caviar-online",
+    "title": "Интернет-магазин красной икры",
+    "niche": "Рыба и морепродукты",
+    "platform": "Яндекс Директ",
+    "geo": "Россия, регион не указан",
+    "publishedAt": "2026-10-22",
+    "segment": null,
+    "tags": [
+      "продукты",
+      "икра",
+      "опт",
+      "интернет-магазин"
+    ],
+    "source": {
+      "url": "https://leadstream.marketing/cases/krasnaya-ikra-yandex-direct",
+      "checkedAt": "2026-12-30",
+      "kind": "primary"
+    },
+    "status": "ready",
+    "notes": "Сезонная реклама, шесть направлений. Указана выручка из рекламной статистики. Число целевых действий не равно числу оплат.",
+    "observations": [
+      {
+        "start": "2025-10-20",
+        "end": "2026-02-15",
+        "spend": 1537072,
+        "metrics": {
+          "revenue": 11795700,
+          "goalConversions": 1114,
+          "publishedDrr": 13.03
+        },
+        "tax": "included",
+        "notes": ""
+      }
+    ]
+  },
+  {
+    "id": "events-vk",
+    "companyId": "events-vk",
+    "title": "Вызов Деда Мороза на дом",
+    "niche": "Организация праздников",
+    "platform": "VK Реклама",
+    "geo": "Тюмень и Курган",
+    "publishedAt": "2026-01-07",
+    "segment": "B2C",
+    "tags": [
+      "Новый год",
+      "детские праздники",
+      "аниматоры"
+    ],
+    "source": {
+      "url": "https://aidakatya.ru/kejsy/ded-moroz-120-zayavok/",
+      "checkedAt": "2026-12-30",
+      "kind": "primary"
+    },
+    "status": "ready",
+    "notes": "Лид-формы и сообщения. Автор указывает, что половину бюджета покрыли бонусы VK. Стоимость в карточке рассчитана по полному расходу кабинета.",
+    "observations": [
+      {
+        "start": "2025-11-29",
+        "end": "2025-12-29",
+        "spend": 58128,
+        "metrics": {
+          "leads": 120
+        },
+        "tax": "unknown",
+        "notes": ""
+      }
+    ]
+  },
+  {
+    "id": "kids-wholesale",
+    "companyId": "kids-wholesale",
+    "title": "Оптовые продажи детских товаров",
+    "niche": "Детские товары",
+    "platform": "VK Реклама",
+    "geo": "Вся Россия",
+    "publishedAt": null,
+    "segment": "B2B",
+    "tags": [
+      "детские товары",
+      "производство",
+      "опт",
+      "магазины"
+    ],
+    "source": {
+      "url": "https://mishkadigital.ru/kejs-vk-ads-b2b-lidy-opt-proizvodstvo",
+      "checkedAt": "2026-12-30",
+      "kind": "primary"
+    },
+    "status": "ready",
+    "notes": "Трафик для оптового отдела продаж. В рекламе выделяли аудиторию предпринимателей и торговых сетей.",
+    "observations": [
+      {
+        "start": "2025-12-01",
+        "end": "2026-01-31",
+        "spend": 62992,
+        "metrics": {
+          "leads": 224
+        },
+        "tax": "unknown",
+        "notes": ""
+      }
+    ]
+  },
+  {
+    "id": "aqua-chelyabinsk",
+    "companyId": "aqua-chelyabinsk",
+    "title": "Выездная химчистка мебели",
+    "niche": "Химчистка",
+    "platform": "VK Реклама",
+    "geo": "Челябинск",
+    "publishedAt": "2026-05-23",
+    "segment": "B2C",
+    "tags": [
+      "клининг",
+      "мебель",
+      "диваны",
+      "матрасы"
+    ],
+    "source": {
+      "url": "https://targetolog-selivanov.ru/cases/aquafresh",
+      "checkedAt": "2026-12-30",
+      "kind": "primary"
+    },
+    "status": "ready",
+    "notes": "Бюджет разделён на сообщения и подписки. Шесть кампаний с расходом 5516 ₽ не дали сообщений.",
+    "observations": [
+      {
+        "start": "2026-05-09",
+        "end": "2026-05-23",
+        "spend": 19443,
+        "metrics": {
+          "messages": 7
+        },
+        "tax": "unknown",
+        "notes": "Сообщения в сообщество"
+      },
+      {
+        "start": "2026-05-09",
+        "end": "2026-05-23",
+        "spend": 3023,
+        "metrics": {
+          "subscriptions": 9
+        },
+        "tax": "unknown",
+        "notes": "Подписки на сообщество"
+      }
+    ]
+  },
+  {
+    "id": "ultima-chelyabinsk",
+    "companyId": "ultima-chelyabinsk",
+    "title": "Сообщество местного автосервиса",
+    "niche": "Автосервисы",
+    "platform": "VK Реклама",
+    "geo": "Челябинск",
+    "publishedAt": "2026-03-31",
+    "segment": "B2C",
+    "tags": [
+      "автосервис",
+      "авто",
+      "ремонт",
+      "подписчики"
+    ],
+    "source": {
+      "url": "https://targetolog-selivanov.ru/cases/ultima",
+      "checkedAt": "2026-12-30",
+      "kind": "primary"
+    },
+    "status": "ready",
+    "notes": "Раздельные кампании на подписки и сообщения. Расходы взяты из разбивки по целям. Итог в тексте отличается от суммы частей на 1 ₽.",
+    "observations": [
+      {
+        "start": "2025-10-31",
+        "end": "2025-12-31",
+        "spend": 19230,
+        "metrics": {
+          "subscriptions": 521
+        },
+        "tax": "unknown",
+        "notes": "Подписки на сообщество"
+      },
+      {
+        "start": "2025-10-31",
+        "end": "2025-12-31",
+        "spend": 21399,
+        "metrics": {
+          "messages": 14
+        },
+        "tax": "unknown",
+        "notes": "Сообщения в сообщество"
+      }
+    ]
+  },
+  {
+    "id": "webinars-entrepreneurs",
+    "companyId": "webinars-entrepreneurs",
+    "title": "Вебинары для владельцев бизнеса",
+    "niche": "Инфобизнес",
+    "platform": "Яндекс Директ",
+    "geo": "Россия, регион не указан",
+    "publishedAt": null,
+    "segment": "B2B",
+    "tags": [
+      "курсы",
+      "образование",
+      "онлайн-школа",
+      "вебинар",
+      "предприниматели",
+      "бизнес-обучение"
+    ],
+    "source": {
+      "url": "https://nutex-digital.ru/cases/vebinary-dlya-predprinimateley-34/",
+      "checkedAt": "2026-12-30",
+      "kind": "primary"
+    },
+    "status": "ready",
+    "notes": "Регистрация на бесплатный вебинар. Из 171 заявки 72 принадлежали новым лидам в CRM. После старта в Москве и Петербурге географию изменили.",
+    "observations": [
+      {
+        "start": "2026-07-01",
+        "end": "2026-07-31",
+        "spend": 136213,
+        "metrics": {
+          "leads": 171,
+          "newLeads": 72
+        },
+        "tax": "included",
+        "notes": ""
+      }
+    ]
+  },
+  {
+    "id": "psy-vk",
+    "companyId": "psy-vk",
+    "title": "Онлайн-институт практической психологии",
+    "niche": "Инфобизнес",
+    "platform": "VK Реклама",
+    "geo": "Россия, регион не указан",
+    "publishedAt": null,
+    "segment": "B2C",
+    "tags": [
+      "курсы",
+      "обучение",
+      "психология",
+      "вебинары",
+      "онлайн-школы",
+      "онлайн-курсы"
+    ],
+    "source": {
+      "url": "https://nutex-digital.ru/cases/obuchenie-psihologov-32/",
+      "checkedAt": "2026-12-30",
+      "kind": "primary"
+    },
+    "status": "ready",
+    "notes": "Подписки на группу, затем обращения по обучению, клубу и консультациям. Общий расход около 358 000 ₽ с НДС. Автор приводит обе цены для одной воронки, расход не дублируется.",
+    "observations": [
+      {
+        "start": "2026-04-01",
+        "end": "2026-07-31",
+        "spend": null,
+        "metrics": {
+          "leads": 227,
+          "publishedCpl": 1577,
+          "subscriptions": 1665,
+          "publishedSubscriptionCost": 215,
+          "registrations": 54
+        },
+        "tax": "included",
+        "notes": ""
+      }
+    ]
+  },
+  {
+    "id": "avito-construction",
+    "companyId": "avito-construction",
+    "title": "Продажа ЖБИ, кирпича и газоблоков",
+    "niche": "Стройматериалы",
+    "platform": "Авито продвижение объявлений",
+    "geo": "Москва и Московская область",
+    "publishedAt": null,
+    "segment": null,
+    "tags": [
+      "строительные материалы",
+      "газобетон",
+      "кирпич",
+      "стройка",
+      "плиты",
+      "газоблоки"
+    ],
+    "source": {
+      "url": "https://nutex-digital.ru/cases/stroymaterialy-i-zhbi-36/",
+      "checkedAt": "2026-12-30",
+      "kind": "primary"
+    },
+    "status": "ready",
+    "notes": "Объявления в каталоге Авито. После остановки продвижения позиции восстанавливали около месяца. В статистике весь период с простоями.",
+    "observations": [
+      {
+        "start": "2026-04-29",
+        "end": "2026-11-22",
+        "spend": 277775,
+        "metrics": {
+          "leads": 381
+        },
+        "tax": "included",
+        "notes": ""
+      }
+    ]
+  },
+  {
+    "id": "laser-moscow",
+    "companyId": "laser-moscow",
+    "title": "Два филиала студии лазерной эпиляции",
+    "niche": "Лазерная эпиляция",
+    "platform": "Яндекс Директ",
+    "geo": "Москва",
+    "publishedAt": null,
+    "segment": "B2C",
+    "tags": [
+      "косметология",
+      "бьюти",
+      "салон красоты",
+      "эпиляция"
+    ],
+    "source": {
+      "url": "https://nutex-digital.ru/cases/lazernaya-epilyaciya-31/",
+      "checkedAt": "2026-12-30",
+      "kind": "primary"
+    },
+    "status": "ready",
+    "notes": "Данные Мастера кампаний и РСЯ за весь период на скриншоте. Цену лучшего месяца отдельно не учитываю.",
+    "observations": [
+      {
+        "start": "2026-06-22",
+        "end": "2026-07-31",
+        "spend": 225189,
+        "metrics": {
+          "goalConversions": 106
+        },
+        "tax": "unknown",
+        "notes": ""
+      }
+    ]
+  },
+  {
+    "id": "repairs-east",
+    "companyId": "repairs-east",
+    "title": "Выездной ремонт компьютеров и телевизоров",
+    "niche": "Ремонт электроники",
+    "platform": "Яндекс Директ",
+    "geo": "Дальний Восток",
+    "publishedAt": null,
+    "segment": "B2C",
+    "tags": [
+      "Хабаровск",
+      "Владивосток",
+      "Комсомольск-на-Амуре",
+      "телевизоры",
+      "компьютеры"
+    ],
+    "source": {
+      "url": "https://marketingbezpontov.ru/cases/remont-pk-tv-dalniy-vostok-yandex-direct/",
+      "checkedAt": "2026-12-30",
+      "kind": "primary"
+    },
+    "status": "ready",
+    "notes": "По данным Метрики, коллтрекинга и таблицы заявок. Автор округлил расход до 373 000 ₽ с НДС, поэтому в расчёт цены он не включён.",
+    "observations": [
+      {
+        "start": "2025-10-01",
+        "end": "2025-10-31",
+        "spend": null,
+        "metrics": {
+          "leads": 139
+        },
+        "tax": "included",
+        "notes": ""
+      }
+    ]
+  },
+  {
+    "id": "box74-vk",
+    "companyId": "box74-vk",
+    "title": "Автосервис BOX74",
+    "niche": "Автосервисы",
+    "platform": "VK Реклама",
+    "geo": "Челябинск",
+    "publishedAt": "2026-01-31",
+    "segment": "B2C",
+    "tags": [
+      "ремонт автомобилей",
+      "автосервис",
+      "авто",
+      "VK"
+    ],
+    "source": {
+      "url": "https://targetolog-selivanov.ru/cases/box74",
+      "checkedAt": "2026-12-30",
+      "kind": "primary"
+    },
+    "status": "ready",
+    "notes": "Совокупный бюджет двух целей 37 202 ₽. В сообщениях 32 обращения. На 252 подписки потратили около 9469 ₽. Точная разбивка расходов не указана.",
+    "observations": [
+      {
+        "start": "2025-11-06",
+        "end": "2026-01-31",
+        "spend": null,
+        "metrics": {
+          "messages": 32,
+          "subscriptions": 252
+        },
+        "tax": "unknown",
+        "notes": ""
+      }
+    ]
+  },
+  {
+    "id": "cosmo-leadforms",
+    "companyId": "cosmo-leadforms",
+    "title": "Лид-формы на косметологические процедуры",
+    "niche": "Косметология",
+    "platform": "VK Реклама",
+    "geo": null,
+    "publishedAt": "2026-02-03",
+    "segment": "B2C",
+    "tags": [
+      "красота",
+      "салон красоты",
+      "косметолог"
+    ],
+    "source": {
+      "url": "https://aidakatya.ru/kejsy/kosmetologiya-86-zayavok-po-246/",
+      "checkedAt": "2026-12-30",
+      "kind": "primary"
+    },
+    "status": "review",
+    "notes": "Указан город-миллионник без страны, требуется подтвердить географию.",
+    "observations": [
+      {
+        "start": "2026-01-01",
+        "end": "2026-01-31",
+        "spend": 21127,
+        "metrics": {
+          "leads": 86
+        },
+        "tax": "unknown",
+        "notes": ""
+      }
+    ]
+  },
+  {
+    "id": "village-video",
+    "companyId": "village-video",
+    "title": "Коттеджный посёлок, продвижение с помощью видео",
+    "niche": "Коттеджные посёлки",
+    "platform": "VK Реклама",
+    "geo": null,
+    "publishedAt": "2026-06-29",
+    "segment": "B2C",
+    "tags": [
+      "недвижимость",
+      "дома",
+      "ИЖС"
+    ],
+    "source": {
+      "url": "https://aidakatya.ru/kejsy/kottedzhnyj-poselok-338-zayavok-po-501/",
+      "checkedAt": "2026-12-30",
+      "kind": "primary"
+    },
+    "status": "review",
+    "notes": "Известен тип города, требуется подтвердить страну показов. Запуск 14 февраля, окно отчёта с 1 февраля.",
+    "observations": [
+      {
+        "start": "2026-02-14",
+        "end": "2026-06-28",
+        "spend": 169402,
+        "metrics": {
+          "leads": 338
+        },
+        "tax": "unknown",
+        "notes": ""
+      }
+    ]
+  },
+  {
+    "id": "townhouses-vk",
+    "companyId": "townhouses-vk",
+    "title": "Посёлок таунхаусов",
+    "niche": "Коттеджные посёлки",
+    "platform": "VK Реклама",
+    "geo": null,
+    "publishedAt": null,
+    "segment": "B2C",
+    "tags": [
+      "недвижимость",
+      "таунхаус",
+      "ИЖС"
+    ],
+    "source": {
+      "url": "https://nutex-digital.ru/cases/zastroyschik-taunhausov-37/",
+      "checkedAt": "2026-12-30",
+      "kind": "primary"
+    },
+    "status": "review",
+    "notes": "Не подтверждена территория. По отчёту 65 контактов с телефоном, из них 44 из формы и 21 из бота. Отдел продаж проверил 64 контакта.",
+    "observations": [
+      {
+        "start": "2026-07-21",
+        "end": "2026-10-25",
+        "spend": 212229,
+        "metrics": {
+          "leads": 65,
+          "qualified": 30
+        },
+        "tax": "included",
+        "notes": ""
+      }
+    ]
+  },
+  {
+    "id": "webinars-finance",
+    "companyId": "webinars-finance",
+    "title": "Автовебинар школы финансов",
+    "niche": "Инфобизнес",
+    "platform": "Яндекс Директ",
+    "geo": null,
+    "publishedAt": "2026-05-08",
+    "segment": "B2C",
+    "tags": [
+      "вебинар",
+      "образование",
+      "онлайн-школы",
+      "курсы",
+      "финансы"
+    ],
+    "source": {
+      "url": "https://mas-media.ru/keys-prodvizhenie-online-school/",
+      "checkedAt": "2026-12-30",
+      "kind": "primary"
+    },
+    "status": "review",
+    "notes": "Территория рекламы не указана. Указаны регистрации на вебинар, а не все заявки.",
+    "observations": [
+      {
+        "start": "2026-01-01",
+        "end": "2026-03-31",
+        "spend": 9193000,
+        "metrics": {
+          "publishedRegistrationCost": 568
+        },
+        "tax": "included",
+        "notes": ""
+      }
+    ]
+  },
+  {
+    "id": "max-seed-education",
+    "companyId": "max-seed-education",
+    "title": "Посевы онлайн-школы в MAX",
+    "niche": "Продвижение каналов в MAX",
+    "platform": "Посевы MAX",
+    "geo": null,
+    "publishedAt": null,
+    "segment": "B2C",
+    "tags": [
+      "курсы",
+      "инфобизнес",
+      "обучение",
+      "подписчики"
+    ],
+    "source": {
+      "url": "https://ruward.ru/cases/10603/",
+      "checkedAt": "2026-12-30",
+      "kind": "primary"
+    },
+    "status": "review",
+    "notes": "География размещений не подтверждена.",
+    "observations": [
+      {
+        "start": "2026-03-20",
+        "end": "2026-03-31",
+        "spend": null,
+        "metrics": {
+          "subscriptions": 161,
+          "publishedSubscriptionCost": 176
+        },
+        "tax": "unknown",
+        "notes": ""
+      }
+    ]
+  },
+  {
+    "id": "realty-lov",
+    "companyId": "realty-lov",
+    "title": "Продвижение агентства недвижимости",
+    "niche": "Агентства недвижимости",
+    "platform": "Яндекс Директ",
+    "geo": null,
+    "publishedAt": null,
+    "segment": "B2C",
+    "tags": [
+      "недвижимость",
+      "риелтор",
+      "квартиры"
+    ],
+    "source": {
+      "url": "https://vc.ru/marketing/3223051-kejs-kak-snizit-stoimost-kval-lida-v-nedvizhimosti",
+      "checkedAt": "2026-12-30",
+      "kind": "primary"
+    },
+    "status": "review",
+    "notes": "Не удалось подтвердить регион рекламы.",
+    "observations": [
+      {
+        "start": "2025-12-01",
+        "end": "2025-12-31",
+        "spend": 46553,
+        "metrics": {
+          "leads": 16,
+          "qualified": 8
+        },
+        "tax": "included",
+        "notes": ""
+      },
+      {
+        "start": "2026-01-01",
+        "end": "2026-01-31",
+        "spend": 93605,
+        "metrics": {
+          "leads": 67,
+          "qualified": 32
+        },
+        "tax": "included",
+        "notes": ""
+      },
+      {
+        "start": "2026-02-01",
+        "end": "2026-02-28",
+        "spend": 102031,
+        "metrics": {
+          "leads": 71,
+          "qualified": 45
+        },
+        "tax": "included",
+        "notes": ""
+      },
+      {
+        "start": "2026-03-01",
+        "end": "2026-03-08",
+        "spend": 20843,
+        "metrics": {
+          "leads": 21,
+          "qualified": 11
+        },
+        "tax": "included",
+        "notes": ""
+      }
+    ]
+  },
+  {
+    "id": "school-memory-vk",
+    "companyId": "school-memory-vk",
+    "title": "Онлайн-курс развития памяти и внимания для детей",
+    "niche": "Инфобизнес",
+    "platform": "VK Реклама",
+    "geo": null,
+    "publishedAt": null,
+    "segment": "B2C",
+    "tags": [
+      "дети",
+      "онлайн-школа",
+      "курсы",
+      "школьники"
+    ],
+    "source": {
+      "url": "https://vc.ru/marketing/3284688-prodvizhenie-dorogogo-kursa-dlya-detej-cherez-target-vk",
+      "checkedAt": "2026-12-30",
+      "kind": "primary"
+    },
+    "status": "review",
+    "notes": "В публикации нет географии показов. Есть лиды из CRM и оплаты, в том числе частичные. Средний чек полных оплат отдельно.",
+    "observations": [
+      {
+        "start": "2026-09-17",
+        "end": "2026-11-27",
+        "spend": 348154,
+        "metrics": {
+          "leads": 656,
+          "sales": 18,
+          "revenue": 1328075
+        },
+        "tax": "included",
+        "notes": ""
+      }
+    ]
+  },
+  {
+    "id": "stairs-moscow",
+    "companyId": "stairs-moscow",
+    "title": "Металлические лестницы на заказ",
+    "niche": "Металлоконструкции",
+    "platform": "Яндекс Директ",
+    "geo": "Москва и Московская область",
+    "publishedAt": null,
+    "segment": "B2C",
+    "tags": [
+      "лестницы",
+      "металлические лестницы",
+      "строительство"
+    ],
+    "source": {
+      "url": "https://vc.ru/id5799526/3330314-metallieskie-lestnitsy-na-zakaz-v-moskve",
+      "checkedAt": "2026-12-31",
+      "kind": "primary"
+    },
+    "status": "ready",
+    "notes": "Сравнивали посадочные страницы и качество обращений с поиска и из РСЯ. В октябре был перерыв. Автор подтвердил минимум 39 квалифицированных обращений из 80.",
+    "observations": [
+      {
+        "start": "2026-08-31",
+        "end": "2026-12-01",
+        "spend": 205523,
+        "metrics": {
+          "leads": 80
+        },
+        "tax": "included",
+        "notes": ""
+      }
+    ]
+  },
+  {
+    "id": "dental-vladimir",
+    "companyId": "dental-vladimir",
+    "title": "Полное протезирование All-on-4",
+    "niche": "Стоматология",
+    "platform": "Яндекс Директ",
+    "geo": "Владимир и Владимирская область",
+    "publishedAt": null,
+    "segment": "B2C",
+    "tags": [
+      "имплантация",
+      "протезирование",
+      "все на четырех",
+      "клиника"
+    ],
+    "source": {
+      "url": "https://dmitry-bodrov.ru/blog/keis-yandex-direct-all-on-4-totalnoe-protezirovanie-2026",
+      "checkedAt": "2026-12-31",
+      "kind": "primary"
+    },
+    "status": "ready",
+    "notes": "Взяты все 66 обращений и полный расход с тестами. По отдельной цели в Директе зафиксировано 56 конверсий, они не прибавлены к обращениям.",
+    "observations": [
+      {
+        "start": "2026-06-17",
+        "end": "2026-08-02",
+        "spend": 163259.92,
+        "metrics": {
+          "leads": 66,
+          "goalConversions": 56
+        },
+        "tax": "included",
+        "notes": ""
+      }
+    ]
+  },
+  {
+    "id": "dental-volgograd",
+    "companyId": "dental-volgograd",
+    "title": "Стоматология в каналах MAX, Telegram и обычных кампаниях",
+    "niche": "Стоматология",
+    "platform": "Яндекс Директ",
+    "geo": "Волгоград",
+    "publishedAt": "2026-09-28",
+    "segment": "B2C",
+    "tags": [
+      "медицинские услуги",
+      "клиника",
+      "MAX",
+      "Telegram",
+      "мессенджеры"
+    ],
+    "source": {
+      "url": "https://aat-media.ru/cases/reklama-v-max-stomatologiya-volgograd/",
+      "checkedAt": "2026-12-31",
+      "kind": "primary"
+    },
+    "status": "ready",
+    "notes": "Три направления в одном кабинете Директа. Записи включают отмены. Визиты и оплаты взяты из CRM на 28.09.2026. Часть сентябрьских заявок ещё в работе.",
+    "observations": [
+      {
+        "start": "2026-06-17",
+        "end": "2026-09-27",
+        "spend": 246678,
+        "metrics": {
+          "leads": 139,
+          "appointments": 32,
+          "visits": 22,
+          "sales": 10,
+          "revenue": 2461500
+        },
+        "tax": "included",
+        "notes": "Каналы MAX"
+      },
+      {
+        "start": "2026-06-17",
+        "end": "2026-09-27",
+        "spend": 77777,
+        "metrics": {
+          "leads": 55,
+          "appointments": 5,
+          "visits": 3,
+          "sales": 2,
+          "revenue": 497000
+        },
+        "tax": "included",
+        "notes": "Каналы Telegram"
+      },
+      {
+        "start": "2026-06-17",
+        "end": "2026-09-27",
+        "spend": 135591,
+        "metrics": {
+          "leads": 110,
+          "appointments": 24,
+          "visits": 17,
+          "sales": 5,
+          "revenue": 1041000
+        },
+        "tax": "included",
+        "notes": "Директ без мессенджеров"
+      }
+    ]
+  },
+  {
+    "id": "dental-samara",
+    "companyId": "dental-samara",
+    "title": "Стоматология в каналах MAX, Telegram и обычных кампаниях",
+    "niche": "Стоматология",
+    "platform": "Яндекс Директ",
+    "geo": "Самара",
+    "publishedAt": "2026-09-28",
+    "segment": "B2C",
+    "tags": [
+      "медицинские услуги",
+      "клиника",
+      "MAX",
+      "Telegram",
+      "мессенджеры"
+    ],
+    "source": {
+      "url": "https://aat-media.ru/cases/reklama-v-max-stomatologiya-samara/",
+      "checkedAt": "2026-12-31",
+      "kind": "primary"
+    },
+    "status": "ready",
+    "notes": "Три направления в одном кабинете Директа. Записи включают отмены. Визиты и оплаты взяты из CRM на 28.09.2026. Часть сентябрьских заявок ещё в работе.",
+    "observations": [
+      {
+        "start": "2026-06-20",
+        "end": "2026-09-27",
+        "spend": 233229,
+        "metrics": {
+          "leads": 74,
+          "appointments": 30,
+          "visits": 13,
+          "sales": 3,
+          "revenue": 1320500
+        },
+        "tax": "included",
+        "notes": "Каналы MAX"
+      },
+      {
+        "start": "2026-06-20",
+        "end": "2026-09-27",
+        "spend": 37615,
+        "metrics": {
+          "leads": 3,
+          "appointments": 2,
+          "visits": 0,
+          "sales": 0,
+          "revenue": 0
+        },
+        "tax": "included",
+        "notes": "Каналы Telegram"
+      },
+      {
+        "start": "2026-06-20",
+        "end": "2026-09-27",
+        "spend": 304708,
+        "metrics": {
+          "leads": 65,
+          "appointments": 22,
+          "visits": 8,
+          "sales": 2,
+          "revenue": 215000
+        },
+        "tax": "included",
+        "notes": "Директ без мессенджеров"
+      }
+    ]
+  },
+  {
+    "id": "towing-spb",
+    "companyId": "towing-spb",
+    "title": "Вызов эвакуатора",
+    "niche": "Эвакуаторы",
+    "platform": "Яндекс Директ",
+    "geo": "Санкт-Петербург",
+    "publishedAt": null,
+    "segment": "B2C",
+    "tags": [
+      "эвакуатор",
+      "ДТП",
+      "помощь на дороге",
+      "эвакуация"
+    ],
+    "source": {
+      "url": "https://hot-head.ru/tpost/reklama-evakuatorov-yandex-direkt",
+      "checkedAt": "2026-12-31",
+      "kind": "primary"
+    },
+    "status": "ready",
+    "notes": "Поиск по отдельным группам запросов для ДТП, поломок и ночных вызовов. Звонки указаны по первичным обращениям. НДС указан для плана, для фактических расходов отдельно не подтверждён.",
+    "observations": [
+      {
+        "start": "2026-03-20",
+        "end": "2026-04-15",
+        "spend": 75415,
+        "metrics": {
+          "leads": 37,
+          "calls": 31
+        },
+        "tax": "unknown",
+        "notes": ""
+      },
+      {
+        "start": "2026-04-16",
+        "end": "2026-05-15",
+        "spend": 103494,
+        "metrics": {
+          "leads": 38,
+          "calls": 31
+        },
+        "tax": "unknown",
+        "notes": ""
+      },
+      {
+        "start": "2026-05-16",
+        "end": "2026-06-15",
+        "spend": 105115,
+        "metrics": {
+          "leads": 62,
+          "calls": 48
+        },
+        "tax": "unknown",
+        "notes": ""
+      }
+    ]
+  },
+  {
+    "id": "grad-safety",
+    "companyId": "grad-safety",
+    "title": "Дистанционное обучение сотрудников охране труда",
+    "niche": "Профессиональное обучение",
+    "platform": "Яндекс Директ",
+    "geo": "Москва, Московская область, ЦФО, СЗФО, ЮФО и УрФО",
+    "publishedAt": "2026-10-06",
+    "segment": "B2B",
+    "tags": [
+      "охрана труда",
+      "курсы",
+      "учебный центр",
+      "ДПО",
+      "обучение персонала"
+    ],
+    "source": {
+      "url": "https://workspace.ru/cases/reklama-uchebnogo-centra-33-lida-i-rol-koll-trekinga/",
+      "checkedAt": "2026-12-31",
+      "kind": "primary"
+    },
+    "status": "ready",
+    "notes": "Поиск по коммерческим запросам. Через коллтрекинг учли 11 звонков из 33 обращений. Для фактического расхода НДС отдельно не указан.",
+    "observations": [
+      {
+        "start": "2026-08-06",
+        "end": "2026-09-04",
+        "spend": 144794,
+        "metrics": {
+          "leads": 33,
+          "calls": 11,
+          "formLeads": 22
+        },
+        "tax": "unknown",
+        "notes": ""
+      }
+    ]
+  },
+  {
+    "id": "new-perm-vk",
+    "companyId": "new-perm-vk",
+    "title": "ЖК «Новая Пермь»",
+    "niche": "Новостройки",
+    "platform": "VK Реклама",
+    "geo": "Пермь",
+    "publishedAt": null,
+    "segment": "B2C",
+    "tags": [
+      "недвижимость",
+      "застройщик",
+      "ЖК",
+      "квартиры"
+    ],
+    "source": {
+      "url": "https://internetactive.ru/dev/novaya-perm-target/",
+      "checkedAt": "2026-12-31",
+      "kind": "primary"
+    },
+    "status": "ready",
+    "notes": "Во втором квартале сравнивали три предложения. Вели на короткую лид-форму. Тестировали географию и креативы с мемами.",
+    "observations": [
+      {
+        "start": "2026-04-01",
+        "end": "2026-06-30",
+        "spend": null,
+        "metrics": {
+          "leads": 169,
+          "publishedCpl": 1511.25
+        },
+        "tax": "included",
+        "notes": ""
+      }
+    ]
+  },
+  {
+    "id": "derma-msk",
+    "companyId": "derma-msk",
+    "title": "Дерматологический центр",
+    "niche": "Медицинские центры",
+    "platform": "Яндекс Директ",
+    "geo": "Москва",
+    "publishedAt": null,
+    "segment": "B2C",
+    "tags": [
+      "дерматология",
+      "дерматолог",
+      "клиника",
+      "медицина"
+    ],
+    "source": {
+      "url": "https://bogod-group.com/key/case40",
+      "checkedAt": "2026-12-31",
+      "kind": "primary"
+    },
+    "status": "ready",
+    "notes": "После обработки обращений сверяли качество заявок по кварталам. Автор округлил обе цены. В первом квартале получено 376 заявок, во втором - 378.",
+    "observations": [
+      {
+        "start": "2026-01-01",
+        "end": "2026-06-30",
+        "spend": null,
+        "metrics": {
+          "leads": 754,
+          "qualified": 603,
+          "publishedCpl": 1680,
+          "publishedCpql": 2100
+        },
+        "tax": "included",
+        "notes": ""
+      }
+    ]
+  },
+  {
+    "id": "beauty-saratov",
+    "companyId": "beauty-saratov",
+    "title": "Мезотерапия и микротоки",
+    "niche": "Косметология",
+    "platform": "Яндекс Директ",
+    "geo": "Саратов",
+    "publishedAt": null,
+    "segment": "B2C",
+    "tags": [
+      "мезотерапия",
+      "микротоковая терапия",
+      "клиника",
+      "Бьюти Эстетик"
+    ],
+    "source": {
+      "url": "https://bogod-group.com/key/case43",
+      "checkedAt": "2026-12-31",
+      "kind": "primary"
+    },
+    "status": "ready",
+    "notes": "Два направления клиники. За семь месяцев 50,62% обратившихся записались на процедуру, 29,63% пришли на приём.",
+    "observations": [
+      {
+        "start": "2026-01-01",
+        "end": "2026-07-31",
+        "spend": 488906,
+        "metrics": {
+          "leads": 644,
+          "qualified": 413
+        },
+        "tax": "included",
+        "notes": ""
+      }
+    ]
+  },
+  {
+    "id": "tattoo-vk",
+    "companyId": "tattoo-vk",
+    "title": "Удаление татуировок и перманентного макияжа",
+    "niche": "Косметология",
+    "platform": "VK Реклама",
+    "geo": "Чебоксары",
+    "publishedAt": null,
+    "segment": "B2C",
+    "tags": [
+      "тату",
+      "татуаж",
+      "удаление тату",
+      "перманентный макияж"
+    ],
+    "source": {
+      "url": "https://bogod-group.com/key/case39",
+      "checkedAt": "2026-12-31",
+      "kind": "primary"
+    },
+    "status": "ready",
+    "notes": "Для двух услуг использовали разные объявления. Автор приводит долю квалифицированных заявок без точного количества.",
+    "observations": [
+      {
+        "start": "2026-01-01",
+        "end": "2026-06-30",
+        "spend": null,
+        "metrics": {
+          "leads": 504,
+          "qualifiedRate": 57,
+          "publishedCpl": 1075
+        },
+        "tax": "included",
+        "notes": ""
+      }
+    ]
+  },
+  {
+    "id": "meso-ekb",
+    "companyId": "meso-ekb",
+    "title": "Мезотерапия",
+    "niche": "Косметология",
+    "platform": "Яндекс Директ",
+    "geo": "Екатеринбург",
+    "publishedAt": null,
+    "segment": "B2C",
+    "tags": [
+      "мезотерапия",
+      "косметолог",
+      "клиника"
+    ],
+    "source": {
+      "url": "https://bogod-group.com/key/case46",
+      "checkedAt": "2026-12-31",
+      "kind": "primary"
+    },
+    "status": "ready",
+    "notes": "Сравнивали несколько кампаний по числу обращений. Показатели следующих этапов воронки в кейсе расчётные.",
+    "observations": [
+      {
+        "start": "2025-08-20",
+        "end": "2026-08-19",
+        "spend": 516575,
+        "metrics": {
+          "leads": 863
+        },
+        "tax": "included",
+        "notes": ""
+      }
+    ]
+  },
+  {
+    "id": "epiline-direct",
+    "companyId": "epiline-direct",
+    "title": "Сеть студий Epiline",
+    "niche": "Лазерная эпиляция",
+    "platform": "Яндекс Директ",
+    "geo": "Иркутск, Ачинск, Канск, Лесосибирск, Комсомольск-на-Амуре, Хабаровск, Красноярск",
+    "publishedAt": null,
+    "segment": "B2C",
+    "tags": [
+      "лазер",
+      "эпиляция",
+      "студия красоты"
+    ],
+    "source": {
+      "url": "https://bogod-group.com/key/case45",
+      "checkedAt": "2026-12-31",
+      "kind": "primary"
+    },
+    "status": "ready",
+    "notes": "Кампании в каждом городе приостанавливали по мере выполнения плана заявок. Сумма за полгода по всем городам.",
+    "observations": [
+      {
+        "start": "2026-02-01",
+        "end": "2026-07-31",
+        "spend": 646347,
+        "metrics": {
+          "leads": 915
+        },
+        "tax": "included",
+        "notes": ""
+      }
+    ]
+  },
+  {
+    "id": "laserqueen-vk",
+    "companyId": "laserqueen-vk",
+    "title": "Сеть студий Laser Queen",
+    "niche": "Лазерная эпиляция",
+    "platform": "VK Реклама",
+    "geo": "Волгоград, Волжский, Воронеж, Новороссийск, Саратов",
+    "publishedAt": null,
+    "segment": "B2C",
+    "tags": [
+      "лазер",
+      "эпиляция",
+      "студия красоты"
+    ],
+    "source": {
+      "url": "https://bogod-group.com/key/case42",
+      "checkedAt": "2026-12-31",
+      "kind": "primary"
+    },
+    "status": "ready",
+    "notes": "В мае работали четыре города. 30 июля подключили Саратов. Стоимость заявки округлена автором.",
+    "observations": [
+      {
+        "start": "2026-05-01",
+        "end": "2026-08-23",
+        "spend": null,
+        "metrics": {
+          "leads": 988,
+          "publishedCpl": 528
+        },
+        "tax": "included",
+        "notes": ""
+      }
+    ]
+  },
+  {
+    "id": "epiplaza-vk",
+    "companyId": "epiplaza-vk",
+    "title": "Сеть студий Epi Plaza",
+    "niche": "Лазерная эпиляция",
+    "platform": "VK Реклама",
+    "geo": "Самара, Тольятти, Кузнецк",
+    "publishedAt": null,
+    "segment": "B2C",
+    "tags": [
+      "лазер",
+      "эпиляция",
+      "студия красоты"
+    ],
+    "source": {
+      "url": "https://bogod-group.com/key/case38",
+      "checkedAt": "2026-12-31",
+      "kind": "primary"
+    },
+    "status": "ready",
+    "notes": "Реклама трёх филиалов. Цена обращения за полугодие округлена автором.",
+    "observations": [
+      {
+        "start": "2026-01-01",
+        "end": "2026-06-30",
+        "spend": null,
+        "metrics": {
+          "leads": 1021,
+          "publishedCpl": 548
+        },
+        "tax": "included",
+        "notes": ""
+      }
+    ]
+  },
+  {
+    "id": "tutgladko-vk",
+    "companyId": "tutgladko-vk",
+    "title": "Сеть студий «Тут Гладко»",
+    "niche": "Лазерная эпиляция",
+    "platform": "VK Реклама",
+    "geo": "Белгород, Брянск, Воронеж, Курск, Тула",
+    "publishedAt": null,
+    "segment": "B2C",
+    "tags": [
+      "лазер",
+      "эпиляция",
+      "студия красоты"
+    ],
+    "source": {
+      "url": "https://bogod-group.com/key/case35",
+      "checkedAt": "2026-12-31",
+      "kind": "primary"
+    },
+    "status": "ready",
+    "notes": "В течение пяти месяцев рекламу запускали с перерывами. Фактически она работала около трёх месяцев. Цена округлена автором.",
+    "observations": [
+      {
+        "start": "2026-01-01",
+        "end": "2026-05-31",
+        "spend": null,
+        "metrics": {
+          "leads": 481,
+          "publishedCpl": 533
+        },
+        "tax": "included",
+        "notes": ""
+      }
+    ]
+  },
+  {
+    "id": "hairback-vk",
+    "companyId": "hairback-vk",
+    "title": "Клиника пересадки волос HairBack",
+    "niche": "Медицинские центры",
+    "platform": "VK Реклама",
+    "geo": "Москва, Московская область, Тверь, Тула, Рязань, Владимир, Калуга",
+    "publishedAt": null,
+    "segment": "B2C",
+    "tags": [
+      "медицина",
+      "пересадка волос",
+      "трансплантация волос",
+      "трихология"
+    ],
+    "source": {
+      "url": "https://bogod-group.com/key/case34",
+      "checkedAt": "2026-12-31",
+      "kind": "primary"
+    },
+    "status": "ready",
+    "notes": "В апреле к Москве добавили область и соседние города. Приём пациентов проходил в Москве.",
+    "observations": [
+      {
+        "start": "2026-04-01",
+        "end": "2026-04-30",
+        "spend": 226218,
+        "metrics": {
+          "leads": 164
+        },
+        "tax": "included",
+        "notes": ""
+      }
+    ]
+  },
+  {
+    "id": "phlebo-ufa-vk",
+    "companyId": "phlebo-ufa-vk",
+    "title": "Консультации флеболога и проктолога",
+    "niche": "Медицинские центры",
+    "platform": "VK Реклама",
+    "geo": "Уфа",
+    "publishedAt": null,
+    "segment": "B2C",
+    "tags": [
+      "клиника",
+      "медицина",
+      "флебология",
+      "проктология",
+      "УЗИ"
+    ],
+    "source": {
+      "url": "https://bogod-group.com/key/case50",
+      "checkedAt": "2026-12-31",
+      "kind": "primary"
+    },
+    "status": "ready",
+    "notes": "Общий расход по всем кампаниям. В их числе 567 заявок на консультацию проктолога и 444 на консультацию флеболога.",
+    "observations": [
+      {
+        "start": "2026-06-10",
+        "end": "2026-10-31",
+        "spend": 589434,
+        "metrics": {
+          "leads": 1048
+        },
+        "tax": "included",
+        "notes": ""
+      }
+    ]
+  },
+  {
+    "id": "novolaser-vk",
+    "companyId": "novolaser-vk",
+    "title": "Студия NovoLaser и ЭнЭль",
+    "niche": "Лазерная эпиляция",
+    "platform": "VK Реклама",
+    "geo": "Пермь",
+    "publishedAt": null,
+    "segment": "B2C",
+    "tags": [
+      "лазер",
+      "эпиляция",
+      "студия красоты"
+    ],
+    "source": {
+      "url": "https://bogod-group.com/key/case49",
+      "checkedAt": "2026-12-31",
+      "kind": "primary"
+    },
+    "status": "ready",
+    "notes": "Сравнивали предложения и способы обращения. По данным клиента, в запись переходили в среднем 37% заявок. Цена округлена автором.",
+    "observations": [
+      {
+        "start": "2025-12-01",
+        "end": "2026-10-31",
+        "spend": null,
+        "metrics": {
+          "leads": 1779,
+          "publishedCpl": 486
+        },
+        "tax": "included",
+        "notes": ""
+      }
+    ]
+  },
+  {
+    "id": "kalinka-udm",
+    "companyId": "kalinka-udm",
+    "title": "Четыре жилых комплекса Kalinka Group",
+    "niche": "Новостройки",
+    "platform": "Яндекс Директ",
+    "geo": "Удмуртия, Ижевск",
+    "publishedAt": null,
+    "segment": "B2C",
+    "tags": [
+      "застройщик",
+      "ЖК",
+      "квартиры",
+      "ипотека"
+    ],
+    "source": {
+      "url": "https://www.pragmatiq.ru/case-kalinka",
+      "checkedAt": "2026-12-31",
+      "kind": "primary"
+    },
+    "additionalSource": "https://naklikay.ru/blog/audit-sayta-samostoyatelno/",
+    "status": "ready",
+    "notes": "Учитывали только покупателей, исключали риелторов и дубли за полгода. В августе объединили квизы на одной странице с чатом.",
+    "observations": [
+      {
+        "start": "2025-07-01",
+        "end": "2025-07-31",
+        "spend": null,
+        "metrics": {
+          "qualified": 26,
+          "publishedCpql": 8073
+        },
+        "tax": "unknown",
+        "notes": ""
+      },
+      {
+        "start": "2025-08-01",
+        "end": "2025-08-31",
+        "spend": null,
+        "metrics": {
+          "qualified": 27,
+          "publishedCpql": 7169
+        },
+        "tax": "unknown",
+        "notes": ""
+      }
+    ]
+  },
+  {
+    "id": "detailing-leadhunt",
+    "companyId": "detailing-leadhunt",
+    "title": "Защитная оклейка премиальных автомобилей",
+    "niche": "Детейлинг",
+    "platform": "Яндекс Директ",
+    "geo": "Москва",
+    "publishedAt": null,
+    "segment": "B2C",
+    "tags": [
+      "авто",
+      "полиуретановая пленка",
+      "оклейка",
+      "автопленка"
+    ],
+    "source": {
+      "url": "https://lead-hunt.ru/reklama-deteylinga",
+      "checkedAt": "2026-12-31",
+      "kind": "primary"
+    },
+    "additionalSource": "https://naklikay.ru/blog/prodvizhenie-deteylinga/",
+    "status": "ready",
+    "notes": "Тестировали автоматический подбор аудитории, ключевые слова и аудитории конкурентов. Возвращали в Метрику статусы заявок из CRM.",
+    "observations": [
+      {
+        "start": "2025-08-01",
+        "end": "2025-08-31",
+        "spend": null,
+        "metrics": {
+          "leads": 97,
+          "publishedCpl": 1848
+        },
+        "tax": "unknown",
+        "notes": ""
+      },
+      {
+        "start": "2025-09-01",
+        "end": "2025-09-30",
+        "spend": null,
+        "metrics": {
+          "leads": 223,
+          "publishedCpl": 1547
+        },
+        "tax": "unknown",
+        "notes": ""
+      },
+      {
+        "start": "2025-10-01",
+        "end": "2025-10-31",
+        "spend": null,
+        "metrics": {
+          "leads": 354,
+          "publishedCpl": 1299
+        },
+        "tax": "unknown",
+        "notes": ""
+      },
+      {
+        "start": "2025-11-01",
+        "end": "2025-11-30",
+        "spend": null,
+        "metrics": {
+          "leads": 275,
+          "publishedCpl": 1386
+        },
+        "tax": "unknown",
+        "notes": ""
+      },
+      {
+        "start": "2025-12-01",
+        "end": "2025-12-31",
+        "spend": null,
+        "metrics": {
+          "leads": 237,
+          "publishedCpl": 1766
+        },
+        "tax": "unknown",
+        "notes": ""
+      },
+      {
+        "start": "2026-01-01",
+        "end": "2026-01-31",
+        "spend": null,
+        "metrics": {
+          "leads": 271,
+          "publishedCpl": 2000
+        },
+        "tax": "unknown",
+        "notes": ""
+      },
+      {
+        "start": "2026-02-01",
+        "end": "2026-02-28",
+        "spend": null,
+        "metrics": {
+          "leads": 211,
+          "publishedCpl": 2371
+        },
+        "tax": "unknown",
+        "notes": ""
+      }
+    ]
+  },
+  {
+    "id": "medtech-msk",
+    "companyId": "medtech-msk",
+    "title": "Производитель оборудования для клиник",
+    "niche": "Медицинское оборудование",
+    "platform": "Яндекс Директ",
+    "geo": "Москва",
+    "publishedAt": "2026-08-21",
+    "segment": "B2B",
+    "tags": [
+      "медтехника",
+      "аппараты УЗИ",
+      "диагностика",
+      "оборудование для клиник"
+    ],
+    "source": {
+      "url": "https://step-in-context.ru/zayavki-medoborudovanie-moskva/",
+      "checkedAt": "2026-12-31",
+      "kind": "primary"
+    },
+    "additionalSource": "https://naklikay.ru/blog/prodvizhenie-oborudovaniya/",
+    "status": "ready",
+    "notes": "Передавали в Директ квалифицированные обращения из Битрикс24. Выставили 296 коммерческих предложений. Выручка приведена по данным автора, договоры учитываются отдельно от оплат.",
+    "observations": [
+      {
+        "start": "2025-10-22",
+        "end": "2026-08-20",
+        "spend": 3587450,
+        "metrics": {
+          "leads": 1530,
+          "qualified": 1056,
+          "contracts": 53,
+          "revenue": 66250000
+        },
+        "tax": "unknown",
+        "notes": ""
+      }
+    ]
+  },
+  {
+    "id": "milash-spb",
+    "companyId": "milash-spb",
+    "title": "Лазерная эпиляция и аппаратный массаж Milash Studio",
+    "niche": "Лазерная эпиляция",
+    "platform": "Яндекс Директ",
+    "geo": "Санкт-Петербург",
+    "publishedAt": null,
+    "segment": "B2C",
+    "tags": [
+      "студия красоты",
+      "массаж",
+      "LPG",
+      "эпиляция"
+    ],
+    "source": {
+      "url": "https://nevsky.agency/cases/milash-studio",
+      "checkedAt": "2026-12-31",
+      "kind": "primary"
+    },
+    "additionalSource": "https://naklikay.ru/blog/kak-privlech-klientov-v-salon-krasoty/",
+    "status": "ready",
+    "notes": "Вели на отдельные страницы услуг. Все конверсии приведены за семь месяцев. Подтверждённые студией заявки известны отдельно за июль и август.",
+    "observations": [
+      {
+        "start": "2026-02-01",
+        "end": "2026-08-31",
+        "spend": null,
+        "metrics": {
+          "goalConversions": 163
+        },
+        "tax": "unknown",
+        "notes": "Все цели Директа"
+      },
+      {
+        "start": "2026-07-01",
+        "end": "2026-08-31",
+        "spend": null,
+        "metrics": {
+          "qualified": 45,
+          "publishedCpql": 1547
+        },
+        "tax": "unknown",
+        "notes": "Целевые заявки за два месяца"
+      }
+    ]
+  },
+  {
+    "id": "remzyata-msk",
+    "companyId": "remzyata-msk",
+    "title": "Детский центр физической подготовки «Ремзята»",
+    "niche": "Детские спортивные секции",
+    "platform": "Яндекс Директ",
+    "geo": "Москва",
+    "publishedAt": null,
+    "segment": "B2C",
+    "tags": [
+      "дети",
+      "спорт",
+      "детский центр",
+      "ОФП",
+      "тренировки"
+    ],
+    "source": {
+      "url": "https://nevsky.agency/cases/remzyata",
+      "checkedAt": "2026-12-31",
+      "kind": "primary"
+    },
+    "additionalSource": "https://nevsky.agency/yandex-direct/stoimost",
+    "status": "ready",
+    "notes": "На странице знакомили родителей с тренером. Целевыми считали обращения, подтверждённые клиентом. По всем целям Директа было 106 конверсий.",
+    "observations": [
+      {
+        "start": "2026-05-25",
+        "end": "2026-08-31",
+        "spend": null,
+        "metrics": {
+          "goalConversions": 106,
+          "qualified": 36,
+          "publishedCpql": 3226
+        },
+        "tax": "unknown",
+        "notes": ""
+      }
+    ]
+  },
+  {
+    "id": "glavgenstroi",
+    "companyId": "glavgenstroi",
+    "title": "Производство металлоконструкций для складов",
+    "niche": "Металлоконструкции",
+    "platform": "Яндекс Директ",
+    "geo": "Москва и Московская область",
+    "publishedAt": null,
+    "segment": "B2B",
+    "tags": [
+      "склады",
+      "металлопрокат",
+      "металлокаркас",
+      "завод",
+      "строительство"
+    ],
+    "source": {
+      "url": "https://nevsky.agency/cases/glavgenstroi-metallokonstruktsii",
+      "checkedAt": "2026-12-31",
+      "kind": "primary"
+    },
+    "status": "ready",
+    "notes": "На сайте предлагали расчёт тоннажа и проверку проекта. Поиск дал 41 конверсию, РСЯ - 43. Звонок и письмо одного заказчика могли учитываться отдельно.",
+    "observations": [
+      {
+        "start": "2026-08-03",
+        "end": "2026-08-09",
+        "spend": 23918,
+        "metrics": {
+          "goalConversions": 11
+        },
+        "tax": "unknown",
+        "notes": ""
+      },
+      {
+        "start": "2026-08-10",
+        "end": "2026-08-16",
+        "spend": 24198,
+        "metrics": {
+          "goalConversions": 9
+        },
+        "tax": "unknown",
+        "notes": ""
+      },
+      {
+        "start": "2026-08-17",
+        "end": "2026-08-23",
+        "spend": 23834,
+        "metrics": {
+          "goalConversions": 10
+        },
+        "tax": "unknown",
+        "notes": ""
+      },
+      {
+        "start": "2026-08-24",
+        "end": "2026-08-30",
+        "spend": 25594,
+        "metrics": {
+          "goalConversions": 11
+        },
+        "tax": "unknown",
+        "notes": ""
+      },
+      {
+        "start": "2026-08-31",
+        "end": "2026-09-06",
+        "spend": 28000,
+        "metrics": {
+          "goalConversions": 10
+        },
+        "tax": "unknown",
+        "notes": ""
+      },
+      {
+        "start": "2026-09-07",
+        "end": "2026-09-13",
+        "spend": 28000,
+        "metrics": {
+          "goalConversions": 12
+        },
+        "tax": "unknown",
+        "notes": ""
+      },
+      {
+        "start": "2026-09-14",
+        "end": "2026-09-20",
+        "spend": 27993,
+        "metrics": {
+          "goalConversions": 14
+        },
+        "tax": "unknown",
+        "notes": ""
+      },
+      {
+        "start": "2026-09-21",
+        "end": "2026-09-27",
+        "spend": 27825,
+        "metrics": {
+          "goalConversions": 7
+        },
+        "tax": "unknown",
+        "notes": ""
+      }
+    ]
+  },
+  {
+    "id": "clean-vladimir",
+    "companyId": "clean-vladimir",
+    "title": "Уборка квартир, офисов и складов",
+    "niche": "Клининг",
+    "platform": "Яндекс Директ",
+    "geo": "Владимир",
+    "publishedAt": null,
+    "segment": null,
+    "tags": [
+      "уборка",
+      "после ремонта",
+      "клининг",
+      "офисы"
+    ],
+    "source": {
+      "url": "https://nevsky.agency/cases/chistoritet",
+      "checkedAt": "2026-12-31",
+      "kind": "primary"
+    },
+    "status": "ready",
+    "notes": "За пять недель поиск дал 40 конверсий, РСЯ - 60. Около половины действий составили клики по телефону. Число подтверждённых заявок за весь период не раскрыто.",
+    "observations": [
+      {
+        "start": "2026-08-31",
+        "end": "2026-09-06",
+        "spend": 10607,
+        "metrics": {
+          "goalConversions": 25
+        },
+        "tax": "unknown",
+        "notes": ""
+      },
+      {
+        "start": "2026-09-07",
+        "end": "2026-09-13",
+        "spend": 9182,
+        "metrics": {
+          "goalConversions": 17
+        },
+        "tax": "unknown",
+        "notes": ""
+      },
+      {
+        "start": "2026-09-14",
+        "end": "2026-09-20",
+        "spend": 9761,
+        "metrics": {
+          "goalConversions": 21
+        },
+        "tax": "unknown",
+        "notes": ""
+      },
+      {
+        "start": "2026-09-21",
+        "end": "2026-09-27",
+        "spend": 9412,
+        "metrics": {
+          "goalConversions": 19
+        },
+        "tax": "unknown",
+        "notes": ""
+      },
+      {
+        "start": "2026-09-28",
+        "end": "2026-10-04",
+        "spend": 9196,
+        "metrics": {
+          "goalConversions": 18
+        },
+        "tax": "unknown",
+        "notes": ""
+      }
+    ]
+  },
+  {
+    "id": "smt-clinic-spb",
+    "companyId": "smt-clinic-spb",
+    "title": "Многопрофильная клиника с двумя филиалами",
+    "niche": "Медицинские центры",
+    "platform": "Яндекс Директ",
+    "geo": "Санкт-Петербург, Кронштадт, Сестрорецк, Пушкинский и Гатчинский районы",
+    "publishedAt": null,
+    "segment": "B2C",
+    "tags": [
+      "медицина",
+      "клиника",
+      "СПб",
+      "гинекология",
+      "маммология",
+      "травматология"
+    ],
+    "source": {
+      "url": "https://hot-head.ru/tpost/v1sori3i71-kak-mi-snizili-stoimost-lida-dlya-klinik",
+      "checkedAt": "2026-12-31",
+      "kind": "primary"
+    },
+    "status": "ready",
+    "notes": "В октябре часть звонков терялась из-за ошибки коллтрекинга. После перенастройки аналитики трафик разделили по филиалам. Первый месяц нельзя напрямую сравнивать с последующими.",
+    "observations": [
+      {
+        "start": "2025-10-02",
+        "end": "2025-10-28",
+        "spend": 69775,
+        "metrics": {
+          "leads": 5,
+          "formLeads": 5
+        },
+        "tax": "unknown",
+        "notes": "Учтены только формы. Цена рассчитана по расходу и числу заявок, в тексте автора есть расхождение."
+      },
+      {
+        "start": "2025-11-06",
+        "end": "2025-11-30",
+        "spend": 134954,
+        "metrics": {
+          "leads": 70,
+          "calls": 55,
+          "formLeads": 15
+        },
+        "tax": "unknown",
+        "notes": ""
+      },
+      {
+        "start": "2025-12-01",
+        "end": "2025-12-24",
+        "spend": 171423,
+        "metrics": {
+          "leads": 70,
+          "calls": 53,
+          "formLeads": 17
+        },
+        "tax": "unknown",
+        "notes": ""
+      },
+      {
+        "start": "2025-12-25",
+        "end": "2026-01-24",
+        "spend": 205338,
+        "metrics": {
+          "leads": 84,
+          "calls": 78,
+          "formLeads": 6
+        },
+        "tax": "unknown",
+        "notes": ""
+      },
+      {
+        "start": "2026-01-25",
+        "end": "2026-02-24",
+        "spend": 248534,
+        "metrics": {
+          "leads": 242
+        },
+        "tax": "unknown",
+        "notes": "Приведён итог автора. Сумма звонков и форм с ним не совпадает."
+      }
+    ]
+  },
+  {
+    "id": "laser-ufa-sterlitamak",
+    "companyId": "laser-ufa-sterlitamak",
+    "title": "Сеть студий в Башкирии",
+    "niche": "Лазерная эпиляция",
+    "platform": "VK Реклама",
+    "geo": "Уфа и Стерлитамак",
+    "publishedAt": null,
+    "segment": "B2C",
+    "tags": [
+      "студия красоты",
+      "лазер",
+      "эпиляция"
+    ],
+    "source": {
+      "url": "https://bogod-group.com/key/case36",
+      "checkedAt": "2026-12-31",
+      "kind": "primary"
+    },
+    "status": "ready",
+    "notes": "За два месяца около половины заявок перешли в запись. Автор округлил цену заявки.",
+    "observations": [
+      {
+        "start": "2026-04-01",
+        "end": "2026-05-31",
+        "spend": null,
+        "metrics": {
+          "leads": 393,
+          "publishedCpl": 541
+        },
+        "tax": "included",
+        "notes": ""
+      }
+    ]
+  },
+  {
+    "id": "massage-omsk",
+    "companyId": "massage-omsk",
+    "title": "Студия ручного массажа",
+    "niche": "Массаж",
+    "platform": "VK Реклама",
+    "geo": "Омск",
+    "publishedAt": null,
+    "segment": "B2C",
+    "tags": [
+      "ручной массаж",
+      "студия массажа",
+      "массажный салон"
+    ],
+    "source": {
+      "url": "https://bogod-group.com/key/case37",
+      "checkedAt": "2026-12-31",
+      "kind": "primary"
+    },
+    "status": "ready",
+    "notes": "В запись перешло около 44% заявок. Цена заявки приведена с учётом НДС и округлена автором.",
+    "observations": [
+      {
+        "start": "2026-03-01",
+        "end": "2026-06-30",
+        "spend": null,
+        "metrics": {
+          "leads": 431,
+          "publishedCpl": 309
+        },
+        "tax": "included",
+        "notes": ""
+      }
+    ]
+  },
+  {
+    "id": "gladko-syktyvkar",
+    "companyId": "gladko-syktyvkar",
+    "title": "Студия «Гладко»",
+    "niche": "Лазерная эпиляция",
+    "platform": "VK Реклама",
+    "geo": "Сыктывкар",
+    "publishedAt": null,
+    "segment": "B2C",
+    "tags": [
+      "студия красоты",
+      "лазер",
+      "эпиляция"
+    ],
+    "source": {
+      "url": "https://bogod-group.com/key/case51",
+      "checkedAt": "2026-12-31",
+      "kind": "primary"
+    },
+    "status": "ready",
+    "notes": "В одном проекте объединили данные трёх рекламных кабинетов. Расход округлён автором.",
+    "observations": [
+      {
+        "start": "2026-01-01",
+        "end": "2026-11-30",
+        "spend": 979276,
+        "metrics": {
+          "leads": 1535
+        },
+        "tax": "included",
+        "notes": ""
+      }
+    ]
+  },
+  {
+    "id": "laser-max-vk",
+    "companyId": "laser-max-vk",
+    "title": "Сеть студий Laser Max",
+    "niche": "Лазерная эпиляция",
+    "platform": "VK Реклама",
+    "geo": "Иваново, Ярославль, Архангельск, Рыбинск, Кострома, Вологда, Петрозаводск, Череповец",
+    "publishedAt": null,
+    "segment": "B2C",
+    "tags": [
+      "эпиляция",
+      "лазер",
+      "студия красоты"
+    ],
+    "source": {
+      "url": "https://bogod-group.com/key/case44",
+      "checkedAt": "2026-12-31",
+      "kind": "primary"
+    },
+    "status": "ready",
+    "notes": "За девять месяцев все восемь городов продвигали через VK Рекламу. В среднем получали 652 заявки в месяц.",
+    "observations": [
+      {
+        "start": "2026-01-01",
+        "end": "2026-09-30",
+        "spend": 4215801,
+        "metrics": {
+          "leads": 5868
+        },
+        "tax": "unknown",
+        "notes": ""
+      }
+    ]
+  },
+  {
+    "id": "epiline-vk",
+    "companyId": "epiline-direct",
+    "title": "Сеть студий Epiline в 11 городах",
+    "niche": "Лазерная эпиляция",
+    "platform": "VK Реклама",
+    "geo": "Краснодар, Челябинск, Калининград, Томск, Кемерово, Архангельск, Новокузнецк, Чита, Магнитогорск, Братск, Ленинск-Кузнецкий",
+    "publishedAt": null,
+    "segment": "B2C",
+    "tags": [
+      "эпиляция",
+      "лазер",
+      "студия красоты"
+    ],
+    "source": {
+      "url": "https://bogod-group.com/key/case33",
+      "checkedAt": "2026-12-31",
+      "kind": "primary"
+    },
+    "status": "ready",
+    "notes": "Вместо широкого охвата выбрали отдельные зоны показа. Цена округлена. В публикации выручка рассчитана по конверсии и среднему чеку.",
+    "observations": [
+      {
+        "start": "2026-04-01",
+        "end": "2026-04-30",
+        "spend": null,
+        "metrics": {
+          "leads": 2134,
+          "publishedCpl": 536
+        },
+        "tax": "included",
+        "notes": ""
+      }
+    ]
+  },
+  {
+    "id": "laseretti-vk",
+    "companyId": "laseretti-vk",
+    "title": "Сеть студий «Лазеретти»",
+    "niche": "Лазерная эпиляция",
+    "platform": "VK Реклама",
+    "geo": "Москва, Санкт-Петербург, Калуга, Новосибирск, Новокузнецк, Уфа, Челябинск, Екатеринбург, Ижевск, Красноярск, Иркутск, Ярославль, Архангельск, Череповец",
+    "publishedAt": null,
+    "segment": "B2C",
+    "tags": [
+      "эпиляция",
+      "лазер",
+      "студия красоты"
+    ],
+    "source": {
+      "url": "https://bogod-group.com/key/case48",
+      "checkedAt": "2026-12-31",
+      "kind": "primary"
+    },
+    "status": "ready",
+    "notes": "Суммарное число обращений из трёх кабинетов. Одновременно реклама шла примерно в пяти-семи городах. Визиты автор оценивал по конверсии.",
+    "observations": [
+      {
+        "start": "2026-01-01",
+        "end": "2026-10-05",
+        "spend": null,
+        "metrics": {
+          "leads": 2760
+        },
+        "tax": "unknown",
+        "notes": ""
+      }
+    ]
+  },
+  {
+    "id": "earthworks-litelab",
+    "companyId": "earthworks-litelab",
+    "title": "Выравнивание участков и земляные работы",
+    "niche": "Земляные работы",
+    "platform": "Авито продвижение объявлений",
+    "geo": "Москва, Московская область и соседние регионы",
+    "publishedAt": null,
+    "segment": null,
+    "tags": [
+      "благоустройство",
+      "экскаватор",
+      "участки",
+      "земляные работы"
+    ],
+    "source": {
+      "url": "https://litelab.agency/cases/zemlianie-raboti",
+      "checkedAt": "2026-12-31",
+      "kind": "primary"
+    },
+    "status": "ready",
+    "notes": "Добавили видео работы экскаваторов, меняли ставки отдельно по регионам. Взят итог отчёта за весь период. В промежуточных таблицах на один контакт меньше.",
+    "observations": [
+      {
+        "start": "2026-03-01",
+        "end": "2026-04-29",
+        "spend": 69715,
+        "metrics": {
+          "contactEvents": 240
+        },
+        "tax": "unknown",
+        "notes": "Контакты по данным Авито."
+      }
+    ]
+  },
+  {
+    "id": "vet-spb",
+    "companyId": "vet-spb",
+    "title": "Ветеринарная клиника на севере Петербурга",
+    "niche": "Ветеринарные клиники",
+    "platform": "Яндекс Директ",
+    "geo": "Санкт-Петербург",
+    "publishedAt": null,
+    "segment": "B2C",
+    "tags": [
+      "ветклиника",
+      "животные",
+      "ветеринар",
+      "СПб"
+    ],
+    "source": {
+      "url": "https://vc.ru/marketing/3008170-reklama-veterinarnoi-kliniki-snizenie-tseny-zvonka",
+      "checkedAt": "2026-12-31",
+      "kind": "primary"
+    },
+    "status": "ready",
+    "notes": "Уникальные звонки отслеживали через Callibri. В марте пробовали похожие аудитории и ретаргетинг. В апреле для обучения Директа отбирали звонки по качеству.",
+    "observations": [
+      {
+        "start": "2025-08-26",
+        "end": "2025-08-31",
+        "spend": 23000,
+        "metrics": {
+          "calls": 4
+        },
+        "tax": "included",
+        "notes": ""
+      },
+      {
+        "start": "2025-09-01",
+        "end": "2025-09-30",
+        "spend": 54684,
+        "metrics": {
+          "calls": 35
+        },
+        "tax": "unknown",
+        "notes": ""
+      },
+      {
+        "start": "2025-10-01",
+        "end": "2025-10-31",
+        "spend": 97540,
+        "metrics": {
+          "calls": 47
+        },
+        "tax": "included",
+        "notes": ""
+      },
+      {
+        "start": "2025-11-01",
+        "end": "2025-11-30",
+        "spend": 146041,
+        "metrics": {
+          "calls": 61
+        },
+        "tax": "unknown",
+        "notes": ""
+      },
+      {
+        "start": "2025-12-01",
+        "end": "2025-12-31",
+        "spend": 89991,
+        "metrics": {
+          "calls": 54
+        },
+        "tax": "included",
+        "notes": ""
+      },
+      {
+        "start": "2026-01-01",
+        "end": "2026-01-31",
+        "spend": 187662,
+        "metrics": {
+          "calls": 69
+        },
+        "tax": "included",
+        "notes": ""
+      },
+      {
+        "start": "2026-02-01",
+        "end": "2026-02-28",
+        "spend": null,
+        "metrics": {
+          "calls": 64,
+          "publishedCallCost": 1977
+        },
+        "tax": "unknown",
+        "notes": ""
+      },
+      {
+        "start": "2026-03-01",
+        "end": "2026-03-31",
+        "spend": 183759,
+        "metrics": {
+          "calls": 61
+        },
+        "tax": "included",
+        "notes": ""
+      },
+      {
+        "start": "2026-04-01",
+        "end": "2026-04-30",
+        "spend": null,
+        "metrics": {
+          "calls": 80,
+          "publishedCallCost": 1359
+        },
+        "tax": "unknown",
+        "notes": ""
+      }
+    ]
+  }
+]

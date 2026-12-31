@@ -1,232 +1,353 @@
 'use strict';
-// Только вымышленные строки для проверки интерфейса. Этот файл не является источником для импорта.
 const $ = q => document.querySelector(q);
 const demo = Boolean($('#demo'));
-const topics = [
-  ['Инфобизнес', 'онлайн-школа, курсы, обучение', ['Фотография','Лозоплетение','Психология','Кулинария'], 590],
-  ['Банкротство физлиц','БФЛ, банкротство физических лиц, списание долгов, юристы', ['Банкротство физических лиц','Списание долгов'], 1540],
-  ['Агентства недвижимости','риелтор, риэлтор, квартиры', ['Новостройки','Вторичное жильё'], 2840],
-  ['Стоматология','медицина, клиника', ['Имплантация','Протезирование','Брекеты'], 1890],
-  ['Строительство домов','ИЖС, частные дома', ['Каркасные дома','Дома из газобетона'], 3160],
-  ['Продвижение каналов в MAX','макс, мессенджеры', ['Канал в MAX'], 118],
-  ['Продвижение каналов в Telegram','телеграм, телеграмм, тг, мессенджеры', ['Канал в Telegram'], 164],
-  ['Наружная реклама','производство, b2b', ['Световые вывески','Объёмные буквы'], 2120],
-  ['Клининг','уборка помещений', ['Уборка офиса','Уборка квартиры'], 1220]
-];
-const platforms = ['Яндекс Директ','VK Реклама','Авито Реклама','Telegram Ads','Дзен'];
-const locations = [
-  ['Вся Россия','Федеральная кампания',''], ['Москва','Москва','Москва'],
-  ['Миллионники','Санкт-Петербург','Санкт-Петербург'], ['Миллионники','Казань','Татарстан'],
-  ['Остальные города','Тула','Тульская область'], ['Остальные города','Рязань','Рязанская область']
-];
+const topics = baza.niches.map(name=>[name]);
+const platforms = [...new Set(baza.rows.map(r=>r.platform))];
+function territory(geo) {
+  if(geo==='Москва'||geo==='Вся Россия')return geo;
+  if(['Санкт-Петербург','Краснодар','Красноярск','Ростов-на-Дону','Екатеринбург','Казань','Челябинск','Уфа','Самара','Пермь','Волгоград','Омск'].includes(geo))return 'Миллионники';
+  if(['Ижевск','Тверь','Пенза','Саратов','Чебоксары','Тюмень и Курган','Ноябрьск','Астрахань','Дмитров, Московская область','Жуковка, Московская область','Владимир','Сыктывкар'].includes(geo))return 'Остальные города';
+  return 'Регионы и смешанная география';
+}
+const locations = [...new Set(baza.rows.map(r=>r.geo))].map(geo=>[territory(geo),geo]);
 const place = r => locations[r.geo][1];
 const rub = n => n == null ? 'Нет данных' : Math.round(n).toLocaleString('ru-RU').replace(/^(\d)\s(\d{3})$/, '$1$2') + ' ₽';
 const pct = n => Number(n.toFixed(1)).toLocaleString('ru-RU') + '%';
 const money = n => rub(n).replaceAll(' ','&nbsp;');
+const cardMoney = n => Number.isInteger(n) ? money(n) : n.toLocaleString('ru-RU',{useGrouping:n>=10000,minimumFractionDigits:2,maximumFractionDigits:2})+' ₽';
 const date = value => value.split('-').reverse().join('.');
 const months = ['янв','фев','мар','апр','май','июн','июл','авг','сен','окт','ноя','дек'];
-const period = Array.from({length:18}, (_,j) => {
-  const m = (j+6)%12, year = j<6 ? 2025 : 2026;
-  const month = year + '-' + String(m+1).padStart(2,'0');
-  return {label:months[m]+' '+year, start:month+'-01', end:month+'-'+(j===17?30:new Date(year,m+1,0).getDate())};
+const from=baza.start, to=baza.end;
+const period=Array.from({length:18},(_,j)=>{
+  const d=new Date(Date.UTC(+to.slice(0,4),+to.slice(5,7)-18+j,1));
+  const month=d.toISOString().slice(0,7);
+  return {label:months[d.getUTCMonth()]+' '+d.getUTCFullYear(),start:month+'-01'};
 });
-const from = period[0].start, to = period[17].end;
-const rows = [];
-function sample(topic,mode,count) {
-  const [, ,tags,base] = topics[topic];
-  for(let i=0;i<count;i++) {
-    const j = 17-Math.floor(i*18/count);
-    const p = mode ? [0,1,3,4][i%4] : [0,1,2][i%3];
-    const geo = (Math.floor(i/3)+2*i+topic)%6;
-    const tag = tags[(i+Math.floor(i/5))%tags.length];
-    const price = Math.round((mode && !topic ? 128 : base)*(0.58+((i*37+13*topic)%91)/100+j/75+p/13));
-    const spend = [68500,178000,527000,94000,241000][(i+j+topic)%5];
-    const n = i===27 ? 0 : Math.max(2,Math.round(spend/price));
-    const qualified = !mode && i%5!==3 ? Math.floor(n*(0.35+(i%6)/18)) : null;
-    const paid = !mode && i%4!==2 ? Math.floor(n*(0.05+(i%7)/85)) : null;
-    const revenue = paid && i%3===0 ? paid*Math.round(price*28) : null;
-    rows.push({topic, mode, p, geo, tag, j, spend, n, qualified, paid, revenue,
-      tax:i===23||i===41?'НДС не указан':'с НДС', own:i===1&&topic===0,
-      segment:topic===7||tag==='Уборка офиса'?'B2B':'B2C',
-      add:Math.min(Date.parse(to),Date.parse(period[j].end)+(i%7)*86400000),
-      id:rows.length+1, kind:mode && i%13===7?'Запуск бота':mode?'Подписка':'Заявка'});
+function comparableObservation(o) {
+  const gross=o.gross??(o.tax==='unknown'||o.tax==='included'?o.spend:null);
+  let monthly=o.monthly;
+  if(monthly==null&&gross!=null&&!o.approximate&&o.start.endsWith('-01')){
+    const end=new Date(o.end+'T00:00:00Z');
+    const last=new Date(Date.UTC(end.getUTCFullYear(),end.getUTCMonth()+1,0));
+    if(end.getUTCDate()===last.getUTCDate()){
+      const start=new Date(o.start+'T00:00:00Z');
+      monthly=gross/((end.getUTCFullYear()-start.getUTCFullYear())*12+end.getUTCMonth()-start.getUTCMonth()+1);
+    }
   }
+  return {...o,gross,monthly};
 }
-[108,90,44,33,19,32,28,5,2].forEach((n,t)=>sample(t,Number(t===5||t===6),n));
-sample(0,1,54);
-rows.sort((a,b)=>b.add-a.add||b.id-a.id);
+const rows=baza.rows.flatMap((r,campaign)=>r.observations.map(o=>{
+  const m=o.metrics;
+  const subs=m.subscriptions!=null||m.botStarts!=null||m.publishedSubscriptionCost!=null;
+  const leads=!subs||m.leads!=null||m.publishedCpl!=null||m.messages!=null;
+  return {...comparableObservation(o), campaign, group:r.group, topic:baza.niches.indexOf(r.niche), p:platforms.indexOf(r.platform),
+    geo:locations.findIndex(g=>g[1]===r.geo), segment:r.segment, tag:r.title, tags:r.tags||[],
+    publishedAt:r.publishedAt, own:r.own, original:r.original, context:r.notes, mode:subs&&!leads?1:0, subs, leads,
+    j:!o.approximate&&o.start.slice(0,7)===o.end.slice(0,7)?period.findIndex(p=>o.start.startsWith(p.start.slice(0,7))):-1};
+})).sort((a,b)=>(b.publishedAt||'').localeCompare(a.publishedAt||'')||b.end.localeCompare(a.end));
 const topicLabel = n => topics[n][0];
-const meta = [rows.length,topics.length,platforms.length,'30.12.2026'];
-const units = ['Кампании','Ниши','Площадки','Дата обновления'];
-const initial = () => ({topic:demo?0:null, q:'', mode:demo?0:-1, platform:'', area:'', city:'', budget:'', segment:'', start:from, end:to});
-let selectedMode=-1, f=initial(), sortKey='count', ascending=false, limit=4, compared=[], chart='trend', activeMonth=17;
+const meta = [baza.companies,topics.length,baza.platforms,date(baza.updated)];
+const units = ['Компании','Ниши','Площадки','Дата обновления'];
+const caseCount = n => n+' '+(n%100>=11&&n%100<=14?'кейсов':n%10===1?'кейс':n%10>=2&&n%10<=4?'кейса':'кейсов');
+const initial = () => ({topic:demo?0:null, q:'', mode:-1, platform:'', area:'', city:'', budget:'', segment:'', start:from, end:to});
+let f=initial(), sorting='count-desc', limit=4, compared=[];
 const esc = s => String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;');
 const normalize = s => s.toLowerCase().replaceAll('ё','е').replace(/[^a-zа-я0-9]+/g,' ').trim();
 const matches = (s,q) => normalize(q).split(' ').every(w=>normalize(s).includes(w));
 const budgets = ['До 100 000 ₽','100 000 - менее 500 000 ₽','От 500 000 ₽'];
 const modes = ['Заявки','Подписчики'];
-const mainLabel = () => f.mode ? 'Цена подписчика' : 'Цена заявки';
 function slice(state) {
-  return rows.filter(r => (!demo||r.topic<2) && (state.topic==null||r.topic===state.topic) &&
-    (state.mode<0||r.mode===state.mode) && (!state.platform||state.platform===platforms[r.p]) &&
+  return rows.filter(r => (state.topic==null||r.topic===state.topic) &&
+    (state.mode<0||(state.mode===1?r.subs:r.leads)) && (!state.platform||state.platform===platforms[r.p]) &&
     (!state.area||locations[r.geo][0]===state.area) &&
-    (!state.city||matches(locations[r.geo].slice(1).join(' '),state.city)) &&
-    (!state.segment||state.segment===r.segment) &&
-    (!state.budget||state.budget===budgets[r.spend<100000?0:r.spend<500000?1:2]) &&
-    period[r.j].start>=state.start && period[r.j].end<=state.end &&
-    matches([topicLabel(r.topic),topics[r.topic][1],r.tag].join(' '),state.q));
+    (!state.city||matches(place(r),state.city)) && (!state.segment||state.segment===r.segment) &&
+    (!state.budget||(r.monthly!=null&&state.budget===budgets[r.monthly<100000?0:r.monthly<500000?1:2])) &&
+    r.start>=state.start && r.end<=state.end &&
+    matches([topicLabel(r.topic),r.tag,...r.tags,r.notes].join(' '),state.q))
+    .map(r=>state.mode<0?r:{...r,mode:state.mode,leads:state.mode===0,subs:state.mode===1});
 }
-function stats(data,field='n') {
-  const v=data.filter(r=>r.tax==='с НДС' && (field==='bot'?r.n:r[field])>0 && (field==='bot'?r.kind==='Запуск бота':r.kind!=='Запуск бота'))
-    .map(r=>r.spend/(field==='bot'?r.n:r[field])).sort((a,b)=>a-b);
+function groupRows(data,key='group'){
+  const groups=new Map();
+  for(const r of data){
+    if(!groups.has(r[key]))groups.set(r[key],[]);
+    groups.get(r[key]).push(r);
+  }
+  return [...groups.values()];
+}
+const priceKey={leads:'publishedCpl',qualified:'publishedCpql',subscriptions:'publishedSubscriptionCost',botStarts:'publishedBotStartCost',goalConversions:'publishedGoalCost',calls:'publishedCallCost'};
+function price(part,field,grossOnly=true){
+  let spend=0, count=0, parts=0, published=[];
+  for(const r of part){
+    if(grossOnly&&r.tax==='excluded'&&r.gross==null)continue;
+    const cost=r.gross??r.spend, n=r.metrics[field], direct=r.metrics[priceKey[field]];
+    if(cost!=null&&n!=null){spend+=cost;count+=n;parts++}
+    else if(direct!=null)published.push(direct);
+  }
+  if(published.length)return !parts&&published.length===1?published[0]:null;
+  return count?spend/count:null;
+}
+function stats(data,field='leads') {
+  const v=groupRows(data,'campaign').map(part=>price(part,field)).filter(x=>x!=null).sort((a,b)=>a-b);
   const n=v.length;
   return {n,lo:v[0],hi:v[n-1],values:v,median:n>=3?(v[Math.floor(n/2)]+v[Math.ceil(n/2)-1])/2:null};
 }
-// Проверка макета на короткой выборке, с пропуском, нулём и выбросом.
-const probe=[1,1,1,1,0,null].map((n,i)=>({spend:[1000,1300,2500,9000,500,700][i],n,tax:'с НДС'}));
-console.assert(stats(probe).median===1900 && stats(probe).n===4 && stats(probe.slice(0,2)).median===null);
-const summary = data => ({count:data.length, subs:stats(data.filter(r=>r.mode)), n:stats(data.filter(r=>!r.mode)), qualified:stats(data,'qualified'), paid:stats(data,'paid')});
+const summary = data => ({count:groupRows(data).length, subs:stats(data.filter(r=>r.subs),'subscriptions'),
+  n:stats(data.filter(r=>r.leads)), qualified:stats(data,'qualified'), paid:stats(data,'sales')});
 const range = s => s.n>=3?money(s.lo)+' - '+money(s.hi):'';
-const small = n => n<3?'Мало данных':n<6?'Малая выборка':'';
+const priceCount = n => n+' '+(n%100>=11&&n%100<=14?'цен':n%10===1?'цена':n%10>=2&&n%10<=4?'цены':'цен');
 function value(s) {
-  if(!s.n) return '<span class="muted">Нет данных</span>';
-  return `${s.n<3?'См. кейсы':money(s.median)}<small>${s.n} набл. ${small(s.n)}</small>`;
+  if(!s.n) return '';
+  return `${s.n<3?s.values.map(money).join(' / '):money(s.median)}<small>${s.n<3?priceCount(s.n)+' · отдельные результаты':'Медиана · '+priceCount(s.n)+(s.n<6?' · малая выборка':'')}</small>${s.n>=3?'<small>'+range(s)+'</small>':''}`;
 }
 const button = (action,text,attr='',cls='plain') => `<button type="button" class="${cls}" data-act="${action}" ${attr}>${text}</button>`;
 const option = (title,items,current) => `<option value="">${title}</option>`+items.map(x=>`<option ${x===current?'selected':''}>${x}</option>`).join('');
 const searchIcon = '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg>';
-const tuneIcon = '<svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M2 7h6m4 0h10M2 17h12m4 0h4"/><circle cx="10" cy="7" r="2.4"/><circle cx="16" cy="17" r="2.4"/></svg>';
 function controls() {
-  $('#explore').innerHTML=`<div class="toolbar">
-    ${demo?'':`<label class="find">${searchIcon}<input id="query" class="utm-input" type="search" aria-label="Поиск по нишам и тегам" placeholder="Ниша или тег, например БФЛ" value="${esc(f.q)}"></label>`}
-    <div class="seg" aria-label="Направление трафика">${!demo&&f.topic==null?button('mode','Все','data-i="-1" aria-pressed="'+(f.mode===-1)+'"'):''}${modes.map((s,i)=>button('mode',s,`data-i="${i}" aria-pressed="${i===f.mode}"`)).join('')}</div>
-    <select class="utm-input" aria-label="Рекламная площадка" id="platform">${option('Все площадки',platforms,f.platform)}</select>
-    ${button('filters',tuneIcon+'Фильтры','','control')}
-    ${demo?'':button('compare','Сравнение ('+compared.length+')','','control')}
-  </div><div id="chips"></div><div id="result"></div>`;
-  $('#platform').onchange=e=>{f.platform=e.target.value;refresh()};
-  if(!demo) $('#query').oninput=e=>{f.q=e.target.value;if(f.topic!=null){f.topic=null;f.mode=-1;draw();$('#query').focus()}else refresh()};
+  const field=(key,label,all,items)=>`<label class="field-${key}">${label}<select name="${key}" id="${key}" class="utm-input">${option(all,items,f[key])}</select></label>`;
+  const dates=['start','end'].map((key,i)=>`<label class="date-field">${i?'Период до':'Период с'}<input name="${key}" type="date" class="utm-input" value="${f[key]}" min="${from}" max="${to}"></label>`).join('');
+  $('#explore').innerHTML=`<form id="filters" aria-label="Поиск и фильтры">
+    ${demo?'<div id="topics"></div>':`<label class="find">${searchIcon}<input id="query" name="q" type="search" aria-label="Поиск по нишам и тегам" placeholder="Введите нишу или тег" value="${esc(f.q)}" autocomplete="off"></label><p class="search-examples">Например, БФЛ, металлопрокат, курсы, консалтинг.</p>`}
+    <div class="filter-grid">
+      ${demo?'':`<label class="field-topic">Ниша<select id="topic" name="topic" class="utm-input"><option value="">Все ниши</option>${topics.map(([name],i)=>`<option value="${i}" ${f.topic===i?'selected':''}>${name}</option>`).join('')}</select></label>`}
+      ${field('platform','Рекламная площадка','Все площадки',platforms)}
+      <label class="field-mode">Результат<select id="mode" name="mode" class="utm-input">${['Все результаты',...modes].map((name,i)=>`<option value="${i-1}" ${i-1===f.mode?'selected':''}>${name}</option>`).join('')}</select></label>
+      ${field('budget','Бюджет в месяц','Любой бюджет',budgets)}
+      ${field('area','География','Все территории',[...new Set(locations.map(x=>x[0]))])}
+      <label class="field-city">Город или регион<input name="city" type="search" class="utm-input" value="${esc(f.city)}" placeholder="Например, Казань"></label>
+      ${field('segment','Сегмент','Все сегменты',['B2B','B2C'])}
+      ${dates}
+    </div>
+    <div class="filter-bottom">
+      <span id="matches" role="status"></span>${button('reset','Сбросить фильтры','','textlink')}
+      ${demo?'':button('compare','Сравнение ('+compared.length+')','','utm-button')}
+    </div>
+  </form><div id="result"></div>`;
+  const form=$('#filters');
+  form.onsubmit=e=>e.preventDefault();
+  form.oninput=event=>{
+    const {name,value}=event.target;
+    if(!name)return;
+    if(name==='topic') {
+      f.topic=value===''?null:Number(value);
+    } else if(name==='mode') f.mode=Number(value);
+    else f[name]=value;
+    refresh();
+  };
 }
-function chips() {
-  const labels=[f.area,f.city,f.budget,f.segment,f.start!==from||f.end!==to?date(f.start)+' - '+date(f.end):''].filter(Boolean);
-  $('#chips').innerHTML=(labels.length||f.q||f.platform)?`<div class="chips">${labels.map(s=>`<span>${esc(s)}</span>`).join('')}${button('clear','Сбросить фильтры','','textlink')}</div>`:'';
-}
+const measures = [
+  ['n','Цена заявки','leads'],['qualified','Квалифицированная заявка','qualified'],
+  ['paid','Цена продажи','sales'],['subs','Цена подписчика','subscriptions']
+];
 function overview(subset) {
-  const list=topics.map((t,i)=>({i,topic:t[0],...summary(subset.filter(r=>r.topic===i))})).filter(x=>x.count);
-  const key=x=>['n','qualified','paid','subs'].includes(sortKey)?x[sortKey].median:x[sortKey];
+  const list=topics.map(([topic],i)=>({i,topic,...summary(subset.filter(r=>r.topic===i))})).filter(x=>x.count);
+  const fields=measures.filter(([key])=>f.mode===1?key==='subs':f.mode===0?key!=='subs':true);
+  const choices=[];
+  if(new Set(list.map(x=>x.count)).size>1)choices.push(['count-desc','Сначала больше кейсов'],['count-asc','Сначала меньше кейсов']);
+  for(const [key,title] of fields){
+    if(new Set(list.map(x=>x[key].median).filter(x=>x!=null).map(rub)).size<2)continue;
+    choices.push([key+'-asc',title+' · сначала ниже'],[key+'-desc',title+' · сначала выше']);
+  }
+  if(!choices.some(([key])=>key===sorting))sorting=choices[0]?.[0]||'count-desc';
+  const [sortKey,direction]=sorting.split('-');
+  const key=x=>sortKey==='count'?x.count:x[sortKey].median;
   list.sort((a,b)=>{
     const x=key(a),y=key(b);
-    if(x==null||y==null) return (x==null)-(y==null);
-    return (ascending?1:-1)*(typeof x==='string'?x.localeCompare(y,'ru'):x-y);
+    if(x==null||y==null)return (x==null)-(y==null);
+    return direction==='asc'?x-y:y-x;
   });
-  const headers=[['topic','Ниша'],...(f.mode===1?[]:[['n','Цена заявки'],['qualified','Квал. заявка'],['paid','Цена продажи']]),...(f.mode===0?[]:[['subs','Подписчик']]),['count','Кампании']];
-  return `<div class="section-title"><h2>${f.q?'Результаты поиска':'Сводка по нишам'}</h2><span role="status">Ниш ${list.length} · Кампаний ${subset.length}</span></div>
-    <p class="note">Медианы с НДС. Под ценой указано число наблюдений. Нажмите на нишу, чтобы увидеть диапазон и кампании.</p>
-    <label class="mobile-sort">Сортировка <select id="sortBy" class="utm-input">${headers.map(([k,t])=>`<option value="${k}" ${k===sortKey?'selected':''}>${t}</option>`).join('')}</select>${button('sort',ascending?'По возрастанию':'По убыванию',`data-key="${sortKey}"`,'textlink')}</label>
-    <table class="grid-table"><thead><tr>${headers.map(([k,t])=>`<th scope="col" ${k===sortKey?`aria-sort="${ascending?'ascending':'descending'}"`:''}>${button('sort',t+(k===sortKey?`<i class="sort ${ascending?'up':''}"></i>`:''),`data-key="${k}"`)}</th>`).join('')}</tr></thead>
-    <tbody>${list.map(x=>`<tr data-row="${x.i}"><th scope="row">${button('topic',x.topic,`data-i="${x.i}"`)}</th>
-      ${f.mode===1?'':'<td data-label="Цена заявки">'+value(x.n)+'</td>'}
-      ${f.mode===1?'':`<td data-label="Квал. заявка">${value(x.qualified)}</td><td data-label="Цена продажи">${value(x.paid)}</td>`}
-      ${f.mode===0?'':'<td data-label="Подписчик">'+value(x.subs)+'</td>'}<td data-label="Кампании">${x.count}</td></tr>`).join('')}</tbody></table>`;
+  const sort=choices.length?`<label class="order">Порядок карточек<select id="sortBy" class="utm-input">${choices.map(([k,t])=>`<option value="${k}" ${k===sorting?'selected':''}>${t}</option>`).join('')}</select></label>`:'';
+  return `<div class="section-title"><h2>${f.q?'Результаты поиска':'Сводка по нишам'}</h2>${sort}</div>
+    <p class="note">Откройте нишу, чтобы увидеть статистику и кейсы. Цены с НДС, медиана от трёх сопоставимых цен.</p>
+    <div class="niche-grid">${list.map(x=>`<article class="niche-card paper">
+      <h3>${button('topic',esc(x.topic),`data-i="${x.i}"`,'niche-link')}</h3>
+      <p class="note">${caseCount(x.count)}</p>
+      ${fields.filter(([k])=>x[k].n).map(([k,t])=>`<div class="niche-price"><span>${t}</span><div>${value(x[k])}</div></div>`).join('')}
+      ${button('topic','Открыть нишу',`data-i="${x.i}"`,'textlink niche-open')}
+    </article>`).join('')}</div>`;
 }
-function series(data) {
-  return period.map((m,i)=>stats(data.filter(r=>r.j===i)));
+function series(data,field='leads') {
+  return period.map((m,i)=>stats(data.filter(r=>r.j===i),field));
 }
-function trend(points,mini=false) {
-  const values=points.map(p=>p.median).filter(n=>n!=null);
-  if(values.length<2) return '<p class="empty">Для графика нужно хотя бы два месяца с тремя наблюдениями в каждом.</p>';
-  const max=Math.max(...values),min=Math.min(...values), start=18-points.length;
-  const w=mini?404:690,h=mini?174:204,gap=mini?32:42;
-  const xy=points.map(({median:v},i)=>v==null?null:[gap+i*(w-2*gap)/(points.length-1),h-36-(h-68)*(v-min)/(max-min||1)]);
-  const selected=xy[activeMonth-start]?activeMonth-start:xy.findLastIndex(Boolean);
+function monthlyTable(points,caseLevel) {
+  const items=points.map((point,i)=>({...point,label:period[i].label})).filter(point=>point.price!=null);
+  return `<table class="monthly-table"><thead><tr><th scope="col">Месяц</th><th scope="col">Цена</th>${caseLevel?'':'<th scope="col">Цен в расчёте</th>'}</tr></thead>
+    <tbody>${items.map(point=>`<tr><th scope="row">${point.label}</th><td>${money(point.price)}</td>${caseLevel?'':`<td>${point.n}</td>`}</tr>`).join('')}</tbody></table>`;
+}
+function trend(points) {
+  const start=points.findIndex(p=>p.price!=null), end=points.findLastIndex(p=>p.price!=null);
+  const visible=points.slice(start,end+1);
+  const max=Math.max(1,...visible.map(p=>p.price??0));
+  const w=720,h=246,left=88,right=40,top=18,bottom=206;
+  const x=i=>left+i*(w-left-right)/(visible.length-1);
+  const y=p=>bottom-(bottom-top)*p/max;
+  const step=Math.ceil(visible.length/8);
   let lines='',dots='',axis='';
-  xy.forEach((v,i)=>{
-    const x=gap+i*(w-2*gap)/(points.length-1);
-    const label=months[(i+start+6)%12];
-    if(mini||i%3===0||i===points.length-1) axis+=`<text x="${x}" y="${h-6}" text-anchor="middle" fill="#666660" font-size="15">${label}</text>`;
-    if(!v)return;
-    const [cx,cy]=v;
-    if(xy[i-1])lines+=`<line x1="${xy[i-1][0]}" y1="${xy[i-1][1]}" x2="${cx}" y2="${cy}" stroke="#e95912" stroke-width="3.5"/>`;
-    dots+=`<circle cx="${cx}" cy="${cy}" r="${selected===i?6:4.5}" stroke="#e95912" fill="${selected===i?'#e95912':'white'}" stroke-width="2.5"/>`;
-    if(mini) dots+=`<text x="${cx}" y="${cy-15}" text-anchor="middle" fill="#282824" font-size="15">${Math.round(points[i].median)}</text>`;
-    else dots+=`<circle data-act="month" data-i="${i+start}" cx="${cx}" cy="${cy}" r="15" fill="transparent"><title>${period[i+start].label} · ${rub(points[i].median)}</title></circle>`;
+  visible.forEach((point,i)=>{
+    const label=period[start+i].label;
+    if(i===0||i===visible.length-1||(i%step===0&&i!==visible.length-2))axis+=`<text x="${x(i)}" y="229" text-anchor="middle" fill="#62625c" font-size="13">${label}</text>`;
+    if(point.price==null)return;
+    const cy=y(point.price);
+    if(i&&visible[i-1].price!=null)lines+=`<line x1="${x(i-1)}" y1="${y(visible[i-1].price)}" x2="${x(i)}" y2="${cy}" stroke="#e95912" stroke-width="3"/>`;
+    dots+=`<circle cx="${x(i)}" cy="${cy}" r="5" stroke="#e95912" fill="white" stroke-width="2"><title>${label} · ${rub(point.price)}</title></circle>`;
   });
-  const a=points[selected];
-  return `<svg class="trend" viewBox="0 0 ${w} ${h}" role="img" aria-label="${esc(points.map((p,i)=>period[i+start].label+' '+rub(p.median)).join(', '))}">
-    ${[32,h/2,h-36].map(y=>`<path d="M${gap} ${y}H${w-gap}" stroke="#dddcd5" stroke-dasharray="4 5"/>`).join('')}
-    ${lines+axis+dots}</svg>${mini?'':`<div class="month"><select id="month" aria-label="Месяц графика">${points.map((s,i)=>s.median==null?'':`<option value="${i+start}" ${i===selected?'selected':''}>${period[i+start].label}</option>`).join('')}</select><strong>${money(a.median)}</strong> · ${a.n} набл.</div>`}`;
+  return `<svg class="trend" viewBox="0 0 ${w} ${h}" role="img" aria-label="${esc(visible.map((p,i)=>p.price==null?'':period[start+i].label+' '+rub(p.price)).filter(Boolean).join(', '))}">
+    ${[0,.25,.5,.75,1].map(fraction=>`<path d="M${left} ${y(max*fraction)}H${w-right}" stroke="#dddcd5" stroke-dasharray="4 5"/><text x="${left-9}" y="${y(max*fraction)+4}" text-anchor="end" fill="#62625c" font-size="13">${rub(max*fraction)}</text>`).join('')}
+    ${lines+axis+dots}</svg>`;
 }
-function chartView(data) {
-  const s=stats(data);
-  if(chart==='trend')return trend(series(data));
-  if(chart==='distribution'&&s.n<16)return '<p class="empty">Распределение появится при 16 сопоставимых ценах. Сейчас '+s.n+'.</p>';
-  let bars=[];
-  if(chart==='platform'){
-    bars=platforms.map((title,i)=>{
-      const part=stats(data.filter(r=>r.p===i));
-      return [title+' · '+part.n+' набл.',part.median];
-    }).filter(([,n])=>n!=null);
-    if(bars.length<2)return '<p class="empty">Для сравнения нужны две площадки минимум с тремя ценами на каждой. Снимите часть фильтров.</p>';
-  } else {
-    const low=Math.floor(s.lo), step=Math.max(1,Math.ceil((Math.round(s.hi)-low+1)/5));
-    for(let i=0;i<5;i++){
-      const left=low+step*i;
-      bars.push([rub(left)+' - '+rub(left+step-1),s.values.filter(x=>Math.round(x)>=left&&Math.round(x)<left+step).length]);
-    }
+function dynamics(data,caseLevel=false) {
+  const fields=[...measures,['bot','Цена запуска бота','botStarts']];
+  if(caseLevel)for(const [field,label] of Object.entries(costNames)){
+    if(!fields.some(([, ,key])=>key===field))fields.push([field,'Стоимость · '+label,field]);
   }
-  const max=Math.max(...bars.map(b=>b[1]));
-  return `<div class="bars">${bars.map(([label,n])=>`<div><span>${label}</span><div class="bar"><i style="width:${n*100/max}%"></i></div><b>${chart==='platform'?money(n):n+' набл.'}</b></div>`).join('')}</div>`;
+  return fields.map(([,label,field])=>{
+    const points=caseLevel?period.map((m,i)=>({price:price(data.filter(r=>r.j===i),field)})):
+      series(data,field).map(s=>({price:s.median,n:s.n}));
+    const count=points.filter(p=>p.price!=null).length;
+    if(count<2)return '';
+    const table=monthlyTable(points,caseLevel), graph=count>=4&&!demo;
+    return `<div class="paper monthly-block"><h3>${caseLevel?'Динамика по месяцам':'Медиана по месяцам'}</h3>
+      <p class="note">${label} · с НДС</p>
+      ${graph?trend(points)+'<details class="month-values"><summary>Цены по месяцам</summary>'+table+'</details>':table}</div>`;
+  }).join('');
 }
-function graphs(data) {
-  const geo=[...new Set(locations.map(g=>g[0]))].map(g=>[g,stats(data.filter(r=>locations[r.geo][0]===g))]).filter(([,s])=>s.n);
-  return `<section class="graphs"><div class="paper">
-    <div class="switch">${[['trend','По месяцам'],['platform','Площадки'],['distribution','Распределение']].map(([id,t])=>button('chart',t,`data-key="${id}" aria-pressed="${id===chart}"`)).join('')}</div>
-    <p class="note">${mainLabel()} · с НДС${chart==='trend'?' · июль 2025 - декабрь 2026':''}</p>
-    <div id="chart">${chartView(data)}</div>
-  </div><div class="paper geo"><h3>География</h3><p class="note">${mainLabel()} · медиана с НДС</p>
-  ${geo.map(([name,s])=>`<div class="pair"><span>${name}</span><span>${value(s)}</span></div>`).join('')||'<p>Нет разбивки</p>'}</div></section>`;
+function breakdown(data,geo=false) {
+  const groups=geo?[...new Set(locations.map(g=>g[0]))].map(name=>[name,data.filter(r=>locations[r.geo][0]===name)]):
+    platforms.map((name,i)=>[name,data.filter(r=>r.p===i)]);
+  const entries=groups.map(([name,part])=>({name,part,...summary(part)})).filter(item=>item.count);
+  const fields=[...measures,['bot','Цена запуска бота','botStarts']];
+  for(const item of entries)item.bot=stats(item.part,'botStarts');
+  const comparable=entries.filter(item=>fields.some(([k])=>item[k].n));
+  if(!comparable.length||(!geo&&(entries.length<2||!fields.some(([k])=>comparable.filter(item=>item[k].n).length>=2))))return '';
+  return `<div class="paper breakdown"><h3>${geo?'География':'Сравнение площадок'}</h3><p class="note">Цены с НДС</p>
+    ${comparable.map(item=>`<section class="breakdown-row"><h4>${esc(item.name)} <small>${caseCount(item.count)}</small></h4>
+      <div>${fields.filter(([k])=>item[k].n).map(([k,label])=>`<div class="pair"><span>${label}</span><span>${value(item[k])}</span></div>`).join('')}</div></section>`).join('')}</div>`;
+}
+function demoGraphs(data) {
+  const field=data[0].mode?'subscriptions':'leads', label=field==='leads'?'Цена заявки':'Цена подписчика';
+  const monthly=series(data,field).map((s,i)=>[period[i].label,s]).filter(([,s])=>s.median!=null);
+  const geo=[...new Set(locations.map(g=>g[0]))].map(g=>[g,stats(data.filter(r=>locations[r.geo][0]===g),field)]).filter(([,s])=>s.n);
+  if(!monthly.length&&!geo.length)return '';
+  return `<section class="graphs demo-breakdown">${monthly.length?`<div class="paper"><h3>Медиана по месяцам</h3>
+    <p class="note">${label} с НДС · месяцы с тремя и более сопоставимыми ценами</p>
+    ${monthly.map(([name,s])=>`<div class="pair"><span>${name}</span><span>${value(s)}</span></div>`).join('')}</div>`:''}
+    ${geo.length?`<div class="paper geo"><h3>География</h3><p class="note">${label} с НДС · медиана от трёх цен</p>
+    ${geo.map(([name,s])=>`<div class="pair"><span>${name}</span><span>${value(s)}</span></div>`).join('')}</div>`:''}</section>`;
 }
 function metric(title,s) {
-  return `<div class="metric"><span>${title}</span><strong>${s.median!=null?money(s.median):s.n?'См. кейсы':'Нет данных'}</strong>
-    <span>${range(s)}</span><small>${s.n} набл. ${small(s.n)}</small></div>`;
+  return `<div class="metric"><span>${title}</span><strong>${s.median!=null?money(s.median):s.values.map(money).join(' / ')}</strong>
+    ${s.n>=3?'<span>'+range(s)+'</span>':''}<small>${priceCount(s.n)}${s.n>=3&&s.n<6?' · малая выборка':''}</small></div>`;
 }
 const pair = ([k,v])=>`<div class="pair"><span>${k}</span><span>${v}</span></div>`;
-function card(r) {
-  const q=r.qualified,p=r.paid;
-  const facts=[['Период',date(period[r.j].start)+' - '+date(period[r.j].end)],['Расход · '+r.tax,money(r.spend)],[r.kind==='Запуск бота'?'Запуски бота':r.mode?'Подписки':'Заявки',r.n]];
-  if(q!=null)facts.push(['Квалифицированные заявки',q],['Стоимость квалифицированной заявки',q?money(r.spend/q):'Нет результата']);
-  if(q!=null&&r.n)facts.push(['Доля квалифицированных заявок',pct(q/r.n*100)]);
-  if(p!=null)facts.push(['Продажи',p],['Стоимость продажи',p?money(r.spend/p):'Нет результата']);
-  if(p!=null&&r.n)facts.push(['Конверсия в продажу',pct(p/r.n*100)]);
-  if(r.revenue)facts.push(['Выручка',money(r.revenue)],['Средний чек',money(r.revenue/p)],['ДРР',pct(r.spend/r.revenue*100)],['ROAS',pct(r.revenue/r.spend*100)]);
-  return `<details class="case"><summary><span class="case-copy"><strong>${r.tag} · ${place(r)}</strong>
-    <small>${platforms[r.p]} · ${period[r.j].label} · ${r.segment} ${r.own?'· <em>Мой кейс · пример</em>':''}</small></span>
-    <span>${r.n?money(r.spend/r.n):'Нет результата'}<small>${r.kind} · ${r.tax}</small></span><span class="more">Подробнее</span></summary>
-    <div class="facts">${facts.map(pair).join('')}</div>
-    <p class="note">Учебная запись № ${r.id}. ${r.kind==='Запуск бота'?'Запуски бота не входят в цену подписчика. ':''}${r.tax!=='с НДС'?'Суммы без уточнения НДС исключены из сводки. ':''}${r.mode?'В примере трафик направлен в мессенджер.':'В примере обращения собирали через форму на сайте.'}</p>
+const taxLabel=r=>r.gross!=null||r.tax!=='excluded'?'с НДС':'без НДС';
+const number=n=>n<10000?String(n):n.toLocaleString('ru-RU');
+const kinds={leads:'Заявки',qualified:'Квалифицированные заявки',subscriptions:'Подписки',botStarts:'Запуски бота',
+  sales:'Оплаты',contracts:'Договоры',messages:'Сообщения',formLeads:'Заявки через формы',calls:'Звонки',
+  appointments:'Записи',visits:'Визиты',bookings:'Брони',deals:'Сделки',goalConversions:'Конверсии по целям',contactEvents:'События обращения',
+  registrations:'Регистрации',consultations:'Консультации',meetings:'Встречи',newCustomers:'Новые клиенты',
+  newLeads:'Новые лиды в CRM',prepayments:'Предоплаты',phoneClicks:'Клики по номеру',orderGoalEvents:'Оформления заказа'};
+const costNames={leads:'Заявка',qualified:'Квалифицированная заявка',subscriptions:'Подписка',botStarts:'Запуск бота',
+  sales:'Продажа',contracts:'Договор',messages:'Сообщение',goalConversions:'Конверсия по цели',visits:'Визит',
+  calls:'Звонок',contactEvents:'Контакт'};
+function displayPeriod(start,end,approximate){
+  if(!approximate)return date(start)+' - '+date(end);
+  const label=d=>months[Number(d.slice(5,7))-1]+' '+d.slice(0,4);
+  return [...new Set([label(start),label(end)])].join(' - ')+' (ориентировочно)';
+}
+function facts(r){
+  const m=r.metrics, spent=r.gross??r.spend;
+  const items=[['Период',displayPeriod(r.start,r.end,r.approximate)]];
+  if(spent!=null)items.push(['Расход · '+taxLabel(r),cardMoney(spent)]);
+  if(r.gross!=null&&r.tax==='excluded')items.push(['Исходный расход без НДС',money(r.spend)]);
+  for(const [key,label] of Object.entries(kinds)){
+    if(m[key]!=null)items.push([label,number(m[key])]);
+    if(!costNames[key])continue;
+    const cost=price([r],key,false);
+    if(cost!=null)items.push([costNames[key]+' · '+taxLabel(r),cardMoney(cost)]);
+  }
+  if(m.qualifiedRate!=null||m.qualified!=null&&m.leads)items.push(['Доля квалифицированных',pct(m.qualifiedRate??m.qualified/m.leads*100)]);
+  if(m.sales!=null&&m.leads)items.push(['Конверсия в продажу',pct(m.sales/m.leads*100)]);
+  if(m.revenue!=null){
+    items.push(['Выручка',money(m.revenue)]);
+    if(m.sales)items.push(['Средний чек',money(m.revenue/m.sales)]);
+    if(spent&&m.revenue)items.push(['ДРР · '+taxLabel(r),pct(spent/m.revenue*100)]);
+    if(spent)items.push(['ROAS · '+taxLabel(r),pct(m.revenue/spent*100)]);
+  }else if(m.publishedDrr!=null)items.push(['ДРР по данным автора',pct(m.publishedDrr)]);
+  return (r.notes?'<p class="note">'+esc(r.notes)+'</p>':'')+'<div class="facts">'+items.map(pair).join('')+'</div>';
+}
+function headline(part){
+  const r=part[0];
+  const channelCount=new Set(part.map(o=>o.campaign)).size;
+  if(channelCount>1)return channelCount+'<small>Срезы по площадкам</small>';
+  const fields=r.mode?['subscriptions','botStarts']:Object.keys(costNames);
+  for(const field of fields){
+    if(part.length>1&&part.some(o=>price([o],field,false)!=null&&price([o],field)==null))continue;
+    const gross=price(part,field);
+    const cost=gross??(part.length===1?price(part,field,false):null);
+    if(cost!=null)return cardMoney(cost)+'<small>'+costNames[field]+' · '+(gross==null?taxLabel(r):'с НДС')+'</small>';
+  }
+  if(part.length>1)return part.length+'<small>Срезов в кейсе</small>';
+  const key=Object.keys(kinds).find(k=>r.metrics[k]!=null);
+  return key?number(r.metrics[key])+'<small>'+kinds[key]+'</small>':'См. детали';
+}
+function card(part) {
+  const r=part[0],channels=[...new Set(part.map(o=>platforms[o.p]))].join(', ');
+  const originals=[...new Set(part.map(o=>o.original))];
+  const dates=part.flatMap(o=>[o.start,o.end]).sort();
+  const when=r.publishedAt?'<time datetime="'+r.publishedAt+'">'+date(r.publishedAt)+'</time>':'';
+  const details=groupRows(part,'campaign').map(items=>{
+    const a=items[0];
+    return '<h4>'+esc(platforms[a.p])+'</h4>'+(a.context?'<p class="note">'+esc(a.context)+'</p>':'')+
+      (demo?'':dynamics(items,true))+(demo?items.slice(0,1):items).map(facts).join('');
+  }).join('');
+  return `<details class="case"><summary><span class="case-copy"><strong>${esc(r.tag)} · ${esc(place(r))}</strong>
+    <small>${esc(channels)} · ${displayPeriod(dates[0],dates.at(-1),part.some(o=>o.approximate))}${r.segment?' · '+r.segment:''} ${r.own?'<em>Мой кейс</em>':''}</small>
+    ${when?'<small>Дата публикации '+when+'</small>':''}</span>
+    <span>${headline(part)}<small>${part.length>1?'По выбранным срезам':''}</small></span><span class="more">Подробнее</span></summary>
+    ${details}
+    ${originals.map((url,i)=>`<p><a class="textlink" href="${esc(url)}" target="_blank" rel="noopener noreferrer nofollow">Читать оригинал кейса${originals.length>1?' '+(i+1):''}</a></p>`).join('')}
   </details>`;
 }
-function detail(data) {
-  const s=summary(data);if(f.mode)s.n=s.subs;
-  return `<div class="section-title"><h2>${topicLabel(f.topic)}</h2>${demo?'':button('add','Добавить к сравнению','','utm-button')}</div>
-    <p class="note" role="status">Кампаний ${data.length} · Медианы и диапазоны цен с НДС · Условные данные</p>
-    <div class="metrics">${metric(mainLabel(),s.n)}${f.mode?(data.some(r=>r.kind==='Запуск бота')?metric('Цена запуска бота',stats(data,'bot')):''):metric('Квалифицированная заявка',s.qualified)+metric('Цена продажи',s.paid)}</div>
-    ${s.n.n>=3?graphs(data):'<p>Меньше трёх сопоставимых цен. Ниже показаны отдельные результаты.</p>'}
-    <div class="section-title"><h3>Кампании · ${data.length}</h3><span>Сначала новые записи</span></div>
-    <div id="cases">${data.slice(0,limit).map(card).join('')}</div>
-    ${data.length>limit?button('more','Показать ещё','','utm-button expand'):''}`;
+function metrics(data,compact=false) {
+  const s=summary(data);
+  const fields=[['Цена заявки',s.n],[compact?'Квал. заявка':'Квалифицированная заявка',s.qualified],
+    ['Цена продажи',s.paid],['Цена подписчика',s.subs],['Цена запуска бота',stats(data,'botStarts')]];
+  return fields.filter(([,v])=>v.n).map(([label,v])=>metric(v.n>=3?label+' · медиана':label+' · отдельные цены',v)).join('');
 }
-function refresh(reset=true) {
-  if(reset){limit=4;activeMonth=17}
+function chartData(data) {
+  const leads=data.filter(r=>!r.mode);
+  return leads.length?leads:data;
+}
+function detail(data) {
+  const seriesData=chartData(data);
+  const cases=groupRows(data);
+  const numbers=metrics(data);
+  const sections=demo?'':breakdown(data)+breakdown(data,true)+dynamics(data);
+  return `<div class="section-title"><h2>${topicLabel(f.topic)}</h2>${demo?'':button('add','Добавить к сравнению','','utm-button')}</div>
+    ${numbers?`<p class="note">Сводка с НДС. Один проект на одной площадке даёт одну цену за выбранный период. Медиана описывает только эту выборку кейсов.</p><div class="metrics">${numbers}</div>`:''}
+    ${demo?(stats(seriesData,seriesData[0].mode?'subscriptions':'leads').n>=3?demoGraphs(seriesData):''):(sections?`<section class="niche-breakdowns">${sections}</section>`:'')}
+    <div class="section-title"><h3>Кейсы в выборке (${cases.length})</h3><span>По дате публикации кейса - сначала новые</span></div>
+    <div id="cases">${cases.slice(0,limit).map(card).join('')}</div>
+    ${demo?'<p class="note">В демоверсии показываю до четырёх кейсов и один срез на площадку. В полной базе доступны все периоды и подробности.</p>':cases.length>limit?button('more','Показать ещё','','utm-button expand'):''}`;
+}
+function refresh() {
+  limit=4;
   if(demo) {
     $('#topics').innerHTML=topics.slice(0,2).map(([name],i)=>button('topic',name,`data-i="${i}" aria-pressed="${f.topic===i}"`)).join('')+
     `<select id="locked" aria-label="Ещё ниши"><option value="">Другие ниши</option>${topics.slice(2).map(([name])=>`<option>${name}</option>`).join('')}</select>`;
     $('#locked').onchange=e=>{if(e.target.value)access(e.target.value);e.target.value=''};
   }
-  chips();
+  const msg=!f.start||!f.end?'Укажите обе даты периода.':f.start>f.end?'Начало периода должно быть раньше окончания.':f.start<from||f.end>to?'Доступный период с '+date(from)+' по '+date(to)+'.':'';
+  if(msg){
+    $('#matches').textContent=msg;
+    $('#result').innerHTML='';
+    return;
+  }
   const data=slice(f);
+  $('#matches').textContent=`В выборке ${caseCount(groupRows(data).length)}${f.topic==null?' · Ниш '+new Set(data.map(r=>r.topic)).size:''}`;
   $('#result').innerHTML=(!demo&&f.topic!=null?button('back','Все ниши','','textlink back'):'')+(!data.length?
-    `<div class="empty" role="status"><h3>Нет кампаний по этим условиям</h3><p>Попробуйте другой период, площадку или направление трафика.</p>${button('reset','Сбросить все условия','','utm-button')}</div>`:
+    `<div class="empty" role="status"><h3>По этим условиям пока нет кейсов</h3>
+      <p>Измените фильтры или пришлите мне свой кейс. После проверки я смогу добавить его в базу.</p>
+      <div class="actions">${button('reset','Сбросить фильтры','','textlink')}${button('share','Добавить свой кейс','','utm-button')}</div></div>`:
     f.topic==null?overview(data):detail(data));
 }
 function draw() {controls();refresh()}
@@ -240,59 +361,36 @@ function show(title,html,wide=false) {
 function access(niche) {
   show('Доступ через MAX',`<p>${niche?esc(niche)+' входит в полную базу. ':''}Подпишитесь на мой канал и нажмите «Открыть базу» в закреплённом посте.</p><p class="note">Сейчас это демонстрация. Сервис «Откуда подписки» ещё не подключён. Переход ниже открывает макет без подписки.</p><a class="primary" href="statistika.html">Открыть макет базы</a>`);
 }
-function filters() {
-  const fields=[
-    ['area','География','Все территории',[...new Set(locations.map(x=>x[0]))]],
-    ['budget','Бюджет за месяц','Любой бюджет',budgets],
-    ['segment','Сегмент','Все сегменты',['B2B','B2C']]
-  ];
-  show('Фильтры',`<form id="filters">
-    ${fields.map(([id,label,all,items])=>`<label>${label}<select name="${id}" class="utm-input">${option(all,items,f[id])}</select></label>`).join('')}
-    <label>Город или регион<input name="city" class="utm-input" value="${esc(f.city)}" placeholder="Например, Казань"></label>
-    <label>Начало периода<input name="start" type="date" class="utm-input" value="${f.start}" min="${from}" max="${to}" required></label>
-    <label>Конец периода<input name="end" type="date" class="utm-input" value="${f.end}" min="${from}" max="${to}" required></label>
-    <p class="note">В выборку входят кампании, целиком попавшие в период. «Вся Россия» означает федеральное размещение. Москва выделена из миллионников.</p>
-    <div class="actions"><button type="submit" class="primary">Применить</button>${button('clear','Сбросить','','textlink')}</div></form>`);
-  const el=$('#filters');
-  el.oninput=()=>el.elements.end.setCustomValidity('');
-  el.onsubmit=e=>{
-    e.preventDefault();
-    const values=Object.fromEntries(new FormData(el));
-    if(values.start>values.end){el.elements.end.setCustomValidity('Укажите дату не раньше начала периода');el.reportValidity();return}
-    Object.assign(f,values);modal.close();refresh();
-  };
+function updateComparison() {
+  $('[data-act="compare"]').textContent='Сравнение ('+compared.length+')';
 }
 function comparison(message='') {
   show('Сравнение сегментов',`<p>${message||'Откройте нишу, задайте фильтры и нажмите «Добавить к сравнению». Доступно до четырёх сегментов.'}</p>
    <div class="compare">${compared.map((s,i)=>{
-     const data=slice(s),v=summary(data);
+     const data=slice(s);
      return `<article><h3>${topicLabel(s.topic)}</h3>
-       <p>${[modes[s.mode],s.platform||'Все площадки',s.area,s.city,s.budget,s.segment,s.q].filter(Boolean).map(esc).join(' · ')}</p>
-       <small>${date(s.start)} - ${date(s.end)} · ${v.count} камп.</small>
-       ${metric(s.mode?'Цена подписчика':'Цена заявки',s.mode?v.subs:v.n)}
-       ${s.mode?'':metric('Квал. заявка',v.qualified)+metric('Цена продажи',v.paid)}
+       <p>${[modes[s.mode]||'Все результаты',s.platform||'Все площадки',s.area,s.city,s.budget,s.segment,s.q].filter(Boolean).map(esc).join(' · ')}</p>
+       <small>${date(s.start)} - ${date(s.end)} · ${caseCount(groupRows(data).length)} в выборке</small>
+       ${metrics(data,true)}
        ${button('remove','Убрать',`data-i="${i}"`,'textlink')}</article>`;
    }).join('')}</div>
    <div class="actions">${button('close','Продолжить выбор','','primary')}${compared.length?button('empty','Очистить сравнение','','textlink'):''}</div>`,true);
 }
-function redrawChart() {
-  $('#chart').innerHTML=chartView(slice(f));
-  document.querySelectorAll('[data-act="chart"]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.key===chart)));
-}
-function order(key) {
-  ascending=sortKey===key?!ascending:key!=='count';
-  sortKey=key;refresh();
-}
 function spotlight(t) {
-  const part=rows.filter(r=>r.topic===t&&!r.mode);
+  const all=rows.filter(r=>r.topic===t);
+  const part=all.filter(r=>r.leads), stat=stats(part);
+  const example=part.find(r=>price([r],'leads')!=null);
   $('#showcase').innerHTML=`<div class="switch">${['Инфобизнес','Банкротство физлиц'].map((name,i)=>button('example',name,`data-i="${i}" aria-pressed="${t===i}"`)).join('')}</div>
-    <div class="big">${money(stats(part).median)}</div>
-    <p class="note">Цена заявки с НДС · медиана за 18 месяцев</p>
-    ${trend(series(part).slice(-6),true)}`;
+    <p class="price-label">${stat.median!=null?'Медианная стоимость заявки с НДС':example?'Стоимость заявки с НДС в одном кейсе':'Стоимость заявки с НДС'}</p>
+    <div class="big">${money(stat.median??(example&&price([example],'leads')))}</div>
+    ${stat.median!=null?`<p class="note">За последние 18 месяцев, по ${stat.n} сопоставимым ценам в демо.</p>
+      <div class="preview-stats"><div class="pair"><span>Диапазон цен с НДС</span><strong>${range(stat)}</strong></div>
+      <div class="pair"><span>Всего кейсов в демо</span><strong>${groupRows(all).length}</strong></div></div>`:
+      example?`<p class="note">${esc(example.tag)} · ${esc(platforms[example.p])}</p>
+      <p>${date(example.start)} - ${date(example.end)}${example.metrics.leads==null?'':' · Заявки - '+number(example.metrics.leads)}</p>`:'<p>Пока нет подтверждённых цен с НДС.</p>'}`;
 }
 document.addEventListener('change',e=>{
-  if(e.target.id==='month'){activeMonth=Number(e.target.value);redrawChart();$('#month').focus()}
-  if(e.target.id==='sortBy')order(e.target.value);
+  if(e.target.id==='sortBy'){sorting=e.target.value;refresh();$('#sortBy')?.focus({preventScroll:true})}
 });
 document.addEventListener('click',e=>{
   const el=e.target.closest('[data-act],[data-row]');
@@ -302,36 +400,30 @@ document.addEventListener('click',e=>{
     case 'example':spotlight(i);f={...initial(),topic:i};draw();break;
     case 'access':access();break;
     case 'share':
-      show('Поделиться результатами',`<p>Укажите нишу, площадку, регион, точные даты, бюджет и НДС. Добавьте число заявок, продаж или подписчиков. Уберите из отчёта имена и контакты клиентов.</p><div class="actions"><a href="https://max.ru/u/f9LHodD0cOIgA7Bv0YjmbdPunU2SNMxoBHXbc-v6QicEIYa6pEGXQlYaqtE" target="_blank" rel="noopener noreferrer" class="utm-button">Написать в MAX</a><a href="https://t.me/miroshnikov_maxim" target="_blank" rel="noopener noreferrer" class="utm-button">Telegram</a></div>`);break;
+      show('Добавить свой кейс',`<p>Напишите мне в личные сообщения. Укажите нишу, площадку, регион, даты кампании, бюджет и НДС. Добавьте число заявок, продаж или подписчиков. Уберите из отчёта имена и контакты клиентов.</p>${$('.personal').outerHTML}`);break;
     case 'close':modal.close();break;
-    case 'filters':filters();break;
-    case 'clear':if(modal.open)modal.close();f={...initial(),topic:f.topic,mode:f.mode};draw();break;
-    case 'reset':sortKey='count';f=initial();draw();break;
-    case 'sort':order(el.dataset.key);break;
-    case 'mode':f.mode=i;sortKey='count';ascending=false;draw();break;
-    case 'back':f.topic=null;f.mode=selectedMode;draw();break;
-    case 'topic':if(!demo){selectedMode=f.mode;if(f.mode===-1)f.mode=slice(f).some(r=>r.topic===i&&!r.mode)?0:1}f.topic=i;chart='trend';draw();if(!demo)$('#explore').scrollIntoView({block:'start'});break;
-    case 'chart':chart=el.dataset.key;redrawChart();break;
-    case 'month':activeMonth=i;redrawChart();break;
+    case 'reset':sorting='count-desc';f=initial();draw();break;
+    case 'back':f.topic=null;draw();break;
+    case 'topic':f.topic=i;draw();if(!demo)$('#result').scrollIntoView({block:'start'});break;
     case 'more':{
-      const data=slice(f);
+      const data=groupRows(slice(f));
       $('#cases').insertAdjacentHTML('beforeend',data.slice(limit,limit+4).map(card).join(''));
       limit+=4;if(limit>=data.length)el.remove();break;
     }
     case 'add':{
       if(compared.some(x=>JSON.stringify(x)===JSON.stringify(f))){comparison('Этот сегмент уже добавлен.');break}
       if(compared.length>=4){comparison('Можно сравнить до четырёх сегментов. Уберите один из списка.');break}
-      compared.push({...f});controls();chips();comparison('Сегмент добавлен. Измените площадку, регион или нишу, чтобы выбрать следующий.');break;
+      compared.push({...f});updateComparison();comparison('Сегмент добавлен. Измените площадку, регион или нишу, чтобы выбрать следующий.');break;
     }
     case 'compare':comparison();break;
-    case 'remove':compared.splice(i,1);controls();chips();comparison();break;
-    case 'empty':compared=[];controls();chips();modal.close();break;
+    case 'remove':compared.splice(i,1);updateComparison();comparison();break;
+    case 'empty':compared=[];updateComparison();modal.close();break;
   }
 });
 if(demo){
   spotlight(0);
   $('#numbers').innerHTML=meta.map((x,i)=>`<div><strong>${x}</strong>${units[i]}</div>`).join('');
 }else{
-  $('#totals').textContent=`${meta[0]} кампаний · ${meta[1]} ниш · ${meta[2]} площадок · Последние 18 месяцев · Обновлено ${meta[3]}`;
+  $('#totals').textContent=`${caseCount(groupRows(rows).length)} · ${meta[0]} компаний · Ниш ${meta[1]} · Площадок ${meta[2]} · Последние 18 месяцев · Обновлено ${meta[3]}`;
 }
 draw();
