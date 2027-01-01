@@ -42,7 +42,7 @@ const rows=baza.rows.flatMap((r,campaign)=>r.observations.map(o=>{
   const leads=!subs||m.leads!=null||m.publishedCpl!=null||m.messages!=null;
   return {...comparableObservation(o), campaign, group:r.group, topic:baza.niches.indexOf(r.niche), p:platforms.indexOf(r.platform),
     geo:locations.findIndex(g=>g[1]===r.geo), segment:r.segment, tag:r.title, tags:r.tags||[],
-    publishedAt:r.publishedAt, own:r.own, original:r.original, context:r.notes, mode:subs&&!leads?1:0, subs, leads,
+    publishedAt:r.publishedAt, own:r.own, original:r.original, originalUnavailable:r.originalUnavailable, context:r.notes, mode:subs&&!leads?1:0, subs, leads,
     j:!o.approximate&&o.start.slice(0,7)===o.end.slice(0,7)?period.findIndex(p=>o.start.startsWith(p.start.slice(0,7))):-1};
 })).sort((a,b)=>(b.publishedAt||'').localeCompare(a.publishedAt||'')||b.end.localeCompare(a.end));
 const topicLabel = n => topics[n][0];
@@ -304,7 +304,10 @@ function card(part) {
     ${when?'<small>Дата публикации '+when+'</small>':''}</span>
     <span>${headline(part)}<small>${part.length>1?'По выбранным срезам':''}</small></span><span class="more">Подробнее</span></summary>
     ${details}
-    ${originals.map((url,i)=>`<p><a class="textlink" href="${esc(url)}" target="_blank" rel="noopener noreferrer nofollow">Читать оригинал кейса${originals.length>1?' '+(i+1):''}</a></p>`).join('')}
+    ${originals.map((url,i)=>{
+      const unavailable=part.some(o=>o.original===url&&o.originalUnavailable);
+      return `<p>${unavailable?'<small>Первоисточник недоступен</small>':''}<a class="textlink" href="${esc(url)}" target="_blank" rel="noopener noreferrer nofollow">${unavailable?'Читать доступную публикацию':'Читать оригинал кейса'}${originals.length>1?' '+(i+1):''}</a></p>`;
+    }).join('')}
   </details>`;
 }
 function metrics(data,compact=false) {

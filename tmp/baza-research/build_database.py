@@ -63,7 +63,7 @@ def gross_spend(observation):
     spend = observation["spend"]
     if spend is None:
         return None
-    if observation["tax"] == "included":
+    if observation["tax"] in {"included", "unknown"}:
         return Decimal(str(spend))
     if observation["tax"] == "excluded" and observation.get("vatRate") is not None:
         return Decimal(str(spend)) * (1 + Decimal(str(observation["vatRate"])) / 100)
@@ -123,7 +123,7 @@ def comparable_prices(records, metric):
             result = obs["metrics"].get(metric)
             if result is not None and spend is not None:
                 entries.append((spend, result, None))
-            elif obs["tax"] == "included" and direct_metric.get(metric) in obs["metrics"]:
+            elif obs["tax"] in {"included", "unknown"} and direct_metric.get(metric) in obs["metrics"]:
                 entries.append((None, None, Decimal(str(obs["metrics"][direct_metric[metric]]))))
     by_niche = {}
     for (_, _, niche), entries in grouped.items():
@@ -141,7 +141,7 @@ def comparable_prices(records, metric):
 
 assert len({r["id"] for r in records}) == len(records)
 assert kopecks(gross_spend({"tax": "excluded", "spend": 100, "vatRate": 22})) == 12200
-assert gross_spend({"tax": "unknown", "spend": 100}) is None
+assert kopecks(gross_spend({"tax": "unknown", "spend": 100})) == 10000
 for record in records:
     check_case(record)
 
@@ -236,6 +236,8 @@ def public_case(record, group, demo):
     row = {key: record[key] for key in ("niche", "platform", "geo", "publishedAt", "segment", "title")}
     row.update(group=group, own=record["source"]["kind"] == "own",
                original=record["source"]["url"], observations=[])
+    if record["source"].get("originalUnavailable"):
+        row["originalUnavailable"] = True
     if not demo:
         row.update(tags=record["tags"], notes=record.get("publicNotes", record["notes"]))
     for obs in record["observations"]:
@@ -282,7 +284,7 @@ for demo, filename in [(False, "cases-local.js"), (True, "demo-local.js")]:
     (destination / filename).write_text("const baza = " + data + ";\n", encoding="utf-8")
 
 report = [
-    "# Первый выпуск данных базы",
+    "# Выпуск данных базы",
     "",
     f"Окно рекламных периодов с {WINDOW_START:%d.%m.%Y} по {AS_OF:%d.%m.%Y}.",
     "",
@@ -291,7 +293,7 @@ report = [
     "- Прошли машинный отбор 45 личных кейсов и 363 статьи. Отобраны 134 фрагмента для дальнейшей сверки.",
     f"- Записей по кампаниям и площадкам {len(records)}, отчётных срезов {observation_count}. В готовой выборке кейсов {ready}, ниш {ready_niches}, площадок {ready_platforms}.",
     f"- Записей для уточнения {sum(r['status']=='review' for r in records)}. Указана конкретная причина в графе «Условия».",
-    f"- Срезов с расходами с НДС {gross_count}, включая пересчёт по подтверждённой ставке. В исходных значениях расход без НДС сохранён.",
+    f"- Срезов с расходами, учитываемыми с НДС, {gross_count}. Суммы без уточнения НДС принимаются как суммы с НДС, явно указанные без НДС пересчитываются по подтверждённой ставке. Исходный налоговый статус сохранён.",
     "- В личных кейсах суммы и цены уже включают НДС по подтверждению автора от 31.12.2026.",
     "- В каждой выборке сопоставимых цен пока меньше трёх. Медианы ещё не выводятся." if not any(len(prices)>=3 for niches in summary.values() for prices in niches.values()) else "- Медианы доступны для выборок от трёх сопоставимых цен.",
     f"- В выборке {companies} идентификаторов рекламодателей. Анонимные кабинеты без установленной связи с компанией не увеличивают счётчик компаний.",
@@ -347,7 +349,8 @@ for status in ("ready", "review"):
             numbers = ", ".join(f"{labels.get(metric, metric)} {show_number(value)}" for metric, value in obs["metrics"].items())
             description = f'{record["niche"]}, {record["title"]}, {record["platform"] or "площадка не подтверждена"}'
             context = " ".join(x for x in (record["geo"], record["notes"], obs["notes"]) if x)
-            report.append(f'| {description} | {period} | {spend}. {numbers} | {context} | [Первоисточник]({record["source"]["url"]}) |')
+            source_label = "Первоисточник недоступен. Доступный материал" if record["source"].get("originalUnavailable") else "Первоисточник"
+            report.append(f'| {description} | {period} | {spend}. {numbers} | {context} | [{source_label}]({record["source"]["url"]}) |')
 report.extend(["", "## Оставшаяся работа", "",
                "Числа из разных кабинетов одного автора не дают репрезентативной оценки всего рынка. По части ниш ещё нет трёх независимых цен с НДС. В карточках остаются фактические результаты без обобщения. Данные и демоверсия собраны только для локального просмотра."])
 (ROOT / "INITIAL-RESEARCH.md").write_text("\n".join(report) + "\n", encoding="utf-8")
