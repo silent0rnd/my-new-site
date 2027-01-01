@@ -237,6 +237,13 @@
     script.async = true;
     script.src = YANDEX_METRIKA_SRC;
     script.id = "yandex-metrika-loader";
+    script.addEventListener("load", () => {
+      const tracker = document.createElement("script");
+      tracker.src = "https://max.tgtrack.ru/API/landing_script/v1/?linkID=920162d98922a&type=ya&counterID=110564693";
+      tracker.type = "text/javascript";
+      tracker.defer = true;
+      document.head.append(tracker);
+    }, { once: true });
     document.head.append(script);
 
     window.ym(counterId, "init", {

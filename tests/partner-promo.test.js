@@ -145,6 +145,21 @@ test("only the existing consented counter receives a native promo click", () => 
   assert.deepEqual(article.goals(), [[110564693, "reachGoal", "partner_promo_click"]]);
 });
 
+test("TGTrack loads once after the consented Metrika script", () => {
+  const trackerSrc = "https://max.tgtrack.ru/API/landing_script/v1/?linkID=920162d98922a&type=ya&counterID=110564693";
+  const selector = `script[src="${trackerSrc}"]`;
+  assert.equal(openArticle({ consent: false }).document.querySelectorAll(selector).length, 0);
+  const article = openArticle();
+  const loader = article.document.querySelector("#yandex-metrika-loader");
+  assert.equal(article.document.querySelectorAll(selector).length, 0);
+  loader.dispatchEvent(new article.document.defaultView.Event("load"));
+  assert.equal(article.document.querySelectorAll(selector).length, 1);
+  assert.equal(article.document.querySelector(selector).defer, true);
+  assert.equal(article.window.loadYandexMetrika(), false);
+  loader.dispatchEvent(new article.document.defaultView.Event("load"));
+  assert.equal(article.document.querySelectorAll(selector).length, 1);
+});
+
 test("ordinary case and collection preserve the static promo when rendered again", () => {
   const site = {};
   vm.runInNewContext(read("cases-data.js"), { window: site });
